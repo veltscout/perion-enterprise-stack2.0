@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perion | Training Flashcards — The Master Deck (40 Cards)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        /* RULE 1: THE 3-COLOR LAW (MANDATORY CSS VARIABLES) */
+        :root {
+            --perion-midnight: #0A1D33;
+            --perion-graphite: #2B2E34;
+            --perion-amber: #F2A900;
+            --perion-grey: #F5F5F7;
+            --perion-white: #FFFFFF;
+        }
+        body {
+            background-color: var(--perion-white);
+            color: var(--perion-graphite);
+            font-family: 'Barlow', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            color: var(--perion-midnight);
+            text-transform: uppercase;
+            margin-top: 0;
+        }
+        p { margin-bottom: 1rem; }
+        .inline-technical {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--perion-graphite);
+        }
+        header {
+            background-color: var(--perion-midnight);
+            padding: 1.5rem 5%;
+            border-bottom: 4px solid var(--perion-amber);
+        }
+        .header-logo { color: var(--perion-white); font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; letter-spacing: 2px; margin: 0; }
+        .header-subtitle { color: var(--perion-grey); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        main { padding: 4rem 5%; max-width: 720px; margin: 0 auto; }
+        .deck-intro { background-color: var(--perion-grey); border-left: 4px solid var(--perion-amber); padding: 1rem 1.25rem; margin-bottom: 2rem; }
+        .deck-intro p { max-width: 65ch; margin-bottom: 0.5rem; }
+        .part-title { font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--perion-grey); padding-bottom: 0.5rem; }
+        .card {
+            background-color: var(--perion-white);
+            border: 1px solid var(--perion-graphite);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .card summary {
+            font-weight: 600;
+            color: var(--perion-midnight);
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        .card summary::-webkit-details-marker { display: none; }
+        .card summary::before { content: "CARD"; font-size: 0.7rem; color: var(--perion-amber); min-width: 2.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .card[data-num] summary::before { content: "CARD " attr(data-num); }
+        .card summary .front-text { flex: 1; }
+        .card[open] summary { border-bottom: 1px solid var(--perion-grey); }
+        .card .back {
+            padding: 1rem 1.25rem 1.25rem 3.25rem;
+            background-color: var(--perion-grey);
+            border-left: 3px solid var(--perion-amber);
+        }
+        .card .back p { margin-bottom: 0; max-width: 65ch; }
+        .executive-callout {
+            background-color: var(--perion-midnight);
+            color: var(--perion-grey);
+            padding: 1.5rem 1.25rem;
+            margin-top: 2.5rem;
+            border-left: 4px solid var(--perion-amber);
+        }
+        .executive-callout p { margin-bottom: 0; max-width: 65ch; }
+        footer {
+            background-color: var(--perion-midnight);
+            color: var(--perion-grey);
+            padding: 2rem 5%;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+        .footer-metadata { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; margin-top: 1rem; font-weight: 600; }
+        a { color: var(--perion-amber); }
+        a:hover { text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="header-logo">PERION</h1>
+        <p class="header-subtitle">Training Flashcards — The Master Deck</p>
+    </header>
+    <main>
+        <h1>The Master Deck</h1>
+        <div class="deck-intro">
+            <p><strong>40-card technical gauntlet.</strong> Sales engineers and operations managers who can answer all 40 cards without hesitation will dominate hostile procurement boards and consulting engineer engagements.</p>
+            <p>Tap or click each card to reveal the canonical answer.</p>
+        </div>
+
+        <h2 class="part-title">Part 1 — Core Category, Technical Truth &amp; Governance</h2>
+
+        <details class="card" data-num="01">
+            <summary><span class="front-text">What is the canonical, non-negotiable product category designation for Perion Lighting?</span></summary>
+            <div class="back"><p><strong>Linear Perimeter Illumination Infrastructure.</strong> Terms like "Security lighting," "Fence lights," and "DIY kit" are permanently prohibited.</p></div>
+        </details>
+        <details class="card" data-num="02">
+            <summary><span class="front-text">What is the operating voltage architecture of the Perion system, and what compliance advantage does it provide?</span></summary>
+            <div class="back"><p>The system operates on a <span class="inline-technical">24&nbsp;V&nbsp;DC</span> Safety Extra-Low Voltage (SELV) architecture. This classification eliminates the requirement for a master electrician or a Certificate of Compliance (COC).</p></div>
+        </details>
+        <details class="card" data-num="03">
+            <summary><span class="front-text">What is the official ingress protection rating of the Perion hardware, and what specific physics does it withstand?</span></summary>
+            <div class="back"><p>The hardware is rated <span class="inline-technical">IP69K</span> per IEC 60529. It is entirely dust-tight and engineered to survive close-range hydraulic washdowns utilizing water heated to <span class="inline-technical">80&nbsp;°C</span> and pressurized to <span class="inline-technical">80–100&nbsp;bar</span> (<span class="inline-technical">8–10&nbsp;MPa</span>).</p></div>
+        </details>
+        <details class="card" data-num="04">
+            <summary><span class="front-text">What is the verified LED lifespan of the Perion system?</span></summary>
+            <div class="back"><p><span class="inline-technical">100,000</span> Hours (L70), which translates to approximately <span class="inline-technical">22</span> years of continuous dusk-to-dawn operation before reaching a <span class="inline-technical">30%</span> degradation threshold. The system is backed by a <span class="inline-technical">5</span>-year guarantee.</p></div>
+        </details>
+        <details class="card" data-num="05">
+            <summary><span class="front-text">For a standard 600 m perimeter, what is the power consumption of Perion versus traditional high-voltage pole lighting?</span></summary>
+            <div class="back"><p>The Perion array consumes <span class="inline-technical">625&nbsp;W</span>, whereas traditional high-voltage lighting consumes approximately <span class="inline-technical">3,000&nbsp;W</span>. This represents an <span class="inline-technical">80%</span> reduction in baseline operational power consumption.</p></div>
+        </details>
+        <details class="card" data-num="06">
+            <summary><span class="front-text">What is the target maintained illuminance and uniformity ratio for a standard industrial deployment?</span></summary>
+            <div class="back"><p>At the standard <span class="inline-technical">4&nbsp;m</span> spacing, the system delivers ≥<span class="inline-technical">10</span>&nbsp;Lux. It maintains a strict Uniformity Ratio (U<sub>0</sub>) of <span class="inline-technical">0.4</span> to <span class="inline-technical">0.6</span> to eliminate high-contrast shadow zones and the CCTV "iris clamp" effect.</p></div>
+        </details>
+        <details class="card" data-num="07">
+            <summary><span class="front-text">What is the exact mandated term for the system's anti-tamper cable detection capability?</span></summary>
+            <div class="back"><p>The <strong>Perimeter-Lock cable-continuity sensor.</strong> It detects a severed cable or impedance loss and triggers a dry-contact relay output within milliseconds.</p></div>
+        </details>
+        <details class="card" data-num="08">
+            <summary><span class="front-text">Under the Enterprise Documentation Control Framework, what do Level 6 and Level 5 represent?</span></summary>
+            <div class="back"><p><strong>Level 6</strong> is the Meta-Governance Authority that enforces structural rules, the RACI matrix, and the Tender Freeze. <strong>Level 5</strong> is the Brand &amp; Design Systems layer, enforcing visual layout control and the 3-Color Law.</p></div>
+        </details>
+        <details class="card" data-num="09">
+            <summary><span class="front-text">What do Level 4 and Level 3 documentation layers govern?</span></summary>
+            <div class="back"><p><strong>Level 4</strong> is the Compliance &amp; Certifications layer, serving as the evidence repository for ISO 9001 and IP69K test reports. <strong>Level 3</strong> is Procurement &amp; BOM, covering commercial execution, ordering logic, and <span class="inline-technical">1,000&nbsp;m</span> power rules.</p></div>
+        </details>
+        <details class="card" data-num="10">
+            <summary><span class="front-text">Define the difference between Level 2 and Level 1 documentation.</span></summary>
+            <div class="back"><p><strong>Level 2 (TDS)</strong> is the absolute Single Source of Technical Truth containing raw engineering data. <strong>Level 1 (PDS)</strong> is the Customer-Facing Value Proposition that translates Level 2 data into an executive narrative.</p></div>
+        </details>
+        <details class="card" data-num="11">
+            <summary><span class="front-text">What is the mandatory action if a Level 4 certificate reaches its expiry date during an active deployment or tender window?</span></summary>
+            <div class="back"><p>Any document relying on an expired certification must be moved to "REVIEW" status and watermarked "EXPIRED – NOT FOR TENDER SUBMISSION". Operations must initiate renewal at least <span class="inline-technical">90</span> days prior to expiry.</p></div>
+        </details>
+
+        <h2 class="part-title">Part 2 — Photometrics, CapEx, Governance &amp; Brand</h2>
+
+        <details class="card" data-num="12">
+            <summary><span class="front-text">What is the "Iris Clamp" effect, and how does the Perion architecture eliminate it?</span></summary>
+            <div class="back"><p>The "Iris Clamp" effect occurs when high-contrast floodlight hot spots force a CCTV camera's auto-iris to close, plunging surrounding shadow areas into absolute darkness. Perion eliminates this by delivering an unbroken, continuous wall of light with a Uniformity Ratio (U<sub>0</sub>) of <span class="inline-technical">0.4–0.6</span>.</p></div>
+        </details>
+        <details class="card" data-num="13">
+            <summary><span class="front-text">For a standard 600 m deployment, what is the exact comparative project cost per meter for the Perion system versus traditional high-voltage pole lighting?</span></summary>
+            <div class="back"><p>The Perion system costs approximately <span class="inline-technical">$6.52</span> per meter (with zero civil works), while traditional high-voltage pole lighting costs approximately <span class="inline-technical">$112.98</span> per meter.</p></div>
+        </details>
+        <details class="card" data-num="14">
+            <summary><span class="front-text">Define the "Rule of Level Separation" under the Enterprise Documentation Control Framework.</span></summary>
+            <div class="back"><p>No content from a higher-authority level may be diluted with lower-authority content, and lower-authority content (e.g., subjective marketing claims) may never appear in higher-authority documents like the Level 2 TDS.</p></div>
+        </details>
+        <details class="card" data-num="15">
+            <summary><span class="front-text">Name the Seven Canonical Semantic Anchors required in all Perion documentation.</span></summary>
+            <div class="back"><p>Linearity, Continuity, Infrastructure, Compliance, Modularity, Deterrence, and Resilience.</p></div>
+        </details>
+        <details class="card" data-num="16">
+            <summary><span class="front-text">What is the maximum linear boundary run that a single Perion Power Pack can support before voltage drop exceeds safe operational thresholds?</span></summary>
+            <div class="back"><p>A single Power Pack can support a maximum run of <span class="inline-technical">1,000</span> meters (<span class="inline-technical">3,300</span> feet). Runs exceeding this distance require a Multi-Supply or Dual-Feed topology.</p></div>
+        </details>
+        <details class="card" data-num="17">
+            <summary><span class="front-text">What are the three approved brand colors under the Level 5 Visual Doctrine, and what is the strict rule for Safety Amber?</span></summary>
+            <div class="back"><p>Perion Midnight Blue, Perion Graphite, and Perion Safety Amber. Safety Amber is strictly reserved for meaning-driven emphasis (safety warnings, engineering notes) and may never be used for decorative background fills.</p></div>
+        </details>
+        <details class="card" data-num="18">
+            <summary><span class="front-text">What is the mandatory action under the "Tender Freeze Protocol" if an engineering update occurs during an active tender bidding cycle?</span></summary>
+            <div class="back"><p>The active version of the document is locked. Mid-tender revisions are strictly prohibited until the adjudication is formally closed, at which point the internal revision is queued.</p></div>
+        </details>
+        <details class="card" data-num="19">
+            <summary><span class="front-text">What is the exact terminology for Perion's proprietary installation interface, and what mechanical standard does it achieve?</span></summary>
+            <div class="back"><p><strong>Quick Connect™</strong> crimp-on architecture. It creates an insulation-displacement "cold-weld" connection that achieves an <span class="inline-technical">IP69K</span> waterproof rating without any wire stripping.</p></div>
+        </details>
+        <details class="card" data-num="20">
+            <summary><span class="front-text">What two specific protective material science properties are engineered into the Perion illumination cable jacket?</span></summary>
+            <div class="back"><p>The polymer jacket is formulated with advanced UV stabilizers to prevent sun degradation and rodent-repellent additives to prevent biological sabotage.</p></div>
+        </details>
+        <details class="card" data-num="21">
+            <summary><span class="front-text">What is the role of Level 0 in the Enterprise Documentation Control Framework?</span></summary>
+            <div class="back"><p>Level 0 contains the Visual Design Framework (the canonical visual architecture to prevent Document Drift) and acts as the Archive for superseded/obsolete document versions retained for <span class="inline-technical">7</span>-year legal defensibility.</p></div>
+        </details>
+        <details class="card" data-num="22">
+            <summary><span class="front-text">Under the Brand Constitution, what is the governance rationale for banning the terms "Smart" and "Revolutionary"?</span></summary>
+            <div class="back"><p>They are unverifiable, subjective adjectives. "Smart" must be replaced with the exact technical mechanism (e.g., Perimeter-Lock monitoring), and "Revolutionary" must be replaced with a quantified metric (e.g., <span class="inline-technical">17×</span> CapEx reduction).</p></div>
+        </details>
+        <details class="card" data-num="23">
+            <summary><span class="front-text">When Perion is integrated into the VeltSentry ecosystem, what is the canonical, non-negotiable designation for the product?</span></summary>
+            <div class="back"><p>It is designated exclusively as <strong>"The Lighting"</strong>, acting as the sixth pillar alongside The Brain, The Shield, The Sentry, The Guard, and The Sword.</p></div>
+        </details>
+        <details class="card" data-num="24">
+            <summary><span class="front-text">What is the standard module spacing metric required to achieve the ≥10 Lux baseline required for international street-lighting specifications?</span></summary>
+            <div class="back"><p>The standard spacing for the <span class="inline-technical">3&nbsp;W</span> LED modules is <span class="inline-technical">4</span> meters (<span class="inline-technical">13</span> feet).</p></div>
+        </details>
+        <details class="card" data-num="25">
+            <summary><span class="front-text">How does Perion's uniform linear illumination interact with AI threat detection engines like YOLOv8-Lite?</span></summary>
+            <div class="back"><p>By providing a shadow-free lux distribution and maintaining a stable signal-to-noise ratio, it enables YOLOv8-Lite to achieve a <span class="inline-technical">92%</span> human classification confidence rating at <span class="inline-technical">5</span> meters.</p></div>
+        </details>
+
+        <h2 class="part-title">Part 3 — Advanced Operations</h2>
+
+        <details class="card" data-num="26">
+            <summary><span class="front-text">Why does the Perion Linear Perimeter Illumination Infrastructure legally bypass the requirement for a Master Electrician and a Certificate of Compliance (COC) in South Africa?</span></summary>
+            <div class="back"><p>Because it operates entirely on a <span class="inline-technical">24&nbsp;V&nbsp;DC</span> Safety Extra-Low Voltage (SELV) architecture, removing the lethal shock hazard associated with <span class="inline-technical">220&nbsp;V</span> / <span class="inline-technical">400&nbsp;V</span> AC traditional trenching.</p></div>
+        </details>
+        <details class="card" data-num="27">
+            <summary><span class="front-text">What is the maximum allowable voltage drop across a Perion linear run, and what is the target design threshold?</span></summary>
+            <div class="back"><p>The absolute maximum allowable drop is <span class="inline-technical">10%</span> (ensuring ≥<span class="inline-technical">21.6&nbsp;V</span> at the end of the line). The design target is <span class="inline-technical">7%</span> to provide a buffer for environmental factors.</p></div>
+        </details>
+        <details class="card" data-num="28">
+            <summary><span class="front-text">When a perimeter run approaches the 1,000 m limit and threatens to exceed the 10% voltage drop threshold, what electrical architecture must be deployed?</span></summary>
+            <div class="back"><p>A <strong>Dual-Feed (or Loop) Topology.</strong> Power is injected from both distal ends of the cable circuit, which dramatically halves transmission resistance and stabilizes the midpoint voltage.</p></div>
+        </details>
+        <details class="card" data-num="29">
+            <summary><span class="front-text">To protect the system from lightning and electrical anomalies (especially near electric fences), what is the mandatory installation spacing for Perion Surge Protection Units (SPUs)?</span></summary>
+            <div class="back"><p>One unit must be installed immediately after the power enclosure, one every <span class="inline-technical">50</span> meters along the line, and one at the absolute end of the line.</p></div>
+        </details>
+        <details class="card" data-num="30">
+            <summary><span class="front-text">To legally defend the 100,000-Hour (L70) lifespan claim in government tenders, what specific testing evidence is required in the Level 4 Evidence Layer?</span></summary>
+            <div class="back"><p>An IES LM-80 laboratory report demonstrating a minimum of <span class="inline-technical">16,666</span> hours of continuous physical testing to satisfy the TM-21-11 "6X Rule".</p></div>
+        </details>
+        <details class="card" data-num="31">
+            <summary><span class="front-text">What is the typical luminous efficacy and beam angle of the standard Perion 3 W LED module?</span></summary>
+            <div class="back"><p><span class="inline-technical">160</span> Lumens per Watt (lm/W), operating with a <span class="inline-technical">120°</span> wide-angle beam spread to overlap and eliminate shadow gaps.</p></div>
+        </details>
+        <details class="card" data-num="32">
+            <summary><span class="front-text">Where is the Perion system manufactured, and what is the weekly production capacity to support enterprise-scale procurement?</span></summary>
+            <div class="back"><p>It is manufactured in an ISO 9001:2015 certified facility in Cape Town, South Africa, with a production capacity of <span class="inline-technical">10,000</span> units per week.</p></div>
+        </details>
+        <details class="card" data-num="33">
+            <summary><span class="front-text">Under the Enterprise Documentation Control Framework, what is the exact, mandatory file naming formula for all controlled documents?</span></summary>
+            <div class="back"><p><strong>PRN-[Level]-[Type]-[Version].EXT</strong> (e.g., PRN-L0-VDF-001-v2.0.pdf).</p></div>
+        </details>
+        <details class="card" data-num="34">
+            <summary><span class="front-text">To ensure documents pass engineering evaluation, what is the mandatory ISO 80000-1 typographic rule regarding numerical values and SI unit symbols (e.g., Volts, Lux, Meters)?</span></summary>
+            <div class="back"><p>A non-breaking space must be inserted between every numerical value and its SI unit symbol (e.g., <span class="inline-technical">24&nbsp;V&nbsp;DC</span>, <span class="inline-technical">600&nbsp;m</span>, <span class="inline-technical">10</span>&nbsp;Lux).</p></div>
+        </details>
+        <details class="card" data-num="35">
+            <summary><span class="front-text">Under the Level 0 / 5 Visual Doctrine, why are "bokeh" (blurred backgrounds) and dramatic cinematic lighting prohibited in technical photography?</span></summary>
+            <div class="back"><p>Because Perion requires Industrial Realism. Deep focus and flat, diffuse lighting ensure all technical, material, and environmental details remain visible and verifiable for auditors.</p></div>
+        </details>
+        <details class="card" data-num="36">
+            <summary><span class="front-text">What are the strict ISO 128 diagrammatic line weights mandated for all Perion vector schematics?</span></summary>
+            <div class="back"><p><span class="inline-technical">0.25&nbsp;mm</span> (secondary details/hatching), <span class="inline-technical">0.50&nbsp;mm</span> (primary components/cable runs), and <span class="inline-technical">0.70&nbsp;mm</span> (major boundaries/enclosures).</p></div>
+        </details>
+        <details class="card" data-num="37">
+            <summary><span class="front-text">What happens to the Perimeter-Lock™ cable-continuity sensor if the primary Perion Power Pack loses its own 220 V AC grid power?</span></summary>
+            <div class="back"><p>The system is engineered to be "fail-safe." If internal power is lost, it immediately triggers the dry-contact relay, ensuring the central management office is alerted to the outage.</p></div>
+        </details>
+        <details class="card" data-num="38">
+            <summary><span class="front-text">What is the extreme operating temperature range that the Perion hardware is thermally validated to survive?</span></summary>
+            <div class="back"><p><span class="inline-technical">−20&nbsp;°C</span> to <span class="inline-technical">+60&nbsp;°C</span>.</p></div>
+        </details>
+        <details class="card" data-num="39">
+            <summary><span class="front-text">What is the specific copper cross-sectional area of the Perion Illumination Cable?</span></summary>
+            <div class="back"><p>It utilizes twin-core copper conductors with a cross-sectional area of <span class="inline-technical">2.50&nbsp;mm²</span> (yielding a highly efficient DC resistance of <span class="inline-technical">7.41&nbsp;Ω/km</span> to <span class="inline-technical">12.1&nbsp;Ω/km</span>).</p></div>
+        </details>
+        <details class="card" data-num="40">
+            <summary><span class="front-text">Because Perion modules are mounted near sensitive RF equipment (PTZ cameras, LoRaWAN gateways), what standard must the system pass to prove it does not generate electromagnetic interference?</span></summary>
+            <div class="back"><p>EN 55015 (CISPR 15) for radiated and conducted emissions, ensuring it remains at least <span class="inline-technical">6</span> decibels below the radio noise interference threshold.</p></div>
+        </details>
+
+        <div class="executive-callout">
+            <p><strong>Executive Command:</strong> A sales engineer or operations manager who can answer all 40 of these cards without hesitation will completely dominate any hostile procurement board or consulting engineer they face.</p>
+        </div>
+        <p style="margin-top: 1.5rem;"><a href="PRN-L6-TRAINING-ROOT-v1.0-DRAFT.html">← Return to Training &amp; Development Centre</a></p>
+    </main>
+    <footer>
+        <p><strong>MANDATORY CONTROLLED DOCUMENT STATEMENT</strong> — This is a Controlled Document. Unauthorized modification, duplication, or distribution invalidates the document's authority.</p>
+        <div class="footer-metadata">
+            <span>Doc ID: PRN-L6-FLASHCARDS-MASTER-DECK</span>
+            <span>Classification: Internal / Commercial-in-Confidence</span>
+            <span>&copy; 2026 Perion Lighting</span>
+        </div>
+    </footer>
+</body>
+</html>

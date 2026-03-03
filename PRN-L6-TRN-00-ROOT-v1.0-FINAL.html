@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perion | Training & Development Centre</title>
+    
+    <!-- Level 5 Typography Mandate: Barlow Condensed (Headers) and Barlow (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* RULE 1: THE 3-COLOR LAW (MANDATORY CSS VARIABLES) */
+        :root {
+            --perion-midnight: #0A1D33;
+            --perion-graphite: #2B2E34;
+            --perion-amber: #F2A900;
+            --perion-grey: #F5F5F7;
+            --perion-white: #FFFFFF;
+        }
+
+        /* RULE 2: COGNITIVE READABILITY & TYPOGRAPHY */
+        body {
+            background-color: var(--perion-white);
+            color: var(--perion-graphite);
+            font-family: 'Barlow', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            color: var(--perion-midnight);
+            text-transform: uppercase;
+            margin-top: 0;
+        }
+
+        p {
+            max-width: 75ch; /* Cognitive load limit */
+            margin-bottom: 1.5rem;
+        }
+
+        .inline-technical {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--perion-graphite);
+        }
+
+        /* PAGE GEOMETRY & GOVERNED ZONES */
+        header {
+            background-color: var(--perion-midnight);
+            padding: 1.5rem 5%;
+            border-bottom: 4px solid var(--perion-amber);
+        }
+
+        .header-logo {
+            color: var(--perion-white);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .header-subtitle {
+            color: var(--perion-grey);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        main {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-description {
+            font-size: 1.2rem;
+            color: var(--perion-graphite);
+            border-left: 4px solid var(--perion-amber);
+            padding-left: 1rem;
+            margin-bottom: 3rem;
+            background-color: var(--perion-grey);
+            padding: 1rem;
+        }
+
+        /* MODULE GRID SYSTEM */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .module-card {
+            background-color: var(--perion-grey);
+            border: 1px solid #E0E0E0;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .module-card:hover {
+            border-color: var(--perion-amber);
+            box-shadow: 0 4px 12px rgba(10, 29, 51, 0.05); /* Strict industrial shadow, no glow */
+        }
+
+        .module-number {
+            color: var(--perion-amber);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #D3D2D2;
+            padding-bottom: 0.5rem;
+        }
+
+        /* ASSET SLOTS */
+        .asset-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .asset-item {
+            background-color: var(--perion-white);
+            border: 1px solid #D3D2D2;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .asset-item a {
+            color: var(--perion-midnight);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .asset-item a:hover {
+            color: var(--perion-amber);
+        }
+        .asset-item span.status-pending {
+            color: var(--perion-amber);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* ZONE E: MANDATORY LEGAL FOOTER */
+        footer {
+            background-color: var(--perion-midnight);
+            color: var(--perion-grey);
+            padding: 3rem 5%;
+            font-size: 0.85rem;
+            text-align: justify;
+        }
+
+        footer p {
+            max-width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-metadata {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+            margin-top: 2rem;
+            font-weight: 600;
+        }
+
+        .amber-text {
+            color: var(--perion-amber);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ZONE A: HEADER -->
+    <header>
+        <h1 class="header-logo">PERION</h1>
+        <p class="header-subtitle">Internal Training & Development Centre</p>
+    </header>
+
+    <!-- ZONE B-D: MAIN CONTENT -->
+    <main>
+        <h1 class="page-title">Tactical Induction Sequence</h1>
+        <div class="page-description">
+            <p><strong>DOCUMENT FOCUS:</strong> Internal Training, Strategic Positioning, and Architecture Onboarding.<br>
+            Welcome to the Perion Induction Portal. This controlled environment governs the learning pathway for the <span class="inline-technical">Linear Perimeter Illumination Infrastructure</span>. Personnel must complete modules sequentially. Do not proceed to Level 3 Procurement execution until Level 1 Category Sovereignty is mastered.</p>
+        </div>
+
+        <section class="module-grid">
+            
+            <!-- MODULE 1 -->
+            <article class="module-card">
+                <div class="module-number">MODULE 01</div>
+                <h2 class="module-title">The Infrastructure Reframe</h2>
+                <p>Mastering brand positioning, category sovereignty, and the "3 Strategic Pillars." Learn why we never sell "security lighting".</p>
+                <ul class="asset-list">
+                    <li class="asset-item">
+                        Audio Overview: The Strategic Shift 
+                        <span class="status-pending">[ AWAITING ARTIFACT ]</span>
+                    </li>
+                    <li class="asset-item">
+                        SCADA Blueprint: Interactive Mind Map
+                        <span class="status-pending">[ SLOT READY ]</span>
+                    </li>
+                    <li class="asset-item">
+                        Level 6 Nomenclature Quiz
+                        <span class="status-pending">[ AWAITING ARTIFACT ]</span>
+                    </li>
+                    <li class="asset-item">
+                        <a href="PRN-L6-TRN-01-FLASHCARDS-MASTER-DECK-v1.0-FINAL.html">Flashcards: The Master Deck (40 Cards)</a>
+                        <span class="status-pending">[ SLOT READY ]</span>
+                    </li>
+                </ul>
+            </article>
+
+            <!-- MODULE 2 -->
+            <article class="module-card">
+                <div class="module-number">MODULE 02</div>
+                <h2 class="module-title">The Engineering Baseline</h2>
+                <p>The Technical Truth. Understanding <span class="inline-technical">24&nbsp;V&nbsp;DC SELV</span>, Voltage Drop, <span class="inline-technical">0.4–0.6</span> Uniformity Ratio, and eliminating the "Iris Clamp" effect.</p>
+                <ul class="asset-list">
+                    <li class="asset-item">
+                        Video Overview: Wall of Light vs Blind Spots
+                        <span class="status-pending">[ AWAITING ARTIFACT ]</span>
+                    </li>
+                    <li class="asset-item">
+                        Flashcards: Level 2 Hard-Difficulty Drills
+                        <span class="status-pending">[ AWAITING ARTIFACT ]</span>
+                    </li>
+                    <li class="asset-item">
+                        <a href="PRN-L6-TRN-02-CCTV-AI-SYNERGY-v1.0-FINAL.html">CCTV/AI Synergy Explainer Module</a>
+                        <span class="status-pending">[ SLOT READY ]</span>
+                    </li>
+                </ul>
+            </article>
+
+            <!-- MODULE 3 -->
+            <article class="module-card">
+                <div class="module-number">MODULE 03</div>
+                <h2 class="module-title">Commercial Execution</h2>
+                <p>Level 3 Procurement strategy. The <span class="inline-technical">600&nbsp;m</span> CapEx/OpEx financial argument, BOM logic, and ordering safeguards.</p>
+                <ul class="asset-list">
+                    <li class="asset-item">
+                        Infographic: 600m CapEx Comparison
+                        <span class="status-pending">[ AWAITING ARTIFACT ]</span>
+                    </li>
+                    <li class="asset-item">
+                        Financial & Operational Data Matrix
+                        <span class="status-pending">[ SLOT READY ]</span>
+                    </li>
+                    <li class="asset-item">
+                        <a href="PRN-L6-TRN-03-OBJECTION-SIMULATOR-v1.0-FINAL.html">Objection Handling Simulator</a>
+                        <span class="status-pending">[ SLOT READY ]</span>
+                    </li>
+                </ul>
+            </article>
+
+            <!-- MODULE 4 -->
+            <article class="module-card">
+                <div class="module-number">MODULE 04</div>
+                <h2 class="module-title">Compliance & Defense</h2>
+                <p>The Level 4 Evidence Layer. <span class="inline-technical">IP69K</span> physics, ISO 9001:2015 tracking, and the strict Tender Freeze Protocol.</p>
+                <ul class="asset-list">
+                    <li class="asset-item">
+                        Tailored Report: Internal Onboarding Manual
+                        <span class="status-pending">[ AWAITING ARTIFACT ]</span>
+                    </li>
+                    <li class="asset-item">
+                        <a href="PRN-L6-TRN-04-TENDER-FREEZE-DRILL-v1.0-FINAL.html">Tender Freeze Certification Drill</a>
+                        <span class="status-pending">[ SLOT READY ]</span>
+                    </li>
+                </ul>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- ZONE E: FOOTER -->
+    <footer>
+        <p class="amber-text"><strong>MANDATORY CONTROLLED DOCUMENT STATEMENT</strong></p>
+        <p>This is a Controlled Document. Unauthorized modification, duplication, or distribution invalidates the document's authority and voids all technical, safety, and performance warranties associated with the Perion Linear Perimeter Illumination Infrastructure. All technical specifications are subject to the Level 6 Meta-Governance Framework. Only documents retrieved from the official Perion Master File Storage are considered 'Final' and 'Audit-Defensible'.</p>
+        
+        <div class="footer-metadata">
+            <span>Doc ID: PRN-L6-TRAINING-ROOT-v1.0</span>
+            <span>Classification: Internal / Commercial-in-Confidence</span>
+            <span>&copy; 2026 Perion Lighting</span>
+        </div>
+    </footer>
+
+</body>
+</html>

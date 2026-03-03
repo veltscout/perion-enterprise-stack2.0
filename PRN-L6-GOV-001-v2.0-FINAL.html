@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 6 — Enterprise Documentation Control Framework | Perion Lighting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       PERION VISUAL DESIGN FRAMEWORK — CSS VARIABLE AUTHORITY
+       Level 6 — Enterprise Documentation Control Framework
+       Governed by Level 6 Protocols | PRN-L6-GOV-001-v1.0
+       ============================================================ */
+    :root {
+      --perion-midnight: #0A1D33;
+      --perion-graphite: #2B2E34;
+      --perion-amber:    #F2A900;
+      --perion-grey:     #F5F5F7;
+      --perion-white:    #FFFFFF;
+
+      --font-primary: 'Inter', sans-serif;
+
+      --text-xs:   0.75rem;
+      --text-sm:   0.875rem;
+      --text-base: 1rem;
+      --text-lg:   1.125rem;
+      --text-xl:   1.25rem;
+      --text-2xl:  1.5rem;
+      --text-3xl:  1.875rem;
+      --text-4xl:  2.25rem;
+
+      --space-1:  0.25rem;
+      --space-2:  0.5rem;
+      --space-3:  0.75rem;
+      --space-4:  1rem;
+      --space-5:  1.25rem;
+      --space-6:  1.5rem;
+      --space-8:  2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+
+      --content-max: 1100px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      font-size: var(--text-base);
+      color: var(--perion-graphite);
+      background-color: var(--perion-white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .page-wrapper {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      padding: 0 var(--space-8);
+    }
+
+    /* ============================================================
+       DOCUMENT HEADER — AUTHORITY ZONE
+       ============================================================ */
+    .doc-header {
+      background-color: var(--perion-midnight);
+      color: var(--perion-white);
+      padding: var(--space-10) var(--space-8) var(--space-8);
+      border-bottom: 5px solid var(--perion-amber);
+    }
+
+    .doc-header__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+    }
+
+    .doc-header__top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .brand-block__name {
+      font-size: var(--text-2xl);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--perion-white);
+      line-height: 1;
+    }
+
+    .brand-block__sub {
+      font-size: var(--text-xs);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+      margin-top: var(--space-2);
+    }
+
+    .level-badge {
+      background-color: var(--perion-amber);
+      color: var(--perion-midnight);
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: var(--space-2) var(--space-5);
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    .doc-header__title {
+      font-size: var(--text-4xl);
+      font-weight: 800;
+      color: var(--perion-white);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+
+    .doc-header__subtitle {
+      font-size: var(--text-base);
+      font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.03em;
+      max-width: 70ch;
+    }
+
+    /* Mandate Strip */
+    .mandate-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .mandate-strip__item {
+      background-color: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: var(--space-3) var(--space-4);
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .mandate-strip__label {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+      margin-bottom: var(--space-1);
+    }
+
+    .mandate-strip__value {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.8);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       ABSTRACT / PREAMBLE BLOCK
+       ============================================================ */
+    .doc-abstract {
+      background-color: var(--perion-grey);
+      border-left: 5px solid var(--perion-midnight);
+      padding: var(--space-8);
+      margin: var(--space-10) 0;
+    }
+
+    .doc-abstract__label {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+      margin-bottom: var(--space-3);
+    }
+
+    .doc-abstract p {
+      color: var(--perion-graphite);
+      font-size: var(--text-base);
+      line-height: 1.7;
+      max-width: 75ch;
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       SECTION HEADINGS
+       ============================================================ */
+    h1 {
+      font-size: var(--text-4xl);
+      font-weight: 800;
+      color: var(--perion-midnight);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: var(--perion-midnight);
+      line-height: 1.25;
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-3);
+      border-bottom: 2px solid var(--perion-amber);
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--perion-midnight);
+      line-height: 1.3;
+      margin-bottom: var(--space-4);
+      margin-top: var(--space-8);
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--perion-midnight);
+      margin-bottom: var(--space-3);
+      margin-top: var(--space-6);
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       BODY TEXT
+       ============================================================ */
+    p {
+      color: var(--perion-graphite);
+      line-height: 1.6;
+      max-width: 75ch;
+      margin-bottom: var(--space-4);
+      font-size: var(--text-base);
+    }
+
+    /* ============================================================
+       INLINE TECHNICAL TAG
+       ============================================================ */
+    .inline-technical {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--perion-midnight);
+      font-size: 0.95em;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       SECTION LABEL
+       ============================================================ */
+    .section-label {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+      margin-bottom: var(--space-2);
+      display: block;
+    }
+
+    /* ============================================================
+       SECTION DIVIDER
+       ============================================================ */
+    .section-divider {
+      height: 1px;
+      background-color: var(--perion-grey);
+      margin: var(--space-12) 0;
+    }
+
+    /* ============================================================
+       MAIN CONTENT AREA
+       ============================================================ */
+    main {
+      padding: var(--space-12) 0;
+    }
+
+    section {
+      margin-bottom: var(--space-16);
+    }
+
+    /* ============================================================
+       TABLE GOVERNANCE
+       ============================================================ */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-6) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead tr {
+      background-color: var(--perion-midnight);
+    }
+
+    th {
+      background-color: var(--perion-midnight);
+      color: var(--perion-white);
+      font-weight: 600;
+      text-align: center;
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-xs);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    td {
+      color: var(--perion-graphite);
+      text-align: left;
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid #dde1e7;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--perion-grey);
+    }
+
+    tbody tr:nth-child(odd) {
+      background-color: var(--perion-white);
+    }
+
+    tbody tr:hover {
+      background-color: #eaecef;
+    }
+
+    td:first-child {
+      font-weight: 500;
+      color: var(--perion-midnight);
+    }
+
+    /* ============================================================
+       RACI BADGE CELLS
+       ============================================================ */
+    .raci-A {
+      font-weight: 800;
+      color: var(--perion-midnight);
+      text-align: center;
+    }
+
+    .raci-R {
+      font-weight: 700;
+      color: #1a6b3a;
+      text-align: center;
+    }
+
+    .raci-C {
+      font-weight: 500;
+      color: var(--perion-graphite);
+      text-align: center;
+    }
+
+    .raci-I {
+      font-weight: 400;
+      color: #888;
+      text-align: center;
+    }
+
+    td.raci-A, td.raci-R, td.raci-C, td.raci-I {
+      font-weight: inherit;
+      color: inherit;
+    }
+
+    /* ============================================================
+       CALLOUT / WARNING BLOCKS
+       ============================================================ */
+    .callout {
+      background-color: var(--perion-grey);
+      border-left: 4px solid var(--perion-amber);
+      padding: var(--space-5) var(--space-6);
+      margin: var(--space-6) 0;
+    }
+
+    .callout__title {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+      margin-bottom: var(--space-3);
+    }
+
+    .callout p {
+      max-width: none;
+      margin-bottom: 0;
+      font-size: var(--text-sm);
+    }
+
+    /* ============================================================
+       AUTHORITY CALLOUT — DARK VARIANT
+       ============================================================ */
+    .callout--authority {
+      background-color: var(--perion-midnight);
+      border-left: 4px solid var(--perion-amber);
+      padding: var(--space-6) var(--space-8);
+      margin: var(--space-8) 0;
+    }
+
+    .callout--authority .callout__title {
+      color: var(--perion-amber);
+    }
+
+    .callout--authority p {
+      color: rgba(255,255,255,0.85);
+      font-size: var(--text-sm);
+      line-height: 1.7;
+      max-width: none;
+      margin-bottom: 0;
+      font-style: italic;
+    }
+
+    /* ============================================================
+       LIFECYCLE STAGE FLOW
+       ============================================================ */
+    .lifecycle-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 0;
+      margin: var(--space-6) 0;
+      border: 1px solid #dde1e7;
+    }
+
+    .lifecycle-stage {
+      padding: var(--space-4);
+      border-right: 1px solid #dde1e7;
+      text-align: center;
+    }
+
+    .lifecycle-stage:last-child {
+      border-right: none;
+    }
+
+    .lifecycle-stage__number {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+      margin-bottom: var(--space-2);
+    }
+
+    .lifecycle-stage__name {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--perion-midnight);
+      margin-bottom: var(--space-2);
+    }
+
+    .lifecycle-stage__owner {
+      font-size: var(--text-xs);
+      color: var(--perion-graphite);
+    }
+
+    /* ============================================================
+       FOLDER STRUCTURE BLOCK
+       ============================================================ */
+    .folder-structure {
+      background-color: var(--perion-midnight);
+      padding: var(--space-6) var(--space-8);
+      margin: var(--space-6) 0;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: var(--text-sm);
+    }
+
+    .folder-structure__line {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      display: block;
+    }
+
+    .folder-structure__dir {
+      color: var(--perion-amber);
+      font-weight: 700;
+    }
+
+    .folder-structure__comment {
+      color: rgba(255,255,255,0.4);
+      font-style: italic;
+    }
+
+    /* ============================================================
+       GOVERNANCE STEP LIST
+       ============================================================ */
+    .gov-steps {
+      list-style: none;
+      padding-left: 0;
+      margin: var(--space-4) 0;
+    }
+
+    .gov-steps li {
+      padding: var(--space-4) var(--space-4) var(--space-4) 3rem;
+      margin-bottom: var(--space-2);
+      background-color: var(--perion-grey);
+      border-left: 3px solid var(--perion-midnight);
+      position: relative;
+      counter-increment: gov-step;
+      font-size: var(--text-sm);
+      color: var(--perion-graphite);
+      line-height: 1.6;
+    }
+
+    .gov-steps {
+      counter-reset: gov-step;
+    }
+
+    .gov-steps li::before {
+      content: counter(gov-step);
+      position: absolute;
+      left: var(--space-3);
+      top: 50%;
+      transform: translateY(-50%);
+      font-weight: 800;
+      font-size: var(--text-lg);
+      color: var(--perion-amber);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       BULLET LISTS
+       ============================================================ */
+    ul {
+      padding-left: var(--space-6);
+      margin-bottom: var(--space-4);
+    }
+
+    li {
+      color: var(--perion-graphite);
+      line-height: 1.6;
+      margin-bottom: var(--space-2);
+      font-size: var(--text-base);
+    }
+
+    li strong {
+      color: var(--perion-midnight);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       RACI LEGEND
+       ============================================================ */
+    .raci-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      margin: var(--space-6) 0;
+      padding: var(--space-4);
+      background-color: var(--perion-grey);
+      border-top: 3px solid var(--perion-midnight);
+    }
+
+    .raci-legend__item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+    }
+
+    .raci-legend__code {
+      font-weight: 800;
+      font-size: var(--text-base);
+      color: var(--perion-midnight);
+      min-width: 1.5rem;
+    }
+
+    .raci-legend__desc {
+      color: var(--perion-graphite);
+    }
+
+    /* ============================================================
+       VERSION SCHEME BLOCK
+       ============================================================ */
+    .version-scheme {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: var(--space-4);
+      margin: var(--space-6) 0;
+    }
+
+    .version-scheme__item {
+      border: 1px solid #dde1e7;
+      padding: var(--space-4);
+      border-top: 3px solid var(--perion-amber);
+    }
+
+    .version-scheme__label {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--perion-midnight);
+      margin-bottom: var(--space-2);
+    }
+
+    .version-scheme__desc {
+      font-size: var(--text-sm);
+      color: var(--perion-graphite);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       ASSET PLACEHOLDER
+       ============================================================ */
+    .asset-placeholder {
+      border: 2px dashed var(--perion-midnight);
+      background-color: var(--perion-grey);
+      padding: var(--space-10) var(--space-8);
+      text-align: center;
+      margin: var(--space-8) 0;
+    }
+
+    .asset-placeholder__label {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+      background-color: var(--perion-midnight);
+      display: inline-block;
+      padding: var(--space-1) var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .asset-placeholder__description {
+      font-size: var(--text-sm);
+      color: var(--perion-midnight);
+      font-weight: 500;
+      max-width: 60ch;
+      margin: 0 auto;
+    }
+
+    /* ============================================================
+       LEVEL HIERARCHY VISUAL
+       ============================================================ */
+    .level-hierarchy {
+      border: 1px solid #dde1e7;
+      overflow: hidden;
+      margin: var(--space-6) 0;
+    }
+
+    .level-hierarchy__row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr 1fr;
+      border-bottom: 1px solid #dde1e7;
+    }
+
+    .level-hierarchy__row:last-child {
+      border-bottom: none;
+    }
+
+    .level-hierarchy__row--header {
+      background-color: var(--perion-midnight);
+    }
+
+    .level-hierarchy__cell {
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--perion-graphite);
+      border-right: 1px solid #dde1e7;
+      line-height: 1.5;
+    }
+
+    .level-hierarchy__cell:last-child {
+      border-right: none;
+    }
+
+    .level-hierarchy__row--header .level-hierarchy__cell {
+      color: var(--perion-white);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-align: center;
+      border-right-color: rgba(255,255,255,0.08);
+    }
+
+    .level-hierarchy__badge {
+      font-weight: 800;
+      font-size: var(--text-base);
+      color: var(--perion-midnight);
+      text-align: center;
+    }
+
+    .level-hierarchy__row:nth-child(even):not(.level-hierarchy__row--header) {
+      background-color: var(--perion-grey);
+    }
+
+    /* ============================================================
+       CONFIDENTIALITY BANNER
+       ============================================================ */
+    .confidentiality-banner {
+      background-color: var(--perion-grey);
+      border-left: 4px solid var(--perion-amber);
+      padding: var(--space-4) var(--space-6);
+      margin: var(--space-8) 0;
+    }
+
+    .confidentiality-banner p {
+      font-size: var(--text-sm);
+      color: var(--perion-graphite);
+      line-height: 1.6;
+      max-width: none;
+      margin-bottom: 0;
+    }
+
+    .confidentiality-banner strong {
+      color: var(--perion-midnight);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       DOCUMENT FOOTER
+       ============================================================ */
+    .doc-footer {
+      background-color: var(--perion-midnight);
+      color: rgba(255,255,255,0.6);
+      padding: var(--space-10) var(--space-8);
+      border-top: 5px solid var(--perion-amber);
+    }
+
+    .doc-footer__inner {
+      max-width: var(--content-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    .doc-footer__block strong {
+      color: var(--perion-amber);
+      display: block;
+      font-size: var(--text-xs);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+
+    .doc-footer__block p,
+    .doc-footer__block span {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      display: block;
+      max-width: none;
+      margin-bottom: 0;
+    }
+
+    .doc-footer__sig {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: var(--space-3);
+      margin-top: var(--space-3);
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ============================================================
+       EXPIRY WARNING BLOCK — Section 4.3
+       ============================================================ */
+    .expiry-warning {
+      border: 2px solid var(--perion-amber);
+      padding: var(--space-5) var(--space-6);
+      margin: var(--space-6) 0;
+      background-color: #fffae8;
+    }
+
+    .expiry-warning__label {
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+      display: block;
+      margin-bottom: var(--space-3);
+    }
+
+    .expiry-warning p {
+      font-size: var(--text-sm);
+      color: var(--perion-graphite);
+      max-width: none;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    .expiry-warning strong { color: var(--perion-midnight); font-weight: 700; }
+
+    /* ============================================================
+       RBAC ACCESS TABLE — Section 5.1
+       ============================================================ */
+    .rbac-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+    }
+
+    .rbac-tag--edit {
+      background-color: var(--perion-midnight);
+      color: var(--perion-white);
+    }
+
+    .rbac-tag--read {
+      background-color: var(--perion-grey);
+      color: var(--perion-graphite);
+      border: 1px solid #ccc;
+    }
+
+    /* ============================================================
+       TENDER FREEZE STATUS BLOCK — Section 6.1
+       ============================================================ */
+    .freeze-block {
+      border: 2px solid var(--perion-midnight);
+      margin: var(--space-6) 0;
+      overflow: hidden;
+    }
+
+    .freeze-block__header {
+      background-color: var(--perion-midnight);
+      padding: var(--space-3) var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .freeze-block__badge {
+      background-color: var(--perion-amber);
+      color: var(--perion-midnight);
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: var(--space-1) var(--space-3);
+      flex-shrink: 0;
+    }
+
+    .freeze-block__header-title {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--perion-white);
+      letter-spacing: 0.03em;
+    }
+
+    .freeze-block__body {
+      padding: var(--space-5) var(--space-6);
+      background-color: var(--perion-white);
+    }
+
+    .freeze-block__body p {
+      font-size: var(--text-sm);
+      max-width: none;
+      margin-bottom: var(--space-3);
+    }
+
+    .freeze-block__body p:last-child { margin-bottom: 0; }
+
+    /* ============================================================
+       LIFECYCLE FLOW VISUAL — Section 7.1
+       ============================================================ */
+    .lifecycle-flow-visual {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0;
+      margin: var(--space-6) 0 var(--space-4);
+      border: 1px solid #dde1e7;
+      overflow: hidden;
+    }
+
+    .lf-stage {
+      padding: var(--space-3) var(--space-2);
+      border-right: 1px solid #dde1e7;
+      text-align: center;
+      background-color: var(--perion-white);
+    }
+
+    .lf-stage:last-child { border-right: none; }
+
+    .lf-stage--active {
+      background-color: var(--perion-midnight);
+    }
+
+    .lf-stage__num {
+      font-size: var(--text-xs);
+      font-weight: 800;
+      color: var(--perion-amber);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: var(--space-1);
+    }
+
+    .lf-stage__name {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--perion-midnight);
+      margin-bottom: var(--space-1);
+    }
+
+    .lf-stage--active .lf-stage__name {
+      color: var(--perion-amber);
+    }
+
+    .lf-stage__owner {
+      font-size: 0.68rem;
+      color: #999;
+      line-height: 1.3;
+    }
+
+    .lf-stage--active .lf-stage__owner {
+      color: rgba(255,255,255,0.55);
+    }
+
+    /* ============================================================
+       CHANGE-IMPACT CALLOUT — Section 7.2
+       ============================================================ */
+    .impact-sweep-block {
+      border: 2px solid var(--perion-midnight);
+      margin: var(--space-6) 0;
+      overflow: hidden;
+    }
+
+    .impact-sweep-block__header {
+      background-color: var(--perion-midnight);
+      padding: var(--space-3) var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .impact-sweep-block__label {
+      font-size: var(--text-xs);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--perion-amber);
+    }
+
+    .impact-sweep-block__body {
+      padding: var(--space-5) var(--space-6);
+      background-color: var(--perion-grey);
+    }
+
+    .impact-sweep-block__body p {
+      font-size: var(--text-sm);
+      max-width: none;
+      margin-bottom: 0;
+    }
+
+    /* ============================================================
+       SECTION ORDER FLOW — Section 9.1
+       ============================================================ */
+    .section-order-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: var(--space-6) 0;
+      border: 1px solid #dde1e7;
+      overflow: hidden;
+    }
+
+    .sof-step {
+      padding: var(--space-4) var(--space-4);
+      border-right: 1px solid #dde1e7;
+    }
+
+    .sof-step:last-child { border-right: none; }
+
+    .sof-step__num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--perion-grey);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+
+    .sof-step__title {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--perion-midnight);
+      margin-bottom: var(--space-1);
+    }
+
+    .sof-step__desc {
+      font-size: var(--text-xs);
+      color: var(--perion-graphite);
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 768px) {
+      .doc-header__top-bar { flex-direction: column; }
+      .doc-header__title { font-size: var(--text-2xl); }
+      .mandate-strip { flex-direction: column; }
+      .doc-footer__inner { grid-template-columns: 1fr; }
+      .level-hierarchy__row { grid-template-columns: 60px 1fr; }
+      .level-hierarchy__cell:nth-child(3),
+      .level-hierarchy__cell:nth-child(4) { display: none; }
+      .lifecycle-flow { grid-template-columns: repeat(2, 1fr); }
+      .page-wrapper { padding: 0 var(--space-4); }
+    }
+
+    @media print {
+      .doc-header { break-after: page; }
+      h2 { break-before: auto; }
+      table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       DOCUMENT HEADER — LEVEL 6 AUTHORITY ZONE
+       ============================================================ -->
+  <header class="doc-header" role="banner">
+    <div class="doc-header__inner page-wrapper">
+
+      <div class="doc-header__top-bar">
+        <div class="brand-block">
+          <div class="brand-block__name">Perion Lighting</div>
+          <div class="brand-block__sub">A Sunbird Lighting Company</div>
+        </div>
+        <div class="level-badge">Level 6 — Meta / Governance</div>
+      </div>
+
+      <h1 class="doc-header__title">Enterprise Documentation Control Framework</h1>
+      <p class="doc-header__subtitle">Meta / Governance Authority — The authoritative layer governing creation, validation, storage, and distribution of all technical and commercial artifacts within the Perion Documentation System.</p>
+
+      <div class="mandate-strip" role="contentinfo">
+        <div class="mandate-strip__item">
+          <div class="mandate-strip__label">Governance Level</div>
+          <div class="mandate-strip__value">Level 6 — Meta / Governance</div>
+        </div>
+        <div class="mandate-strip__item">
+          <div class="mandate-strip__label">Release Date</div>
+          <div class="mandate-strip__value">February 26, 2026</div>
+        </div>
+        <div class="mandate-strip__item">
+          <div class="mandate-strip__label">Document Status</div>
+          <div class="mandate-strip__value">Approved — Controlled Copy</div>
+        </div>
+        <div class="mandate-strip__item">
+          <div class="mandate-strip__label">Classification</div>
+          <div class="mandate-strip__value">Commercial-in-Confidence</div>
+        </div>
+        <div class="mandate-strip__item">
+          <div class="mandate-strip__label">Archive Retention</div>
+          <div class="mandate-strip__value"><span class="inline-technical">7 Years</span> — Legal Defensibility</div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN DOCUMENT BODY
+       ============================================================ -->
+  <main id="main-content">
+    <div class="page-wrapper">
+
+      <!-- ========================================================
+           PREAMBLE / FRAMEWORK ABSTRACT
+           ======================================================== -->
+      <div class="doc-abstract" role="note" aria-label="Framework abstract">
+        <div class="doc-abstract__label">Framework Abstract</div>
+        <p>
+          This document establishes a comprehensive governance hierarchy designed to protect the accuracy and consistency of Perion Lighting's technical and commercial records. By implementing a six-level control framework, the organization ensures that engineering specifications remain the "technical truth" and are never diluted by marketing or regional adaptations. The system introduces a mandatory "Tender Freeze" protocol, which locks verified documentation to provide a legally defensible and unalterable foundation during active bidding cycles. Ultimately, this framework centralizes accountability and version control, mandating that only specific authorized leaders can approve changes to the company's definitive master archive.
+        </p>
+      </div>
+
+      <!-- Governance Preamble -->
+      <section aria-labelledby="heading-preamble">
+        <p>
+          The transition from a basic governance structure to a robust enterprise documentation control framework is a mandatory evolution for organizations operating within complex engineering, procurement, and high-security environments. This framework, established as Level 6 (Meta / Governance), serves as the authoritative layer that governs the creation, validation, storage, and distribution of all technical and commercial artifacts within the system. By establishing a canonical layout authority and strict level separation logic, the framework ensures that "Technical Truth" is preserved across the entire documentation stack, preventing the phenomenon of "document drift" which frequently compromises the integrity of technical specifications during marketing distillation or multi-regional expansion. This report outlines the mandatory rules, structural hierarchies, and digital control environments required to maintain an audit-defensible and legally robust documentation ecosystem.
+        </p>
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 1 — GOVERNANCE SYSTEM ARCHITECTURE
+           ======================================================== -->
+      <section aria-labelledby="heading-architecture">
+        <span class="section-label">Section 1</span>
+        <h2 id="heading-architecture">Governance System Architecture</h2>
+
+        <p>
+          The governance system is architected as a six-level vertical hierarchy. Each level maintains a distinct functional boundary and audience, ensuring that technical engineering data is never conflated with commercial narratives or branding guidelines. This architecture is designed to facilitate a unidirectional flow of content validation while allowing for a structured escalation path for deviations or disputes.
+        </p>
+
+        <!-- 1.1 Visual Hierarchy -->
+        <h3 id="heading-hierarchy">1.1 Visual Hierarchy and Level Definitions</h3>
+
+        <p>
+          The hierarchical architecture ensures that every document is anchored to its functional purpose. The separation logic prevents content from "crossing levels," which is essential for maintaining the integrity of technical specifications during procurement cycles.
+        </p>
+
+        <div class="table-wrapper">
+          <table aria-label="Six-level documentation hierarchy">
+            <thead>
+              <tr>
+                <th scope="col">Level</th>
+                <th scope="col">Functional Identity</th>
+                <th scope="col">Governing Mandate</th>
+                <th scope="col">Primary Audience</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Level 1</td>
+                <td>Customer-Facing PDS</td>
+                <td>Value proposition and market positioning.</td>
+                <td>Customers, Distributors</td>
+              </tr>
+              <tr>
+                <td>Level 2</td>
+                <td>Technical TDS</td>
+                <td>Single source of technical and engineering truth.</td>
+                <td>Engineers, Technical Buyers</td>
+              </tr>
+              <tr>
+                <td>Level 3</td>
+                <td>Procurement &amp; BOM</td>
+                <td>Commercial execution and ordering logic.</td>
+                <td>Procurement, Operations</td>
+              </tr>
+              <tr>
+                <td>Level 4</td>
+                <td>Compliance &amp; Certs</td>
+                <td>Evidence layer and regulatory declarations.</td>
+                <td>Auditors, Tender Boards</td>
+              </tr>
+              <tr>
+                <td>Level 5</td>
+                <td>Brand &amp; Design</td>
+                <td>Visual system and layout control.</td>
+                <td>Designers, Marketing</td>
+              </tr>
+              <tr>
+                <td>Level 6</td>
+                <td>Governance Authority</td>
+                <td>Meta-control and structural authority.</td>
+                <td>Executive Board, Auditors</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 1.2 Content Flow -->
+        <h3 id="heading-content-flow">1.2 Content Flow and Escalation Path</h3>
+
+        <p>
+          The content flow is governed by a technical-first logic. Engineering specifications defined at Level 2 provide the "Technical Truth" which informs the market-ready narratives at Level 1. Conversely, procurement logic at Level 3 must adhere to the constraints defined in Level 2. The escalation path for any deviation from this hierarchy is vertical. If a marketing requirement at Level 1 conflicts with an engineering specification at Level 2, the dispute must be escalated to the Level 6 Governance Authority for resolution. Unauthorized modifications to the canonical layout at any level are prohibited and trigger an immediate "Invalidation Notice" from the Level 6 board.
+        </p>
+
+        <div class="callout" role="note" aria-label="Content flow governance note">
+          <div class="callout__title">Content Flow — Technical-First Logic</div>
+          <p>
+            The flow of content begins at the technical authority layer (Level 2). Any specification change at this level triggers a mandatory assessment of the downstream levels, particularly Level 3 (Procurement) and Level 4 (Compliance). This ensures that the physical hardware listed in the Bill of Materials (BOM) remains in absolute alignment with the engineering certifications and the customer-facing data sheets.
+          </p>
+        </div>
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 2 — RACI MATRIX
+           ======================================================== -->
+      <section aria-labelledby="heading-raci">
+        <span class="section-label">Section 2</span>
+        <h2 id="heading-raci">RACI Matrix (Mandatory Decision Authority)</h2>
+
+        <p>
+          The management of an enterprise-grade documentation stack requires the formal assignment of decision authority. This is achieved through a RACI matrix (Responsible, Accountable, Consulted, Informed), which defines the roles of Product Management, Engineering, Marketing, Operations, and the Executive Board across the document lifecycle.
+        </p>
+
+        <!-- 2.1 Formal RACI Matrix -->
+        <h3 id="heading-raci-matrix">2.1 Formal RACI Matrix</h3>
+
+        <p>
+          The following matrix establishes the mandatory roles for documentation control. In this framework, "Accountability" is restricted to a single role per task to ensure clarity of ownership.
+        </p>
+
+        <div class="table-wrapper">
+          <table aria-label="RACI matrix for documentation control">
+            <thead>
+              <tr>
+                <th scope="col">Task / Activity</th>
+                <th scope="col">Product Management</th>
+                <th scope="col">Engineering</th>
+                <th scope="col">Marketing</th>
+                <th scope="col">Operations</th>
+                <th scope="col">Executive</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Content Creation</td>
+                <td class="raci-A">A</td>
+                <td class="raci-C">C</td>
+                <td class="raci-C">C</td>
+                <td class="raci-I">I</td>
+                <td class="raci-I">I</td>
+              </tr>
+              <tr>
+                <td>Technical Validation</td>
+                <td class="raci-C">C</td>
+                <td class="raci-A">A</td>
+                <td class="raci-I">I</td>
+                <td class="raci-C">C</td>
+                <td class="raci-I">I</td>
+              </tr>
+              <tr>
+                <td>Compliance Approval</td>
+                <td class="raci-I">I</td>
+                <td class="raci-R">R</td>
+                <td class="raci-I">I</td>
+                <td class="raci-C">C</td>
+                <td class="raci-A">A</td>
+              </tr>
+              <tr>
+                <td>Final Release Auth</td>
+                <td class="raci-C">C</td>
+                <td class="raci-C">C</td>
+                <td class="raci-C">C</td>
+                <td class="raci-A">A</td>
+                <td class="raci-C">C</td>
+              </tr>
+              <tr>
+                <td>Archive Control</td>
+                <td class="raci-I">I</td>
+                <td class="raci-I">I</td>
+                <td class="raci-I">I</td>
+                <td class="raci-A">A</td>
+                <td class="raci-I">I</td>
+              </tr>
+              <tr>
+                <td>Structural Revision</td>
+                <td class="raci-C">C</td>
+                <td class="raci-C">C</td>
+                <td class="raci-C">C</td>
+                <td class="raci-R">R</td>
+                <td class="raci-A">A</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RACI Legend -->
+        <div class="raci-legend" role="note" aria-label="RACI legend">
+          <div class="raci-legend__item">
+            <span class="raci-legend__code">R</span>
+            <span class="raci-legend__desc">Responsible — The entity that performs the work to complete the task.</span>
+          </div>
+          <div class="raci-legend__item">
+            <span class="raci-legend__code">A</span>
+            <span class="raci-legend__desc">Accountable — The entity with the final decision authority and "veto" power.</span>
+          </div>
+          <div class="raci-legend__item">
+            <span class="raci-legend__code">C</span>
+            <span class="raci-legend__desc">Consulted — Subject matter experts whose input is required before the task is finalized.</span>
+          </div>
+          <div class="raci-legend__item">
+            <span class="raci-legend__code">I</span>
+            <span class="raci-legend__desc">Informed — Stakeholders who are notified of the task's completion or the decision's outcome.</span>
+          </div>
+        </div>
+
+        <!-- 2.2 Clarification -->
+        <h3 id="heading-raci-clarification">2.2 Clarification of Final Decision Authority</h3>
+
+        <p>
+          Final decision authority for all technical specifications rests with the Engineering lead, while final release authorization for "Tender-Grade" documents rests with Operations. In the event of an irreconcilable conflict between departments, the Executive layer (CEO) serves as the ultimate arbiter, specifically for documents that carry legal or regulatory liability, such as Compliance Appendices.
+        </p>
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 3 — ESCALATION & DISPUTE PROTOCOL
+           ======================================================== -->
+      <section aria-labelledby="heading-escalation">
+        <span class="section-label">Section 3</span>
+        <h2 id="heading-escalation">Escalation &amp; Dispute Protocol</h2>
+
+        <p>
+          Disputes regarding document content or structural deviations must be resolved through a formal protocol to prevent the degradation of technical standards. The Level 6 Meta-Governance Board serves as the review board for all such escalations.
+        </p>
+
+        <!-- 3.1 Engineering vs Marketing -->
+        <h3 id="heading-eng-mkt-conflict">3.1 Engineering vs. Marketing Conflict Resolution</h3>
+
+        <p>
+          A common point of friction exists between the engineering requirement for technical accuracy and the marketing desire for simplified messaging. The protocol mandates that the Technical Data Sheet (TDS) at Level 2 is the primary authority. Marketing narratives at Level 1 may simplify information but must never contradict the engineering thresholds defined in Level 2. Any attempt to soften technical constraints for marketing purposes constitutes a violation of governance and shall be rejected by the Engineering lead during the review phase.
+        </p>
+
+        <!-- 3.2 Compliance Dispute -->
+        <h3 id="heading-compliance-dispute">3.2 Compliance Dispute Escalation</h3>
+
+        <p>
+          Disputes regarding compliance status (Level 4) often occur when product updates move faster than third-party laboratory certifications. In such cases, the document status must remain in "REVIEW" or "DRAFT" and cannot be promoted to "FINAL" for external distribution. If a sales lead requires the document for a tender, the escalation path requires the CEO to sign a formal "Manufacturer's Declaration" to bridge the evidence gap, provided the engineering data supports the claim.
+        </p>
+
+        <!-- 3.3 Distributor Deviation -->
+        <h3 id="heading-distributor-deviation">3.3 Distributor Deviation and Unauthorized Circulation</h3>
+
+        <p>
+          Distributors are prohibited from modifying any Perion Lighting document. Any deviation discovered in a regional market triggers an immediate "Unauthorized Document Circulation Response". This involves:
+        </p>
+
+        <ol class="gov-steps" aria-label="Unauthorized circulation response steps">
+          <li>Immediate notification to the distributor to cease distribution of the non-approved version.</li>
+          <li>The issuance of the current "Controlled Release" version to all affected parties.</li>
+          <li>A formal audit of the distributor's regional documentation portal.</li>
+        </ol>
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 4 — AUDIT & REVIEW CADENCE
+           ======================================================== -->
+      <section aria-labelledby="heading-audit">
+        <span class="section-label">Section 4</span>
+        <h2 id="heading-audit">Audit &amp; Review Cadence</h2>
+
+        <p>
+          Enterprise governance is not a static state but a continuous process of verification. The framework mandates a scheduled audit cadence to ensure all documentation remains current, compliant, and accurate.
+        </p>
+
+        <!-- 4.1 Scheduled Review Cycles -->
+        <h3 id="heading-review-cycles">4.1 Scheduled Review Cycles</h3>
+
+        <p>
+          The following review cycles are mandatory for the maintenance of the "Audit-Grade" status of the documentation stack:
+        </p>
+
+        <ol class="gov-steps" aria-label="Mandatory review cycle schedule">
+          <li>
+            <strong>Annual Full Documentation Review:</strong> A comprehensive audit of every document in the /Perion_Documentation master repository. This review verifies that the structural integrity of the six levels is maintained and that no "structural drift" has occurred.
+          </li>
+          <li>
+            <strong>Quarterly Compliance Review:</strong> A targeted audit of Level 4 documents. This cycle ensures that ISO certifications, laboratory test reports (e.g., <span class="inline-technical">IP69K</span>), and EMC safety declarations are valid and that renewal processes have been initiated for any certificates nearing expiry.
+          </li>
+        </ol>
+
+        <!-- 4.2 Trigger Events -->
+        <h3 id="heading-trigger-events">4.2 Trigger Events for Forced Revision</h3>
+
+        <p>
+          In addition to scheduled reviews, certain events mandate an immediate "Forced Revision" of the documentation regardless of the scheduled audit cycle:
+        </p>
+
+        <ol class="gov-steps" aria-label="Forced revision trigger events">
+          <li>
+            <strong>Technical / Engineering Changes:</strong> Any change to hardware — such as a shift in LED binning, a change in the cable's UV-resistance compound, or a Power Pack firmware revision — requires a major version update (vX.0) to Level 2 and a downstream compatibility review of Level 3 documents.
+          </li>
+          <li>
+            <strong>Regulatory Updates:</strong> Changes in international safety or environmental standards — such as RoHS/REACH amendments or revised IEC 60529 ingress test parameters — mandate an immediate revision of Level 4 compliance declarations. The document status returns to "REVIEW" pending re-certification.
+          </li>
+          <li>
+            <strong>Distributor Inquiries / Legal Challenges:</strong> If a technical specification is formally challenged in a legal, procurement, or adjudication setting, the document must undergo an immediate verification audit by the Engineering and Compliance teams before any response is issued.
+          </li>
+        </ol>
+
+        <!-- 4.3 Expiry Policy -->
+        <h3 id="heading-expiry">4.3 Expiry Policy for Outdated Certifications</h3>
+
+        <p>
+          Certifications that have reached their expiration date are considered "invalidating artifacts" within the Perion governance system. A document dependent on an expired certification cannot be submitted for tender, distributed externally, or promoted beyond "REVIEW" status.
+        </p>
+
+        <div class="expiry-warning" role="alert" aria-label="Certification expiry governance rule">
+          <span class="expiry-warning__label">Mandatory Expiry Governance Rule — Operations Accountable</span>
+          <p>
+            Any document relying on an expired certification must be immediately moved to <strong>"REVIEW"</strong> status and watermarked <strong>"EXPIRED – NOT FOR TENDER SUBMISSION"</strong>. It is the sole responsibility of Operations to track expiry dates in the Master Index and trigger the renewal process at least <span class="inline-technical">90 Days</span> prior to expiry. Failure to initiate renewal within this window constitutes a governance breach requiring formal escalation to the Level 6 Meta-Governance Board.
+          </p>
+        </div>
+
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 5 — DIGITAL CONTROL ENVIRONMENT
+           ======================================================== -->
+      <section aria-labelledby="heading-digital">
+        <span class="section-label">Section 5</span>
+        <h2 id="heading-digital">Digital Control Environment</h2>
+
+        <p>
+          The digital environment where the "Single Source of Truth" is housed must be managed with the same level of rigor as the documents themselves. Control over access, storage, and archival is central to maintaining an audit-defensible system.
+        </p>
+
+        <!-- 5.1 Master File Storage -->
+        <h3 id="heading-storage">5.1 Master File Storage and Access Hierarchy</h3>
+
+        <p>
+          The canonical master files must be stored in a centralized, secured location, specifically the /Perion_Documentation root folder. The subfolder structure is strictly defined to mirror the six-level document hierarchy:
+        </p>
+
+        <div class="folder-structure" role="figure" aria-label="Master file storage structure">
+          <code>
+            <span class="folder-structure__line"><span class="folder-structure__dir">/Perion_Documentation</span> <span class="folder-structure__comment">— Root: Single Source of Truth</span></span>
+            <span class="folder-structure__line">  <span class="folder-structure__dir">/PDS</span>         <span class="folder-structure__comment">— Level 1: Customer-facing sheets</span></span>
+            <span class="folder-structure__line">  <span class="folder-structure__dir">/TDS</span>         <span class="folder-structure__comment">— Level 2: Technical engineering sheets</span></span>
+            <span class="folder-structure__line">  <span class="folder-structure__dir">/Procurement</span>  <span class="folder-structure__comment">— Level 3: Ordering and BOM guides</span></span>
+            <span class="folder-structure__line">  <span class="folder-structure__dir">/Compliance</span>   <span class="folder-structure__comment">— Level 4: Certifications and declarations</span></span>
+            <span class="folder-structure__line">  <span class="folder-structure__dir">/Brand</span>        <span class="folder-structure__comment">— Level 5: Design assets</span></span>
+            <span class="folder-structure__line">  <span class="folder-structure__dir">/Archive</span>      <span class="folder-structure__comment">— Superseded and obsolete documents</span></span>
+          </code>
+        </div>
+
+        <p>
+          Access control follows a Role-Based Access Control (RBAC) model. Only the "Accountable" role for a specific level has editing rights. All other stakeholders are restricted to "Read-Only" access on "FINAL" versions.
+        </p>
+
+        <div class="table-wrapper">
+          <table aria-label="RBAC access rights by document level">
+            <thead>
+              <tr>
+                <th scope="col">Level</th>
+                <th scope="col">Document Type</th>
+                <th scope="col">Edit Rights</th>
+                <th scope="col">Read-Only Access</th>
+                <th scope="col">Governance Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>L1</td>
+                <td>PDS — Customer-Facing</td>
+                <td><span class="rbac-tag rbac-tag--edit">Product Mgmt</span></td>
+                <td>All stakeholders</td>
+                <td>All values must be validated in L2 before inclusion.</td>
+              </tr>
+              <tr>
+                <td>L2</td>
+                <td>TDS — Engineering Truth</td>
+                <td><span class="rbac-tag rbac-tag--edit">Engineering</span></td>
+                <td>All stakeholders</td>
+                <td>Specification changes here cascade to L3 and L4.</td>
+              </tr>
+              <tr>
+                <td>L3</td>
+                <td>Procurement &amp; BOM</td>
+                <td><span class="rbac-tag rbac-tag--edit">Operations</span></td>
+                <td>All stakeholders</td>
+                <td>Must align exactly with L2 engineering constraints.</td>
+              </tr>
+              <tr>
+                <td>L4</td>
+                <td>Compliance &amp; Certs</td>
+                <td><span class="rbac-tag rbac-tag--edit">Executive</span></td>
+                <td>Auditors, Procurement</td>
+                <td>Cannot reach FINAL while certifications are expired or pending.</td>
+              </tr>
+              <tr>
+                <td>L5</td>
+                <td>Brand &amp; Design</td>
+                <td><span class="rbac-tag rbac-tag--edit">Marketing</span></td>
+                <td>All stakeholders</td>
+                <td>Visual deviations require an Engineering Change Order (ECO) equivalent.</td>
+              </tr>
+              <tr>
+                <td>L6</td>
+                <td>Governance Authority</td>
+                <td><span class="rbac-tag rbac-tag--edit">Executive Board</span></td>
+                <td><span class="rbac-tag rbac-tag--read">Read-Only — All</span></td>
+                <td>Meta-authority document. Amendments require board-level resolution.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 5.2 Version Locking -->
+        <h3 id="heading-version-locking">5.2 Version Locking and Backup Policy</h3>
+
+        <p>
+          Once a document is approved as "FINAL," it must be version-locked to prevent accidental modification. Any further changes require the initiation of a new version (e.g., from v1.0 to v1.1 for minor corrections; v1.0 to v2.0 for hardware or compliance changes).
+        </p>
+
+        <div class="version-scheme" aria-label="Version scheme and backup policy">
+          <div class="version-scheme__item">
+            <div class="version-scheme__label">Major Version (vX.0)</div>
+            <div class="version-scheme__desc">Triggered by a hardware change, compliance update, structural layout revision, or certification status change. Requires Change-Impact Sweep across all affected levels.</div>
+          </div>
+          <div class="version-scheme__item">
+            <div class="version-scheme__label">Minor Version (v0.Y)</div>
+            <div class="version-scheme__desc">Triggered by editorial corrections, formatting clarifications, or minor branding updates. Engineering validation is not required, but Operations must approve release.</div>
+          </div>
+          <div class="version-scheme__item">
+            <div class="version-scheme__label">Backup Policy</div>
+            <div class="version-scheme__desc">The entire /Perion_Documentation repository must be backed up daily to a secure, off-site location. Disaster recovery must be verifiable within a <span class="inline-technical">4-hour</span> RTO window.</div>
+          </div>
+          <div class="version-scheme__item">
+            <div class="version-scheme__label">Archive Retention</div>
+            <div class="version-scheme__desc">All technical specifications and compliance evidence must be retained for a minimum of <span class="inline-technical">7 Years</span> from date of supersession. Mandatory for legal defensibility in mining and critical infrastructure sectors.</div>
+          </div>
+        </div>
+
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 6 — TENDER FREEZE & SUBMISSION PROTOCOL
+           ======================================================== -->
+      <section aria-labelledby="heading-tender">
+        <span class="section-label">Section 6</span>
+        <h2 id="heading-tender">Tender Freeze &amp; Submission Protocol</h2>
+
+        <p>
+          In the context of government and large-scale enterprise procurement, the stability of technical claims is paramount. The "Tender Freeze" protocol prevents the loss of credibility that occurs when technical specifications change mid-submission.
+        </p>
+
+        <!-- 6.1 The Freeze Rule -->
+        <h3 id="heading-freeze-rule">6.1 The Freeze Rule and Revision Prohibition</h3>
+
+        <p>
+          A "Tender Freeze" is a state where the active version of a document is locked and cannot be updated, regardless of any internal revisions, until the tender adjudication period is formally closed.
+        </p>
+
+        <div class="freeze-block" role="note" aria-label="Tender Freeze active status block">
+          <div class="freeze-block__header">
+            <div class="freeze-block__badge">Tender Freeze Active</div>
+            <div class="freeze-block__header-title">Document Locked — All Revisions Prohibited Until Adjudication Complete</div>
+          </div>
+          <div class="freeze-block__body">
+            <p>
+              <strong>Prohibition of Mid-Tender Revision:</strong> Revisions to submitted documents are prohibited once the tender deadline has passed, unless formally requested in writing by the tender adjudication board for clarification purposes only.
+            </p>
+            <p>
+              <strong>Version Stamping:</strong> Every document submitted must carry a unique submission-specific version identifier — for example, <span class="inline-technical">PRN-TDS-V1.0-TENDER-2026-REF01</span> — to ensure the adjudicators are reviewing the exact canonical version intended for that bid. This identifier is appended to the document ID field in the footer governance zone.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table aria-label="Tender freeze rule reference table">
+            <thead>
+              <tr>
+                <th scope="col">Freeze Control</th>
+                <th scope="col">Rule</th>
+                <th scope="col">Enforcement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mid-Tender Revision</td>
+                <td>Prohibited. Any internal revision is queued and held until adjudication is closed.</td>
+                <td>Operations</td>
+              </tr>
+              <tr>
+                <td>Version Stamping</td>
+                <td>Unique submission ID mandatory. Format: PRN-[Level]-[Version]-TENDER-[Year]-REF[XX].</td>
+                <td>Operations</td>
+              </tr>
+              <tr>
+                <td>Clarification Requests</td>
+                <td>Responses to board clarification requests must be logged and signed off by Engineering and CEO.</td>
+                <td>Engineering / Executive</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 6.2 Formal Supersession Rules -->
+        <h3 id="heading-supersession">6.2 Formal Supersession Rules</h3>
+
+        <p>
+          When a new version of a document is released after a tender freeze is lifted, it must follow formal supersession rules. The new version must explicitly state which version it replaces. The superseded version is immediately removed from active distribution folders and moved to /Archive to prevent accidental use in future tenders.
+        </p>
+
+        <div class="table-wrapper">
+          <table aria-label="Supersession workflow and rules">
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">Requirement</th>
+                <th scope="col">Destination Folder</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>New Version Released</td>
+                <td>Must explicitly reference the version it supersedes in the Revision History block.</td>
+                <td>/PDS, /TDS, or relevant level folder.</td>
+              </tr>
+              <tr>
+                <td>Superseded Version</td>
+                <td>Removed from all active folders immediately upon release of new version.</td>
+                <td>/Archive — with supersession date stamped.</td>
+              </tr>
+              <tr>
+                <td>Freeze Lift Confirmation</td>
+                <td>Formal Operations sign-off required before any revision work commences post-freeze.</td>
+                <td>Draft lifecycle stage — standard gate process resumes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 7 — DOCUMENT LIFECYCLE FLOW
+           ======================================================== -->
+      <section aria-labelledby="heading-lifecycle">
+        <span class="section-label">Section 7</span>
+        <h2 id="heading-lifecycle">Document Lifecycle Flow</h2>
+
+        <p>
+          The document lifecycle is a structured progression from an internal idea to an archived piece of historical evidence. Each stage has defined responsibilities and mandatory gates that must be passed before the document can advance.
+        </p>
+
+        <!-- 7.1 Lifecycle Stages -->
+        <h3 id="heading-lifecycle-stages">7.1 Lifecycle Stages</h3>
+
+        <!-- Lifecycle visual flow -->
+        <div class="lifecycle-flow-visual" aria-label="Document lifecycle stage flow diagram">
+          <div class="lf-stage">
+            <span class="lf-stage__num">01</span>
+            <div class="lf-stage__name">Draft</div>
+            <div class="lf-stage__owner">Product Mgmt</div>
+          </div>
+          <div class="lf-stage">
+            <span class="lf-stage__num">02</span>
+            <div class="lf-stage__name">Review</div>
+            <div class="lf-stage__owner">Eng / Mktg</div>
+          </div>
+          <div class="lf-stage">
+            <span class="lf-stage__num">03</span>
+            <div class="lf-stage__name">Approved</div>
+            <div class="lf-stage__owner">Executive</div>
+          </div>
+          <div class="lf-stage lf-stage--active">
+            <span class="lf-stage__num">04</span>
+            <div class="lf-stage__name">Released</div>
+            <div class="lf-stage__owner">Operations</div>
+          </div>
+          <div class="lf-stage lf-stage--active">
+            <span class="lf-stage__num">05</span>
+            <div class="lf-stage__name">Active</div>
+            <div class="lf-stage__owner">Sales / Tenders</div>
+          </div>
+          <div class="lf-stage">
+            <span class="lf-stage__num">06</span>
+            <div class="lf-stage__name">Superseded</div>
+            <div class="lf-stage__owner">Operations</div>
+          </div>
+          <div class="lf-stage">
+            <span class="lf-stage__num">07</span>
+            <div class="lf-stage__name">Archived</div>
+            <div class="lf-stage__owner">Operations</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table aria-label="Document lifecycle stages, responsibilities, and gate actions">
+            <thead>
+              <tr>
+                <th scope="col">Stage</th>
+                <th scope="col">Responsibility</th>
+                <th scope="col">Primary Action / Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Draft</td>
+                <td>Product Management</td>
+                <td>Initial content creation and technical drafting.</td>
+              </tr>
+              <tr>
+                <td>Review</td>
+                <td>Engineering / Marketing</td>
+                <td>Technical validation sweep and brand compliance check.</td>
+              </tr>
+              <tr>
+                <td>Approved</td>
+                <td>Executive Sign-Off</td>
+                <td>Legal and compliance final authorization. Change-Impact Sweep completed.</td>
+              </tr>
+              <tr>
+                <td>Released</td>
+                <td>Operations</td>
+                <td>Version locked. Placed in canonical master folder. Distributed to stakeholders.</td>
+              </tr>
+              <tr>
+                <td>Active</td>
+                <td>Sales / Tenders</td>
+                <td>External distribution to customers, procurement committees, and partners.</td>
+              </tr>
+              <tr>
+                <td>Superseded</td>
+                <td>Operations</td>
+                <td>Immediately removed from active folders. Archived with supersession date stamped.</td>
+              </tr>
+              <tr>
+                <td>Archived</td>
+                <td>Operations</td>
+                <td>Long-term <span class="inline-technical">7-Year</span> retention for legal defensibility. Read-only.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 7.2 Gate Responsibilities -->
+        <h3 id="heading-gate-responsibilities">7.2 Gate Responsibilities</h3>
+
+        <p>
+          Promotion from Review to Approved is the most critical gate in the lifecycle. It requires a documented "Change-Impact Sweep" to ensure that the data being approved does not conflict with any adjacent level. For example, if a Level 2 TDS update increases the power draw of a system segment, Level 3 must be reviewed to confirm that the Power Pack SKUs remain within their rated load capacity.
+        </p>
+
+        <div class="impact-sweep-block" role="note" aria-label="Change-Impact Sweep mandatory gate requirement">
+          <div class="impact-sweep-block__header">
+            <span class="impact-sweep-block__label">Change-Impact Sweep — Mandatory Gate: Review → Approved</span>
+          </div>
+          <div class="impact-sweep-block__body">
+            <p>
+              Every promotion from Review to Approved status requires a documented Change-Impact Sweep signed by both the Engineering lead and the Operations release controller. The sweep must confirm that no value change in the approved document contradicts specifications in any adjacent level. The document may not advance to "Released" until both signatories have confirmed clearance.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 8 — LEGAL PROTECTION CLAUSE
+           ======================================================== -->
+      <section aria-labelledby="heading-legal">
+        <span class="section-label">Section 8</span>
+        <h2 id="heading-legal">Legal Protection Clause</h2>
+
+        <p>
+          The authority of these documents is anchored in their controlled nature. To protect the organization from liability arising from unauthorized modifications, the following statement is mandatory and must be included verbatim in all controlled documents across every level:
+        </p>
+
+        <div class="callout--authority" role="note" aria-label="Mandatory legal protection clause">
+          <div class="callout__title">Mandatory Controlled Document Statement — Include Verbatim in All Controlled Artifacts</div>
+          <p>
+            "This is a Controlled Document. Unauthorized modification, duplication, or distribution invalidates the document's authority and voids all technical, safety, and performance warranties associated with the Perion Linear Perimeter Illumination Infrastructure. All technical specifications are subject to the Level 6 Meta-Governance Framework. Only documents retrieved from the official Perion Master File Storage are considered 'Final' and 'Audit-Defensible'."
+          </p>
+        </div>
+
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 9 — STRUCTURAL ENFORCEMENT & LAYOUT AUTHORITY
+           ======================================================== -->
+      <section aria-labelledby="heading-structural">
+        <span class="section-label">Section 9</span>
+        <h2 id="heading-structural">Structural Enforcement and Layout Authority</h2>
+
+        <p>
+          The canonical layout is the "visual container" for technical truth. It is ordered exactly as technical buyers and auditors expect: Overview → Engineering → Procurement → Compliance. Deviation from this structure constitutes a governance failure.
+        </p>
+
+        <!-- 9.1 Mandatory Section Order -->
+        <h3 id="heading-section-order">9.1 Mandatory Section Order</h3>
+
+        <p>
+          To maintain consistency across multi-regional versions and multi-author document teams, the section order defined in the "Master PDS/TDS Layout Structure" is mandatory and non-negotiable:
+        </p>
+
+        <div class="section-order-flow" aria-label="Mandatory document section order flow">
+          <div class="sof-step">
+            <div class="sof-step__num">01</div>
+            <div class="sof-step__title">System Overview</div>
+            <div class="sof-step__desc">Market positioning and high-level value proposition.</div>
+          </div>
+          <div class="sof-step">
+            <div class="sof-step__num">02</div>
+            <div class="sof-step__title">Engineering Specifications</div>
+            <div class="sof-step__desc">Electrical, environmental, and mechanical thresholds.</div>
+          </div>
+          <div class="sof-step">
+            <div class="sof-step__num">03</div>
+            <div class="sof-step__title">Procurement Logic</div>
+            <div class="sof-step__desc">SKUs, ordering tables, and BOM instructions.</div>
+          </div>
+          <div class="sof-step">
+            <div class="sof-step__num">04</div>
+            <div class="sof-step__title">Compliance Annexures</div>
+            <div class="sof-step__desc">ISO certificates, lab test reports, and signatures.</div>
+          </div>
+        </div>
+
+        <!-- 9.2 Rule of Level Separation -->
+        <h3 id="heading-level-separation">9.2 Rule of Level Separation</h3>
+
+        <p>
+          Content must never cross levels. Detailed laboratory test data (Level 4) must not be embedded in the Customer-Facing PDS (Level 1). Level 1 documents must use reference-only logic — acknowledging the existence of certifications without exposing the underlying engineering thresholds. This ensures each audience receives the appropriate density of information.
+        </p>
+
+        <div class="table-wrapper">
+          <table aria-label="Level separation rule: forbidden actions vs. correct approaches">
+            <thead>
+              <tr>
+                <th scope="col">Forbidden Action</th>
+                <th scope="col">Correct Approach</th>
+                <th scope="col">Governance Consequence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Embedding raw Level 4 lab test data in the Level 1 PDS.</td>
+                <td>Level 1 references the existence of certifications only, with a pointer to Level 4.</td>
+                <td>Immediate Invalidation Notice from Level 6 board.</td>
+              </tr>
+              <tr>
+                <td>Introducing a performance claim in the PDS not validated in the TDS.</td>
+                <td>All Level 1 values must first appear and be verified in the Level 2 TDS.</td>
+                <td>Engineering lead rejection during Review gate. Version increment required.</td>
+              </tr>
+              <tr>
+                <td>A distributor modifying and redistributing a Perion document.</td>
+                <td>Distributor must request a controlled copy from Operations for external use.</td>
+                <td>Unauthorized Circulation Response triggered. Formal audit of distributor portal.</td>
+              </tr>
+              <tr>
+                <td>Updating a submitted document during an active tender window.</td>
+                <td>Queue the revision. Apply Tender Freeze until adjudication is formally closed.</td>
+                <td>Tender credibility compromise. Potential disqualification from bid.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" role="note" aria-label="Level separation enforcement callout">
+          <div class="callout__title">Level Separation — Enforcement Rule</div>
+          <p>
+            Any attempt to embed raw laboratory test data (Level 4) into a Customer-Facing PDS (Level 1) constitutes a governance violation and triggers an immediate "Invalidation Notice" from the Level 6 Meta-Governance Board. Level 1 documents must utilize reference-only logic — acknowledging the existence of certifications without exposing the detailed engineering thresholds that define the system's performance parameters.
+          </p>
+        </div>
+
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           SECTION 10 — SUMMARY OF GOVERNANCE COMPLIANCE
+           ======================================================== -->
+      <section aria-labelledby="heading-summary">
+        <span class="section-label">Section 10</span>
+        <h2 id="heading-summary">Summary of Governance Compliance</h2>
+
+        <p>
+          The implementation of this Enterprise Documentation Control Framework transitions the organization from ad-hoc document creation to a professional, audit-ready state. By adhering to the mandatory RACI matrix, the digital control environment, and the tender freeze protocols, the organization ensures that its technical documentation is not only accurate but also legally defensible and scalable for international operations.
+        </p>
+
+        <div class="callout--authority" role="note" aria-label="Final governing authority statement">
+          <div class="callout__title">Level 6 — Final Governing Authority Statement</div>
+          <p>
+            This framework is the governing authority for all Perion Lighting artifacts and is to be enforced without exception. Archive retention minimum is <span class="inline-technical">7 Years</span>. Certification renewal trigger is <span class="inline-technical">90 Days</span> prior to expiry. Tender Freeze prohibits all revisions during active bidding cycles. These mandates apply globally across all manufacturing and distribution operations.
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table aria-label="Governance compliance summary">
+            <thead>
+              <tr>
+                <th scope="col">Governance Pillar</th>
+                <th scope="col">Protocol</th>
+                <th scope="col">Enforcement Authority</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Technical Truth Preservation</td>
+                <td>Level 2 TDS is the primary authority. Marketing may never contradict engineering thresholds.</td>
+                <td>Engineering Lead</td>
+              </tr>
+              <tr>
+                <td>RACI Decision Control</td>
+                <td>Single accountable role per task. No dual accountability permitted.</td>
+                <td>Level 6 Meta-Governance Board</td>
+              </tr>
+              <tr>
+                <td>Tender Freeze</td>
+                <td>Active version locked for the full duration of the tender adjudication period.</td>
+                <td>Operations &amp; CEO</td>
+              </tr>
+              <tr>
+                <td>Change-Impact Sweep</td>
+                <td>Mandatory for every Review → Approved promotion. Engineering and Operations sign-off required.</td>
+                <td>Engineering / Operations</td>
+              </tr>
+              <tr>
+                <td>Digital Control (RBAC)</td>
+                <td>FINAL documents are read-only to all non-accountable roles. Edit rights per level only.</td>
+                <td>Operations</td>
+              </tr>
+              <tr>
+                <td>Certification Expiry</td>
+                <td>Renewal initiated minimum <span class="inline-technical">90 Days</span> prior to expiry. Expired certs trigger immediate REVIEW status.</td>
+                <td>Operations</td>
+              </tr>
+              <tr>
+                <td>Archive Retention</td>
+                <td>Minimum <span class="inline-technical">7-Year</span> retention for all technical specifications and compliance evidence.</td>
+                <td>Operations</td>
+              </tr>
+              <tr>
+                <td>Level Separation</td>
+                <td>Content must not cross levels. Level 1 uses reference-only logic for all Level 4 evidence.</td>
+                <td>Engineering / Level 6 Board</td>
+              </tr>
+              <tr>
+                <td>Distributor Compliance</td>
+                <td>Zero modification rights. Unauthorized circulation triggers Invalidation Notice and portal audit.</td>
+                <td>Level 6 Meta-Governance Board</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           WORKS CITED
+           ======================================================== -->
+      <section aria-labelledby="heading-references">
+        <span class="section-label">Reference Documents</span>
+        <h2 id="heading-references">Works Cited</h2>
+
+        <div class="table-wrapper">
+          <table aria-label="Referenced documents">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Document Title</th>
+                <th scope="col">Source Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Level 6 — Final Audit Critique</td>
+                <td>drive.google.com — Internal governance repository</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Level 6 — Meta / Governance</td>
+                <td>drive.google.com — Internal governance repository</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="section-divider" role="separator"></div>
+
+      <!-- ========================================================
+           EXECUTIVE SIGNATURE & APPROVAL
+           ======================================================== -->
+      <section aria-labelledby="heading-approval">
+        <span class="section-label">Executive Authorization</span>
+        <h2 id="heading-approval">Approved for Executive Signature</h2>
+
+        <div class="callout" role="note" aria-label="Executive approval block">
+          <div class="callout__title">Signatory Authority — Level 6 Meta-Governance</div>
+          <p>
+            Senior Editorial Director &amp; Level 6 Meta-Governance Authority<br />
+            Perion Lighting — A Sunbird Lighting Company
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table aria-label="Executive signature block">
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Signatory Role</td>
+                <td>Senior Editorial Director &amp; Level 6 Meta-Governance Authority</td>
+              </tr>
+              <tr>
+                <td>Organization</td>
+                <td>Perion Lighting — A Sunbird Lighting Company</td>
+              </tr>
+              <tr>
+                <td>Place of Issue</td>
+                <td>Cape Town, South Africa</td>
+              </tr>
+              <tr>
+                <td>Signature Line</td>
+                <td>_______________________________________________</td>
+              </tr>
+              <tr>
+                <td>Date</td>
+                <td>_______________________________________________</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div><!-- /page-wrapper -->
+  </main>
+
+  <!-- ============================================================
+       DOCUMENT FOOTER — GOVERNANCE METADATA ZONE
+       ============================================================ -->
+  <footer class="doc-footer" role="contentinfo">
+    <div class="doc-footer__inner page-wrapper">
+
+      <div class="doc-footer__block">
+        <strong>Document Authority</strong>
+        <span>Document ID: PRN-L6-GOV-001-v1.0</span>
+        <span>Revision: 1.0</span>
+        <span>Status: Approved — Controlled Copy</span>
+        <span>Release Date: February 26, 2026</span>
+        <span>Classification: Commercial-in-Confidence</span>
+      </div>
+
+      <div class="doc-footer__block">
+        <strong>Retention &amp; Control</strong>
+        <span>Archive Retention: <span class="inline-technical">7 Years</span> — Legal Defensibility</span>
+        <span>Backup Cadence: Daily — Off-site Secure Location</span>
+        <span>Certification Renewal Trigger: <span class="inline-technical">90 Days</span> Prior to Expiry</span>
+        <span>RBAC Model: Enforced — Read-Only for Non-Accountable Roles</span>
+      </div>
+
+      <div class="doc-footer__block">
+        <strong>Legal &amp; Contact</strong>
+        <span>Manufacturer: Perion Lighting — A Sunbird Lighting Company</span>
+        <span>Manufacturing: Cape Town, South Africa · Lititz, Pennsylvania, USA</span>
+        <span>Web: www.perionlighting.com</span>
+        <span>Governed by: Level 6 Protocols — Perion Documentation System</span>
+        <p class="doc-footer__sig">Unauthorized modification, duplication, or distribution invalidates this document's authority and voids all associated warranties. Only documents retrieved from official Perion Master File Storage are considered 'Final' and 'Audit-Defensible'.</p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

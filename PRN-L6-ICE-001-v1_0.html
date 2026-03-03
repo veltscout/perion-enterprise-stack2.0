@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perion ICE — Infrastructure Configuration Engine | v1.0</title>
+  <meta name="description" content="Perion Linear Perimeter Illumination Infrastructure — Configuration Engine. Controlled Document under Level 6 Meta-Governance Framework." />
+
+  <!-- Leaflet.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Google Fonts: Barlow Condensed + Barlow -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       PERION DESIGN SYSTEM — CSS CUSTOM PROPERTIES
+       Level 6 Meta-Governance | PRN-L6-ICE-001-v1_0
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      --perion-midnight:   #0A1D33;
+      --perion-graphite:   #2B2E34;
+      --perion-amber:      #F2A900;
+      --perion-grey:       #F5F5F7;
+      --perion-white:      #FFFFFF;
+
+      /* Dashboard-specific tokens */
+      --page-dark:         #0D1117;
+      --panel-dark:        #0A1D33;
+      --panel-mid:         #2B2E34;
+      --panel-surface:     #111820;
+      --panel-elevated:    #162338;
+      --text-primary:      #FFFFFF;
+      --text-secondary:    #C8CDD6;
+      --text-muted:        #7A8394;
+      --border-subtle:     rgba(242, 169, 0, 0.15);
+      --border-active:     rgba(242, 169, 0, 0.55);
+      --amber-dim:         rgba(242, 169, 0, 0.12);
+      --amber-warn:        rgba(242, 169, 0, 0.08);
+      --success-green:     #2ED47A;
+      --fail-red:          #E8474C;
+
+      --font-heading:      'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-body:         'Barlow', 'Arial', sans-serif;
+
+      --radius-sm:         3px;
+      --radius-md:         5px;
+      --radius-lg:         8px;
+
+      --shadow-panel:      0 1px 3px rgba(0,0,0,0.6), 0 0 0 1px rgba(242,169,0,0.07);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 14px; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--page-dark);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MASTHEAD / TOP RAIL
+    ═══════════════════════════════════════════════════════════ */
+    #masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--perion-midnight);
+      border-bottom: 2px solid var(--perion-amber);
+      padding: 0 28px;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .masthead-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.55rem;
+      letter-spacing: 0.08em;
+      color: var(--perion-white);
+      text-transform: uppercase;
+    }
+
+    .brand-wordmark span {
+      color: var(--perion-amber);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 26px;
+      background: var(--border-active);
+    }
+
+    .brand-subtitle {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .masthead-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .doc-ref {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.67rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-dim);
+      border: 1px solid var(--border-active);
+      border-radius: 2px;
+      padding: 3px 10px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--perion-amber);
+      text-transform: uppercase;
+    }
+
+    .status-pill::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--perion-amber);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.35; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MAIN LAYOUT — 3-COLUMN DASHBOARD
+    ═══════════════════════════════════════════════════════════ */
+    #app-shell {
+      display: grid;
+      grid-template-columns: 340px 1fr 340px;
+      gap: 0;
+      min-height: calc(100vh - 56px - 64px);
+    }
+
+    /* Column separator lines */
+    .col-left    { border-right: 1px solid rgba(242,169,0,0.12); }
+    .col-middle  { border-right: 1px solid rgba(242,169,0,0.12); }
+    .col-right   { }
+
+    .column-inner {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       PANEL COMPONENT
+    ═══════════════════════════════════════════════════════════ */
+    .panel {
+      background: var(--panel-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background: var(--perion-midnight);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .panel-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      color: var(--perion-amber);
+      text-transform: uppercase;
+    }
+
+    .panel-badge {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MAP CONTAINER
+    ═══════════════════════════════════════════════════════════ */
+    #map-container {
+      width: 100%;
+      height: 220px;
+      background: #0c1820;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    #perimeter-map {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Leaflet dark override */
+    .leaflet-container {
+      background: #0c1820;
+      font-family: var(--font-body);
+    }
+
+    .leaflet-tile-pane { filter: brightness(0.6) saturate(0.4) hue-rotate(200deg); }
+    .leaflet-control-zoom a {
+      background: var(--panel-mid) !important;
+      color: var(--perion-amber) !important;
+      border-color: var(--border-subtle) !important;
+    }
+    .leaflet-control-attribution { display: none !important; }
+
+    /* Map toolbar */
+    .map-toolbar {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .map-btn {
+      flex: 1;
+      background: var(--panel-mid);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      padding: 6px 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .map-btn:hover, .map-btn.active {
+      border-color: var(--perion-amber);
+      color: var(--perion-amber);
+      background: var(--amber-dim);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FORM CONTROLS
+    ═══════════════════════════════════════════════════════════ */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      background: var(--panel-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.92rem;
+      padding: 9px 12px;
+      outline: none;
+      transition: border-color 0.15s;
+      font-variant-numeric: tabular-nums;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      border-color: var(--perion-amber);
+    }
+
+    .field-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F2A900' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+
+    .field-select option {
+      background: var(--panel-mid);
+      color: var(--text-primary);
+    }
+
+    .field-input[type="number"]::-webkit-inner-spin-button,
+    .field-input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    /* Currency Toggle */
+    .toggle-group {
+      display: flex;
+      background: var(--panel-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .toggle-opt {
+      flex: 1;
+      padding: 8px 6px;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      transition: background 0.15s, color 0.15s;
+      text-transform: uppercase;
+    }
+
+    .toggle-opt.selected {
+      background: var(--perion-amber);
+      color: var(--perion-midnight);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ENGINEERING READOUT TILES
+    ═══════════════════════════════════════════════════════════ */
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .readout-tile {
+      background: var(--panel-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .readout-tile.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .readout-label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .readout-value {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readout-unit {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       LUX STATUS BLOCK
+    ═══════════════════════════════════════════════════════════ */
+    .lux-block {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid transparent;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .lux-block.compliant {
+      background: rgba(46, 212, 122, 0.07);
+      border-color: rgba(46, 212, 122, 0.3);
+    }
+
+    .lux-block.fail {
+      background: var(--amber-warn);
+      border-color: var(--border-active);
+    }
+
+    .lux-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .lux-detail {
+      flex: 1;
+    }
+
+    .lux-value-line {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lux-block.compliant .lux-value-line { color: var(--success-green); }
+    .lux-block.fail      .lux-value-line { color: var(--perion-amber); }
+
+    .lux-status-text {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       TOPOLOGY INDICATOR
+    ═══════════════════════════════════════════════════════════ */
+    .topology-block {
+      background: var(--amber-dim);
+      border: 1px solid var(--border-active);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topology-icon {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .topology-label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .topology-value {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--perion-amber);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       BOM TABLE
+    ═══════════════════════════════════════════════════════════ */
+    .bom-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bom-table th {
+      background: var(--perion-midnight);
+      color: var(--perion-white);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 8px 10px;
+      border-bottom: 2px solid var(--perion-amber);
+    }
+
+    .bom-table td {
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.82rem;
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      vertical-align: middle;
+    }
+
+    .bom-table td.qty-cell {
+      text-align: center;
+      font-weight: 500;
+      color: var(--text-primary);
+      width: 55px;
+    }
+
+    .bom-table td.sku-cell {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--perion-amber);
+      width: 130px;
+    }
+
+    .bom-table tr:nth-child(even) td {
+      background: rgba(245, 245, 247, 0.025);
+    }
+
+    .bom-table tr:hover td {
+      background: var(--amber-dim);
+    }
+
+    .bom-section-header td {
+      background: rgba(10, 29, 51, 0.7) !important;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      color: var(--perion-amber);
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .bom-table tr.bom-section-header:hover td {
+      background: rgba(10, 29, 51, 0.7) !important;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       FINANCIAL ROI PANELS
+    ═══════════════════════════════════════════════════════════ */
+    .roi-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .roi-card {
+      background: var(--panel-surface);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 16px;
+    }
+
+    .roi-card.perion-card {
+      border-color: var(--border-active);
+      background: var(--amber-dim);
+    }
+
+    .roi-card-label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .roi-card-label .tag {
+      background: var(--perion-amber);
+      color: var(--perion-midnight);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      padding: 2px 5px;
+      border-radius: 1px;
+    }
+
+    .roi-cost-value {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 2rem;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .roi-card.perion-card .roi-cost-value { color: var(--perion-amber); }
+    .roi-card:not(.perion-card) .roi-cost-value { color: var(--fail-red); }
+
+    .roi-breakdown {
+      margin-top: 8px;
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .roi-breakdown span {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Savings Banner */
+    .savings-banner {
+      background: var(--perion-midnight);
+      border: 1px solid var(--perion-amber);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .savings-label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .savings-amount {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--success-green);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    /* Energy Bar Chart */
+    .energy-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .energy-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .energy-row-label {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      width: 80px;
+      flex-shrink: 0;
+    }
+
+    .energy-bar-track {
+      flex: 1;
+      height: 22px;
+      background: var(--panel-surface);
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+    }
+
+    .energy-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: var(--perion-midnight);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .energy-bar-fill.perion-fill {
+      background: var(--perion-amber);
+    }
+
+    .energy-bar-fill.trad-fill {
+      background: var(--fail-red);
+      color: var(--perion-white);
+    }
+
+    /* ROI Table */
+    .roi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+    }
+
+    .roi-table th {
+      background: var(--perion-midnight);
+      color: var(--perion-white);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 7px 10px;
+      border-bottom: 2px solid var(--perion-amber);
+    }
+
+    .roi-table td {
+      font-family: var(--font-body);
+      font-weight: 300;
+      color: var(--text-secondary);
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .roi-table td:first-child {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .roi-table td.val-perion {
+      color: var(--perion-amber);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .roi-table td.val-trad {
+      color: var(--fail-red);
+      text-align: center;
+    }
+
+    .roi-table tr:nth-child(even) td {
+      background: rgba(245,245,247,0.025);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SECTION HEADINGS WITHIN COLUMNS
+    ═══════════════════════════════════════════════════════════ */
+    .col-section-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--perion-amber);
+      text-transform: uppercase;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    /* inline-technical span — ISO 80000-1 */
+    .inline-technical {
+      font-variant-numeric: tabular-nums;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       EMPTY STATE
+    ═══════════════════════════════════════════════════════════ */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .empty-state-icon {
+      font-size: 2rem;
+      opacity: 0.3;
+    }
+
+    .empty-state-text {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 50ch;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       CALCULATE BUTTON
+    ═══════════════════════════════════════════════════════════ */
+    #btn-calculate {
+      width: 100%;
+      background: var(--perion-amber);
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--perion-midnight);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 13px 16px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    #btn-calculate:hover  { background: #fbb81a; }
+    #btn-calculate:active { transform: translateY(1px); }
+
+    /* ═══════════════════════════════════════════════════════════
+       ZONE E — MANDATORY LEGAL FOOTER
+    ═══════════════════════════════════════════════════════════ */
+    #zone-e {
+      background: var(--perion-midnight);
+      border-top: 1px solid var(--perion-amber);
+      padding: 16px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .zone-e-seal {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .zone-e-seal-box {
+      border: 1.5px solid var(--perion-amber);
+      border-radius: 2px;
+      padding: 4px 8px;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      color: var(--perion-amber);
+      text-transform: uppercase;
+    }
+
+    .zone-e-doc-ref {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .zone-e-text {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 75ch;
+    }
+
+    .zone-e-text strong {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       SCROLLBAR STYLING
+    ═══════════════════════════════════════════════════════════ */
+    ::-webkit-scrollbar              { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track        { background: var(--page-dark); }
+    ::-webkit-scrollbar-thumb        { background: var(--panel-mid); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover  { background: var(--perion-amber); }
+
+    /* ═══════════════════════════════════════════════════════════
+       RESPONSIVE ADJUSTMENTS
+    ═══════════════════════════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      #app-shell {
+        grid-template-columns: 300px 1fr 300px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      #app-shell {
+        grid-template-columns: 1fr;
+      }
+      .col-left, .col-middle {
+        border-right: none;
+        border-bottom: 1px solid rgba(242,169,0,0.12);
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       ANIMATION — PANEL CONTENT REVEAL
+    ═══════════════════════════════════════════════════════════ */
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: reveal-up 0.25s ease forwards;
+    }
+
+    /* Inline note text */
+    .field-note {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .sku-tag {
+      display: inline-block;
+      background: rgba(242,169,0,0.10);
+      border: 1px solid rgba(242,169,0,0.25);
+      border-radius: 2px;
+      padding: 1px 5px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      color: var(--perion-amber);
+    }
+
+    .mandatory-tag {
+      display: inline-block;
+      background: rgba(232, 71, 76, 0.12);
+      border: 1px solid rgba(232, 71, 76, 0.3);
+      border-radius: 2px;
+      padding: 1px 5px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: var(--fail-red);
+      text-transform: uppercase;
+    }
+
+    .spares-tag {
+      display: inline-block;
+      background: rgba(46,212,122,0.08);
+      border: 1px solid rgba(46,212,122,0.25);
+      border-radius: 2px;
+      padding: 1px 5px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: var(--success-green);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MASTHEAD
+  ═══════════════════════════════════════════════════════════ -->
+  <header id="masthead" role="banner">
+    <div class="masthead-brand">
+      <div class="brand-wordmark">PERION<span>.</span></div>
+      <div class="brand-divider" aria-hidden="true"></div>
+      <div class="brand-subtitle">Infrastructure Configuration Engine</div>
+    </div>
+    <div class="masthead-meta">
+      <div class="doc-ref">PRN-L6-ICE-001-v1_0 &nbsp;|&nbsp; Level 6 Meta-Governance</div>
+      <div class="status-pill">Live Engine</div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MAIN APPLICATION SHELL
+  ═══════════════════════════════════════════════════════════ -->
+  <main id="app-shell" role="main">
+
+    <!-- ─────────────────────────────────────────────
+         LEFT COLUMN — INPUTS
+    ───────────────────────────────────────────── -->
+    <aside class="col-left" aria-label="Configuration Inputs">
+      <div class="column-inner">
+
+        <!-- Map Panel -->
+        <section class="panel" aria-labelledby="map-panel-title">
+          <div class="panel-header">
+            <span class="panel-title" id="map-panel-title">Perimeter Map</span>
+            <span class="panel-badge">OSM / Leaflet</span>
+          </div>
+          <div class="panel-body">
+            <div id="map-container">
+              <div id="perimeter-map" role="img" aria-label="Interactive perimeter map for site selection"></div>
+            </div>
+            <div class="map-toolbar" role="toolbar" aria-label="Map controls">
+              <button class="map-btn active" id="btn-map-street" onclick="setMapLayer('street')">Street</button>
+              <button class="map-btn" id="btn-map-satellite" onclick="setMapLayer('satellite')">Satellite</button>
+              <button class="map-btn" id="btn-map-draw" onclick="toggleDraw()">Draw</button>
+              <button class="map-btn" id="btn-map-clear" onclick="clearDraw()">Clear</button>
+            </div>
+            <p class="field-note" style="margin-top:6px;">
+              Use Draw mode to trace your perimeter boundary. Calculated distance auto-fills the field below.
+            </p>
+          </div>
+        </section>
+
+        <!-- Parameter Inputs Panel -->
+        <section class="panel" aria-labelledby="params-panel-title">
+          <div class="panel-header">
+            <span class="panel-title" id="params-panel-title">Engineering Parameters</span>
+            <span class="panel-badge">Required</span>
+          </div>
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:12px;">
+
+            <div class="field-group">
+              <label class="field-label" for="input-perimeter">Total Perimeter Length</label>
+              <input
+                class="field-input"
+                type="number"
+                id="input-perimeter"
+                placeholder="e.g. 850"
+                min="1"
+                max="50000"
+                aria-describedby="perimeter-hint"
+              />
+              <span class="field-note" id="perimeter-hint">Distance in metres (<span class="inline-technical">m</span>). Supports <span class="inline-technical">1–50&nbsp;000&nbsp;m</span>.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-module">Module Type</label>
+              <select class="field-select" id="select-module" aria-label="LED module wattage selection">
+                <option value="3">3W Standard — <span class="inline-technical">3&nbsp;W</span></option>
+                <option value="10">10W High-Visibility — <span class="inline-technical">10&nbsp;W</span></option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-spacing">Module Spacing</label>
+              <select class="field-select" id="select-spacing" aria-label="Module centre-to-centre spacing">
+                <option value="2">2&nbsp;m centres</option>
+                <option value="3">3&nbsp;m centres</option>
+                <option value="4" selected>4&nbsp;m centres</option>
+                <option value="5">5&nbsp;m centres</option>
+                <option value="6">6&nbsp;m centres</option>
+                <option value="8">8&nbsp;m centres</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-integration">Integration Type</label>
+              <select class="field-select" id="select-integration" aria-label="Sensor integration type">
+                <option value="perimeter-lock">Perimeter-Lock™ Sensor Interface</option>
+                <option value="standalone">Standalone Day/Night Sensor</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-mounting">Mounting Method</label>
+              <select class="field-select" id="select-mounting" aria-label="Physical mounting hardware type">
+                <option value="fence">Fence (Cable Ties)</option>
+                <option value="wall">Wall (Hog Rings)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label" id="currency-label">Display Currency</div>
+              <div class="toggle-group" role="group" aria-labelledby="currency-label">
+                <button class="toggle-opt selected" id="btn-usd" onclick="setCurrency('usd')" aria-pressed="true">USD ($)</button>
+                <button class="toggle-opt" id="btn-zar" onclick="setCurrency('zar')" aria-pressed="false">ZAR (R)</button>
+              </div>
+            </div>
+
+            <button id="btn-calculate" onclick="runEngine()" aria-label="Generate Bill of Materials and ROI analysis">
+              ⚡ Generate Infrastructure BOM
+            </button>
+
+          </div>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- ─────────────────────────────────────────────
+         MIDDLE COLUMN — ENGINEERING GUARDRAILS & BOM
+    ───────────────────────────────────────────── -->
+    <section class="col-middle" aria-labelledby="engineering-col-title">
+      <div class="column-inner">
+
+        <h2 class="col-section-title" id="engineering-col-title">Engineering Guardrails</h2>
+
+        <!-- Readout Tiles -->
+        <div class="readout-grid" role="region" aria-label="Live engineering readouts">
+          <div class="readout-tile">
+            <div class="readout-label">Perimeter</div>
+            <div class="readout-value" id="ro-perimeter">—</div>
+            <div class="readout-unit">metres (m)</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label">LED Modules</div>
+            <div class="readout-value" id="ro-modules">—</div>
+            <div class="readout-unit">units @ spacing</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label">Total Cable</div>
+            <div class="readout-value" id="ro-cable">—</div>
+            <div class="readout-unit">metres (+8% slack)</div>
+          </div>
+          <div class="readout-tile">
+            <div class="readout-label">Power Packs</div>
+            <div class="readout-value" id="ro-powerpacks">—</div>
+            <div class="readout-unit">units</div>
+          </div>
+        </div>
+
+        <!-- Lux Status -->
+        <article aria-labelledby="lux-section-label">
+          <div class="col-section-title" id="lux-section-label" style="margin-bottom:10px;">Photometric Lux Estimate</div>
+          <div class="lux-block" id="lux-block" role="status" aria-live="polite">
+            <div class="lux-icon" id="lux-icon">💡</div>
+            <div class="lux-detail">
+              <div class="lux-value-line" id="lux-value-line">Configure parameters above</div>
+              <div class="lux-status-text" id="lux-status-text">Awaiting calculation input</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Topology Indicator -->
+        <article aria-labelledby="topology-section-label">
+          <div class="col-section-title" id="topology-section-label" style="margin-bottom:10px;">Supply Topology</div>
+          <div class="topology-block" role="status" aria-live="polite">
+            <svg class="topology-icon" viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="7" cy="15" r="4" stroke="#F2A900" stroke-width="1.5" fill="none"/>
+              <circle cx="23" cy="15" r="4" stroke="#F2A900" stroke-width="1.5" fill="none"/>
+              <line x1="11" y1="15" x2="19" y2="15" stroke="#F2A900" stroke-width="1"/>
+              <circle cx="15" cy="15" r="1.5" fill="#F2A900"/>
+            </svg>
+            <div>
+              <div class="topology-label">Configuration</div>
+              <div class="topology-value" id="topology-value">Awaiting Input</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- BOM Table -->
+        <article aria-labelledby="bom-section-label">
+          <div class="col-section-title" id="bom-section-label" style="margin-bottom:10px;">Bill of Materials</div>
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Structured BOM Output</span>
+              <span class="panel-badge" id="bom-line-count">— line items</span>
+            </div>
+            <div id="bom-container">
+              <div class="empty-state">
+                <div class="empty-state-icon" aria-hidden="true">📋</div>
+                <p class="empty-state-text">Enter perimeter distance and press <strong>"Generate Infrastructure BOM"</strong> to calculate quantities and SKU requirements.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────────────────────
+         RIGHT COLUMN — FINANCIAL REFRAME / ROI
+    ───────────────────────────────────────────── -->
+    <aside class="col-right" aria-label="Financial ROI Analysis">
+      <div class="column-inner">
+
+        <h2 class="col-section-title">CapEx Financial Reframe</h2>
+
+        <!-- Cost Comparison Cards -->
+        <section aria-labelledby="cost-compare-label">
+          <div class="col-section-title" id="cost-compare-label" style="margin-bottom:10px;font-size:0.65rem;">Installation Cost Comparison</div>
+          <div class="roi-compare" role="region" aria-label="Cost comparison">
+
+            <div class="roi-card perion-card">
+              <div class="roi-card-label">
+                Perion Linear Infrastructure
+                <span class="tag">PROPOSED</span>
+              </div>
+              <div class="roi-cost-value" id="roi-perion-cost">—</div>
+              <div class="roi-breakdown" id="roi-perion-breakdown">Awaiting calculation</div>
+            </div>
+
+            <div class="roi-card">
+              <div class="roi-card-label">
+                Traditional High-Voltage Infrastructure
+              </div>
+              <div class="roi-cost-value" id="roi-trad-cost">—</div>
+              <div class="roi-breakdown" id="roi-trad-breakdown">Awaiting calculation</div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Savings Banner -->
+        <div class="savings-banner" role="region" aria-label="Total cost savings">
+          <div>
+            <div class="savings-label">CapEx Savings</div>
+            <div class="savings-amount" id="savings-value">—</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="savings-label">Savings Ratio</div>
+            <div class="savings-amount" id="savings-ratio" style="font-size:1.2rem;">—</div>
+          </div>
+        </div>
+
+        <!-- Energy Comparison -->
+        <section aria-labelledby="energy-compare-label">
+          <div class="col-section-title" id="energy-compare-label" style="margin-bottom:10px;">Energy Load Comparison</div>
+          <div class="energy-compare" role="region" aria-label="Energy consumption comparison">
+            <div class="energy-row">
+              <div class="energy-row-label">Perion</div>
+              <div class="energy-bar-track" role="meter" aria-label="Perion energy load" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="energy-bar-fill perion-fill" id="energy-bar-perion" style="width:0%;">—</div>
+              </div>
+            </div>
+            <div class="energy-row">
+              <div class="energy-row-label">Traditional</div>
+              <div class="energy-bar-track" role="meter" aria-label="Traditional energy load" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+                <div class="energy-bar-fill trad-fill" id="energy-bar-trad" style="width:0%;">—</div>
+              </div>
+            </div>
+            <p class="field-note" id="energy-note" style="margin-top:4px;">Configure perimeter to compare energy loads.</p>
+          </div>
+        </section>
+
+        <!-- ROI Summary Table -->
+        <section aria-labelledby="roi-table-label">
+          <div class="col-section-title" id="roi-table-label" style="margin-bottom:10px;">Comparative Analysis Matrix</div>
+          <div class="panel">
+            <table class="roi-table" role="grid" aria-label="ROI comparative analysis">
+              <thead>
+                <tr>
+                  <th scope="col">Parameter</th>
+                  <th scope="col">Perion</th>
+                  <th scope="col">Traditional</th>
+                </tr>
+              </thead>
+              <tbody id="roi-table-body">
+                <tr>
+                  <td colspan="3">
+                    <div class="empty-state" style="padding:16px;">
+                      <p class="empty-state-text">Run calculation to populate analysis matrix.</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Sensor Integration Note -->
+        <section aria-labelledby="sensor-note-label">
+          <div class="col-section-title" id="sensor-note-label" style="margin-bottom:10px;">Integration Note</div>
+          <div class="panel">
+            <div class="panel-body">
+              <div id="sensor-integration-note" class="field-note" style="line-height:1.7;">
+                Select an integration type and run the engine to display the configuration note for the active sensor interface.
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       ZONE E — MANDATORY LEGAL FOOTER (LEVEL 6 META-GOVERNANCE)
+  ═══════════════════════════════════════════════════════════ -->
+  <footer id="zone-e" role="contentinfo" aria-label="Controlled document legal footer">
+    <div class="zone-e-seal">
+      <div class="zone-e-seal-box">Zone E</div>
+      <div class="zone-e-doc-ref">PRN-L6-ICE-001<br/>v1.0 — FINAL</div>
+    </div>
+    <p class="zone-e-text">
+      <strong>This is a Controlled Document.</strong>
+      Unauthorized modification, duplication, or distribution invalidates the document's authority and voids all technical, safety, and performance warranties associated with the Perion Linear Perimeter Illumination Infrastructure. All technical specifications are subject to the Level 6 Meta-Governance Framework. Only documents retrieved from the official Perion Master File Storage are considered 'Final' and 'Audit-Defensible'.
+    </p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       JAVASCRIPT ENGINE
+  ═══════════════════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ─────────────────────────────────────────────────────────
+       STATE
+    ───────────────────────────────────────────────────────── */
+    let currency = 'usd';
+    let drawActive = false;
+    let drawPoints = [];
+    let drawPolyline = null;
+    let drawMarkers = [];
+    let mapLayer = 'street';
+    let map, streetTile, satTile;
+
+    const RATES = {
+      usd: { perion: 6.52,  trad: 112.98 },
+      zar: { perion: 206.32, trad: 3577.76 },
+      sym: { usd: '$',      zar: 'R'      }
+    };
+
+    /* ─────────────────────────────────────────────────────────
+       LEAFLET MAP INIT
+    ───────────────────────────────────────────────────────── */
+    function initMap() {
+      map = L.map('perimeter-map', {
+        center: [-25.8553, 28.1876],
+        zoom: 13,
+        zoomControl: true,
+        attributionControl: false
+      });
+
+      streetTile = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, crossOrigin: true
+      });
+
+      satTile = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 19, crossOrigin: true }
+      );
+
+      streetTile.addTo(map);
+
+      map.on('click', function(e) {
+        if (!drawActive) return;
+        drawPoints.push(e.latlng);
+
+        const marker = L.circleMarker(e.latlng, {
+          radius: 4,
+          color: '#F2A900',
+          fillColor: '#F2A900',
+          fillOpacity: 1,
+          weight: 1.5
+        }).addTo(map);
+        drawMarkers.push(marker);
+
+        if (drawPolyline) map.removeLayer(drawPolyline);
+        if (drawPoints.length > 1) {
+          drawPolyline = L.polyline(drawPoints, {
+            color: '#F2A900',
+            weight: 2,
+            opacity: 0.85,
+            dashArray: '6,4'
+          }).addTo(map);
+
+          // Calculate drawn distance
+          let dist = 0;
+          for (let i = 1; i < drawPoints.length; i++) {
+            dist += drawPoints[i - 1].distanceTo(drawPoints[i]);
+          }
+          // Close loop estimation if ≥ 3 points
+          if (drawPoints.length >= 3) {
+            dist += drawPoints[drawPoints.length - 1].distanceTo(drawPoints[0]);
+          }
+          document.getElementById('input-perimeter').value = Math.round(dist);
+        }
+      });
+    }
+
+    function setMapLayer(type) {
+      mapLayer = type;
+      if (type === 'street') {
+        if (map.hasLayer(satTile)) map.removeLayer(satTile);
+        if (!map.hasLayer(streetTile)) streetTile.addTo(map);
+      } else {
+        if (map.hasLayer(streetTile)) map.removeLayer(streetTile);
+        if (!map.hasLayer(satTile)) satTile.addTo(map);
+      }
+      document.getElementById('btn-map-street').classList.toggle('active', type === 'street');
+      document.getElementById('btn-map-satellite').classList.toggle('active', type === 'satellite');
+    }
+
+    function toggleDraw() {
+      drawActive = !drawActive;
+      const btn = document.getElementById('btn-map-draw');
+      btn.classList.toggle('active', drawActive);
+      map.getContainer().style.cursor = drawActive ? 'crosshair' : '';
+    }
+
+    function clearDraw() {
+      drawPoints = [];
+      drawMarkers.forEach(m => map.removeLayer(m));
+      drawMarkers = [];
+      if (drawPolyline) { map.removeLayer(drawPolyline); drawPolyline = null; }
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       CURRENCY TOGGLE
+    ───────────────────────────────────────────────────────── */
+    function setCurrency(c) {
+      currency = c;
+      document.getElementById('btn-usd').classList.toggle('selected', c === 'usd');
+      document.getElementById('btn-usd').setAttribute('aria-pressed', c === 'usd');
+      document.getElementById('btn-zar').classList.toggle('selected', c === 'zar');
+      document.getElementById('btn-zar').setAttribute('aria-pressed', c === 'zar');
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       FORMAT HELPERS
+    ───────────────────────────────────────────────────────── */
+    function fmtCurrency(val) {
+      const sym = RATES.sym[currency];
+      return sym + val.toLocaleString('en-ZA', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+
+    function fmtNum(n, dp = 0) {
+      return n.toLocaleString('en-ZA', { minimumFractionDigits: dp, maximumFractionDigits: dp });
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       MAIN ENGINE CALCULATION
+    ───────────────────────────────────────────────────────── */
+    function runEngine() {
+      const L         = parseFloat(document.getElementById('input-perimeter').value);
+      const moduleW   = parseInt(document.getElementById('select-module').value);
+      const spacing   = parseFloat(document.getElementById('select-spacing').value);
+      const integration = document.getElementById('select-integration').value;
+      const mounting  = document.getElementById('select-mounting').value;
+
+      // ── Validation ──
+      if (!L || L <= 0 || isNaN(L)) {
+        alert('Please enter a valid Perimeter Length greater than 0 m.');
+        return;
+      }
+
+      // ═══════════════════════════════════════════════
+      // 1. BOM CALCULATIONS
+      // ═══════════════════════════════════════════════
+      const ledModules  = Math.ceil(L / spacing);
+      const cable       = Math.ceil(L * 1.08);
+      const spus        = Math.ceil(L / 50) + 1;
+      const joiningKits = Math.ceil(L / 100);
+      const endCaps     = Math.ceil(L / 200) * 2;
+
+      // Mounting hardware
+      const mountQty    = Math.ceil(L * 2);
+      const mountItem   = mounting === 'fence'
+        ? { sku: 'PPL-MNT-CT-100', desc: 'Cable Ties (Pack of 100)', qty: Math.ceil(mountQty / 100), note: '' }
+        : { sku: 'PPL-MNT-HR-100', desc: 'Hog Rings (Pack of 100)', qty: Math.ceil(mountQty / 100), note: '+ 1× Hog Ring Pliers (PPL-MNT-PLIER)' };
+
+      // Power pack determination
+      let powerPackSKU, powerPackDesc, powerPackQty, topology;
+      if (L <= 500) {
+        powerPackSKU  = 'PPL-PWR-MINI';
+        powerPackDesc = 'Power Pack Mini';
+        powerPackQty  = 1;
+        topology      = '✓ Single-Supply (End-Fed)';
+      } else if (L <= 1000) {
+        powerPackSKU  = 'PPL-PWR-STD';
+        powerPackDesc = 'Power Pack Standard';
+        powerPackQty  = 1;
+        topology      = '✓ Single-Supply (End-Fed)';
+      } else if (L <= 1500) {
+        powerPackSKU  = 'PPL-PWR-DD2';
+        powerPackDesc = 'Power Pack 2 (Dual Driver)';
+        powerPackQty  = 1;
+        topology      = '✓ Single-Supply (Center-Fed)';
+      } else {
+        powerPackSKU  = 'PPL-PWR-STD';
+        powerPackDesc = 'Power Pack Standard';
+        powerPackQty  = Math.ceil(L / 1000);
+        topology      = '✓ Multi-Supply';
+      }
+
+      // Spares
+      const spareModules  = Math.ceil(ledModules * 0.05);
+      const spareCable    = Math.ceil((L / 1000) * 20);
+      const spareTermKits = powerPackQty * 2;
+
+      // ═══════════════════════════════════════════════
+      // 2. LUX CALCULATION
+      // ═══════════════════════════════════════════════
+      let lux;
+      if (moduleW === 3) {
+        lux = 10 * (4 / spacing);
+      } else {
+        lux = 18 * (5.5 / spacing);
+      }
+      lux = Math.round(lux * 10) / 10;
+
+      const luxPass = lux >= 10;
+
+      // ═══════════════════════════════════════════════
+      // 3. FINANCIAL CALCULATIONS
+      // ═══════════════════════════════════════════════
+      const perionRate = RATES[currency].perion;
+      const tradRate   = RATES[currency].trad;
+      const perionCost = L * perionRate;
+      const tradCost   = L * tradRate;
+      const savings    = tradCost - perionCost;
+      const ratio      = tradCost / perionCost;
+
+      const energyPerion = (L / 600) * 625;
+      const energyTrad   = (L / 600) * 3000;
+      const energySaved  = energyTrad - energyPerion;
+      const energyRatio  = energyPerion / energyTrad;
+
+      // ═══════════════════════════════════════════════
+      // 4. UPDATE UI — READOUTS
+      // ═══════════════════════════════════════════════
+      document.getElementById('ro-perimeter').textContent    = fmtNum(L);
+      document.getElementById('ro-modules').textContent      = fmtNum(ledModules);
+      document.getElementById('ro-cable').textContent        = fmtNum(cable);
+      document.getElementById('ro-powerpacks').textContent   = fmtNum(powerPackQty);
+
+      // ═══════════════════════════════════════════════
+      // 5. UPDATE UI — LUX
+      // ═══════════════════════════════════════════════
+      const luxBlock    = document.getElementById('lux-block');
+      const luxValLine  = document.getElementById('lux-value-line');
+      const luxStatText = document.getElementById('lux-status-text');
+      const luxIcon     = document.getElementById('lux-icon');
+
+      luxBlock.classList.remove('compliant', 'fail');
+      if (luxPass) {
+        luxBlock.classList.add('compliant');
+        luxIcon.textContent    = '✓';
+        luxValLine.textContent = `${fmtNum(lux, 1)} Lux — Compliant`;
+        luxStatText.textContent = `Meets ≥ 10 Lux minimum. ${moduleW}W module @ ${spacing}m spacing.`;
+      } else {
+        luxBlock.classList.add('fail');
+        luxIcon.textContent    = '⚠';
+        luxValLine.textContent = `${fmtNum(lux, 1)} Lux — Non-Compliant`;
+        luxStatText.textContent = `Fails ≥ 10 Lux minimum. Reduce spacing or upgrade to 10W module.`;
+      }
+
+      // ═══════════════════════════════════════════════
+      // 6. UPDATE UI — TOPOLOGY
+      // ═══════════════════════════════════════════════
+      document.getElementById('topology-value').textContent = topology;
+
+      // ═══════════════════════════════════════════════
+      // 7. UPDATE UI — BOM TABLE
+      // ═══════════════════════════════════════════════
+      const moduleSKU = moduleW === 3 ? 'PPL-LED-3W-STD' : 'PPL-LED-10W-HV';
+      const cableSKU  = 'PPL-CBL-UV-100';
+      const spuSKU    = 'PPL-SPU-001';
+      const joinSKU   = 'PPL-JK-001';
+      const capSKU    = 'PPL-EC-001';
+      const intSKU    = integration === 'perimeter-lock' ? 'PPL-INT-PL-001' : 'PPL-INT-DN-001';
+      const intDesc   = integration === 'perimeter-lock'
+        ? 'Perimeter-Lock™ Sensor Interface Unit'
+        : 'Standalone Day/Night Sensor Module';
+
+      const bomRows = [
+        // — CORE INFRASTRUCTURE —
+        { section: 'Core Infrastructure' },
+        { sku: moduleSKU,    qty: fmtNum(ledModules),    desc: `LED Module ${moduleW}W`, note: `@ ${spacing} m centres` },
+        { sku: cableSKU,     qty: fmtNum(cable),          desc: 'UV-Stabilised Cable',   note: `m (+8% slack applied)` },
+        { sku: powerPackSKU, qty: fmtNum(powerPackQty),   desc: powerPackDesc,            note: topology },
+        // — PROTECTION & CONNECTIVITY —
+        { section: 'Protection & Connectivity' },
+        { sku: spuSKU,       qty: fmtNum(spus),           desc: 'Surge Protection Unit',  note: `Every 50 m + 1` },
+        { sku: joinSKU,      qty: fmtNum(joiningKits),    desc: 'Joining Kit',            note: `Every 100 m` },
+        { sku: capSKU,       qty: fmtNum(endCaps),         desc: 'End Cap Assembly',       note: `Per 200 m × 2` },
+        // — MOUNTING & INTEGRATION —
+        { section: 'Mounting & Integration' },
+        { sku: mountItem.sku, qty: fmtNum(mountItem.qty), desc: mountItem.desc,          note: mountItem.note || `${fmtNum(mountQty)} units total` },
+        { sku: intSKU,       qty: '1',                    desc: intDesc,                  note: '' },
+        // — MANDATORY TOOLING —
+        { section: 'Mandatory Tooling' },
+        { sku: 'PPL-TOOL-CRIMP', qty: '1',               desc: 'Perion Crimp & Termination Tool', note: 'MANDATORY', mandatory: true },
+        // — SPARES PACKAGE —
+        { section: 'Commissioning Spares Package' },
+        { sku: moduleSKU,    qty: fmtNum(spareModules),   desc: `Spare LED Modules (${moduleW}W)`, note: '5% of total modules', spares: true },
+        { sku: cableSKU,     qty: fmtNum(spareCable),     desc: 'Spare Cable',           note: 'm', spares: true },
+        { sku: 'PPL-TERM-KIT', qty: fmtNum(spareTermKits), desc: 'Spare Termination Kit', note: `2× per Power Pack`, spares: true }
+      ];
+
+      let tableHTML = `
+        <table class="bom-table" role="grid" aria-label="Bill of Materials">
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col">Description</th>
+              <th scope="col" style="text-align:center;width:55px;">Qty</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      let lineCount = 0;
+      bomRows.forEach(row => {
+        if (row.section !== undefined) {
+          tableHTML += `
+            <tr class="bom-section-header" role="row">
+              <td colspan="3" role="columnheader">${row.section}</td>
+            </tr>
+          `;
+        } else {
+          lineCount++;
+          const noteHTML  = row.note ? `<br/><span style="font-size:0.62rem;color:var(--text-muted);">${row.note}</span>` : '';
+          const mandTag   = row.mandatory ? ` <span class="mandatory-tag">Mandatory</span>` : '';
+          const sparesTag = row.spares    ? ` <span class="spares-tag">Spares</span>` : '';
+          tableHTML += `
+            <tr role="row">
+              <td class="sku-cell" role="gridcell"><span class="sku-tag">${row.sku}</span></td>
+              <td role="gridcell">${row.desc}${mandTag}${sparesTag}${noteHTML}</td>
+              <td class="qty-cell" role="gridcell">${row.qty}</td>
+            </tr>
+          `;
+        }
+      });
+
+      tableHTML += `</tbody></table>`;
+
+      const bomContainer = document.getElementById('bom-container');
+      bomContainer.innerHTML = tableHTML;
+      bomContainer.classList.add('animate-in');
+      document.getElementById('bom-line-count').textContent = `${lineCount} line items`;
+
+      // ═══════════════════════════════════════════════
+      // 8. UPDATE UI — FINANCIAL ROI
+      // ═══════════════════════════════════════════════
+      const sym = RATES.sym[currency];
+
+      document.getElementById('roi-perion-cost').textContent    = fmtCurrency(perionCost);
+      document.getElementById('roi-perion-breakdown').innerHTML =
+        `<span>${sym}${fmtNum(perionRate, 2)}/m</span> × <span class="inline-technical">${fmtNum(L)} m</span>`;
+
+      document.getElementById('roi-trad-cost').textContent    = fmtCurrency(tradCost);
+      document.getElementById('roi-trad-breakdown').innerHTML =
+        `<span>${sym}${fmtNum(tradRate, 2)}/m</span> × <span class="inline-technical">${fmtNum(L)} m</span>`;
+
+      document.getElementById('savings-value').textContent = fmtCurrency(savings);
+      document.getElementById('savings-ratio').textContent = `${ratio.toFixed(1)}× cheaper`;
+
+      // ═══════════════════════════════════════════════
+      // 9. UPDATE UI — ENERGY BARS
+      // ═══════════════════════════════════════════════
+      const perionPct = (energyPerion / energyTrad) * 100;
+      const tradPct   = 100;
+
+      const barPerion = document.getElementById('energy-bar-perion');
+      const barTrad   = document.getElementById('energy-bar-trad');
+
+      barPerion.style.width   = `${Math.max(perionPct, 8)}%`;
+      barPerion.textContent   = `${fmtNum(energyPerion)} W`;
+      barPerion.parentElement.setAttribute('aria-valuenow', Math.round(perionPct));
+
+      barTrad.style.width     = `${tradPct}%`;
+      barTrad.textContent     = `${fmtNum(energyTrad)} W`;
+      barTrad.parentElement.setAttribute('aria-valuenow', 100);
+
+      document.getElementById('energy-note').innerHTML =
+        `Perion consumes <strong>${fmtNum(energyPerion)}&nbsp;W</strong> vs Traditional <strong>${fmtNum(energyTrad)}&nbsp;W</strong>. ` +
+        `Energy reduction: <strong>${fmtNum(energySaved)}&nbsp;W</strong> (${Math.round((1 - energyRatio) * 100)}% less).`;
+
+      // ═══════════════════════════════════════════════
+      // 10. UPDATE UI — ROI TABLE
+      // ═══════════════════════════════════════════════
+      const roiTableBody = document.getElementById('roi-table-body');
+      roiTableBody.innerHTML = `
+        <tr>
+          <td>Infrastructure Cost</td>
+          <td class="val-perion">${fmtCurrency(perionCost)}</td>
+          <td class="val-trad">${fmtCurrency(tradCost)}</td>
+        </tr>
+        <tr>
+          <td>Cost per Linear Metre</td>
+          <td class="val-perion">${sym}${fmtNum(perionRate, 2)}/m</td>
+          <td class="val-trad">${sym}${fmtNum(tradRate, 2)}/m</td>
+        </tr>
+        <tr>
+          <td>Steady-State Load</td>
+          <td class="val-perion"><span class="inline-technical">${fmtNum(energyPerion)}&nbsp;W</span></td>
+          <td class="val-trad"><span class="inline-technical">${fmtNum(energyTrad)}&nbsp;W</span></td>
+        </tr>
+        <tr>
+          <td>LED Modules Required</td>
+          <td class="val-perion">${fmtNum(ledModules)} units</td>
+          <td class="val-trad">N/A</td>
+        </tr>
+        <tr>
+          <td>Supply Topology</td>
+          <td class="val-perion" style="font-size:0.72rem;">${topology}</td>
+          <td class="val-trad">—</td>
+        </tr>
+        <tr>
+          <td>Photometric Output</td>
+          <td class="val-perion">${fmtNum(lux, 1)}&nbsp;Lux ${luxPass ? '✓' : '⚠'}</td>
+          <td class="val-trad">Variable</td>
+        </tr>
+        <tr>
+          <td>Voltage Class</td>
+          <td class="val-perion"><span class="inline-technical">24&nbsp;V&nbsp;DC</span></td>
+          <td class="val-trad"><span class="inline-technical">230&nbsp;V&nbsp;AC</span></td>
+        </tr>
+        <tr>
+          <td>CapEx Saving vs Traditional</td>
+          <td class="val-perion" colspan="2" style="color:var(--success-green);font-weight:500;">
+            ${fmtCurrency(savings)} (${ratio.toFixed(1)}× lower)
+          </td>
+        </tr>
+      `;
+      roiTableBody.classList.add('animate-in');
+
+      // ═══════════════════════════════════════════════
+      // 11. UPDATE — SENSOR INTEGRATION NOTE
+      // ═══════════════════════════════════════════════
+      const sensorNote = document.getElementById('sensor-integration-note');
+      if (integration === 'perimeter-lock') {
+        sensorNote.innerHTML = `
+          <strong style="color:var(--perion-amber);">Perimeter-Lock™ Sensor Interface</strong><br/>
+          This configuration activates the cable-continuity detection layer of the Linear Perimeter Illumination Infrastructure.
+          The Perimeter-Lock™ cable-continuity sensor monitors structural integrity across the full
+          <span class="inline-technical">${fmtNum(L)}&nbsp;m</span> perimeter run.
+          Any cable severance event triggers an immediate tamper signal to the connected control system.
+          Requires <span class="inline-technical">24&nbsp;V&nbsp;DC</span> supply loop via the selected Power Pack.
+        `;
+      } else {
+        sensorNote.innerHTML = `
+          <strong style="color:var(--perion-amber);">Standalone Day/Night Sensor Module</strong><br/>
+          This configuration activates autonomous photocell-controlled switching across the
+          <span class="inline-technical">${fmtNum(L)}&nbsp;m</span> infrastructure.
+          The module enables independent operation without BMS or access control integration.
+          Suitable for sites requiring simplified commissioning.
+          Transition threshold: approximately <span class="inline-technical">50&nbsp;lx</span> (adjustable).
+        `;
+      }
+    }
+
+    /* ─────────────────────────────────────────────────────────
+       INIT ON LOAD
+    ───────────────────────────────────────────────────────── */
+    window.addEventListener('DOMContentLoaded', function () {
+      initMap();
+    });
+  </script>
+
+</body>
+</html>

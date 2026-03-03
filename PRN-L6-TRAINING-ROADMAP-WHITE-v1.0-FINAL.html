@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perion — Strategic Training Roadmap · Level 6 Governed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;800&family=Barlow:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --perion-midnight: #0A1D33;
+    --perion-graphite: #2B2E34;
+    --perion-amber: #F2A900;
+    --perion-amber-dim: rgba(242,169,0,0.10);
+    --perion-amber-border: rgba(242,169,0,0.4);
+    --perion-grey: #F5F5F7;
+    --perion-white: #FFFFFF;
+
+    /* White theme overrides */
+    --canvas-bg: #F8F9FA;
+    --canvas-grid-major: rgba(10,29,51,0.06);
+    --canvas-grid-minor: rgba(10,29,51,0.03);
+    --hud-bg: #FFFFFF;
+    --hud-border: rgba(10,29,51,0.1);
+    --statusbar-bg: #FFFFFF;
+    --statusbar-border: rgba(10,29,51,0.1);
+    --node-bg: #FFFFFF;
+    --node-border: rgba(10,29,51,0.15);
+    --node-title-color: #0A1D33;
+    --node-level-color: #F2A900;
+    --node-desc-color: rgba(43,46,52,0.55);
+    --conn-color: rgba(10,29,51,0.18);
+    --body-text: #2B2E34;
+    --muted: rgba(43,46,52,0.4);
+    --spec-key-bg: rgba(10,29,51,0.03);
+    --spec-key-border: rgba(10,29,51,0.07);
+    --spec-row-border: rgba(10,29,51,0.06);
+    --hud-rule-bg: #F2A900;
+    --zoom-btn-bg: #FFFFFF;
+    --zoom-btn-border: rgba(10,29,51,0.15);
+    --zoom-btn-color: #2B2E34;
+    --minimap-bg: rgba(255,255,255,0.95);
+    --brand-sub-color: rgba(43,46,52,0.35);
+    --brand-badge-border: rgba(10,29,51,0.15);
+    --brand-badge-color: rgba(43,46,52,0.5);
+    --transition: 180ms cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Barlow', sans-serif;
+    background: var(--canvas-bg);
+    color: var(--body-text);
+  }
+
+  /* ─── LAYOUT ─── */
+  #app {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  /* ─── CANVAS ZONE ─── */
+  #canvas-zone {
+    position: relative;
+    flex: 0 0 70%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--canvas-bg);
+  }
+
+  /* Fine grid */
+  #canvas-zone::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--canvas-grid-minor) 1px, transparent 1px),
+      linear-gradient(90deg, var(--canvas-grid-minor) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Major grid */
+  #canvas-zone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--canvas-grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--canvas-grid-major) 1px, transparent 1px);
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #svg-canvas {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+
+  #svg-canvas:active { cursor: grabbing; }
+
+  /* ─── TOP STATUS BAR ─── */
+  #statusbar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 36px;
+    background: var(--statusbar-bg);
+    border-bottom: 1px solid var(--statusbar-border);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 24px;
+    z-index: 10;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    box-shadow: 0 1px 0 rgba(10,29,51,0.04);
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--body-text);
+    opacity: 0.45;
+  }
+
+  .status-badge.active { opacity: 1; }
+  .status-badge.active .dot {
+    background: var(--perion-amber);
+    box-shadow: 0 0 5px rgba(242,169,0,0.5);
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(43,46,52,0.25);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .status-sep {
+    width: 1px; height: 18px;
+    background: rgba(10,29,51,0.1);
+  }
+
+  #clock {
+    margin-left: auto;
+    color: var(--perion-amber);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* ─── ZOOM CONTROLS ─── */
+  #zoom-controls {
+    position: absolute;
+    bottom: 24px; right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 10;
+  }
+
+  .zoom-btn {
+    width: 36px; height: 36px;
+    background: var(--zoom-btn-bg);
+    border: 1px solid var(--zoom-btn-border);
+    color: var(--zoom-btn-color);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+    font-family: 'Share Tech Mono', monospace;
+    line-height: 1;
+    user-select: none;
+    box-shadow: 0 1px 4px rgba(10,29,51,0.08);
+  }
+
+  .zoom-btn:hover {
+    border-color: var(--perion-amber);
+    color: var(--perion-amber);
+    background: rgba(242,169,0,0.04);
+  }
+
+  .zoom-btn:active { transform: scale(0.94); }
+
+  /* ─── HUD PANEL ─── */
+  #hud {
+    flex: 0 0 30%;
+    height: 100%;
+    background: var(--hud-bg);
+    border-left: 1px solid var(--hud-border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #hud-header {
+    padding: 0 20px;
+    height: 36px;
+    border-bottom: 1px solid var(--hud-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--hud-bg);
+    flex-shrink: 0;
+    box-shadow: 0 1px 0 rgba(10,29,51,0.04);
+  }
+
+  #hud-header .hud-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--body-text);
+    opacity: 0.4;
+  }
+
+  #hud-header .hud-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--perion-midnight);
+    text-transform: uppercase;
+  }
+
+  #hud-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 0;
+    background: var(--hud-bg);
+  }
+
+  /* HUD default state */
+  #hud-default {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    gap: 16px;
+    opacity: 0.3;
+    text-align: center;
+  }
+
+  .hud-icon-large {
+    width: 64px; height: 64px;
+    border: 1px solid rgba(10,29,51,0.2);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  #hud-default p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--body-text);
+    line-height: 1.7;
+    letter-spacing: 0.05em;
+  }
+
+  /* HUD active state */
+  #hud-active {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  #hud-active.visible { display: flex; }
+
+  /* Node level tag */
+  .hud-level-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--perion-amber-dim);
+    border: 1px solid var(--perion-amber-border);
+    margin: 20px 20px 0;
+    width: fit-content;
+  }
+
+  .hud-level-tag span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #B07800;
+    text-transform: uppercase;
+  }
+
+  .hud-node-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: var(--perion-midnight);
+    text-transform: uppercase;
+    padding: 12px 20px 0;
+  }
+
+  /* Amber rule */
+  .hud-rule {
+    height: 2px;
+    background: var(--perion-amber);
+    margin: 16px 20px;
+    position: relative;
+  }
+
+  .hud-rule::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -3px;
+    width: 8px; height: 8px;
+    border: 2px solid var(--perion-amber);
+    background: var(--hud-bg);
+  }
+
+  /* Description */
+  .hud-desc {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--body-text);
+    padding: 0 20px;
+    opacity: 0.75;
+  }
+
+  /* Spec rows */
+  .hud-specs {
+    margin: 20px;
+    border: 1px solid rgba(10,29,51,0.1);
+  }
+
+  .hud-spec-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--spec-row-border);
+  }
+
+  .hud-spec-row:last-child { border-bottom: none; }
+
+  .spec-key {
+    flex: 0 0 100px;
+    padding: 10px 12px;
+    background: rgba(10,29,51,0.03);
+    border-right: 1px solid var(--spec-key-border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: #B07800;
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+  }
+
+  .spec-val {
+    flex: 1;
+    padding: 10px 12px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--body-text);
+    display: flex;
+    align-items: center;
+    opacity: 0.8;
+  }
+
+  /* CTA */
+  .hud-cta-zone {
+    padding: 20px;
+    margin-top: auto;
+    border-top: 1px solid rgba(10,29,51,0.08);
+  }
+
+  .hud-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 20px;
+    background: transparent;
+    border: 1px solid var(--perion-amber);
+    color: #A07000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hud-cta::before {
+    content: '';
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--perion-amber);
+    transition: left 220ms cubic-bezier(0.4,0,0.2,1);
+    z-index: 0;
+  }
+
+  .hud-cta:hover::before { left: 0; }
+  .hud-cta:hover { color: var(--perion-midnight); }
+  .hud-cta span, .hud-cta svg { position: relative; z-index: 1; }
+
+  .hud-cta-note {
+    margin-top: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--body-text);
+    opacity: 0.3;
+    text-align: center;
+  }
+
+  /* Branding footer in HUD */
+  #hud-brand {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(10,29,51,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    background: #FAFAFA;
+  }
+
+  .brand-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.25em;
+    color: var(--perion-midnight);
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: var(--body-text);
+    opacity: 0.35;
+  }
+
+  .brand-badge {
+    padding: 4px 8px;
+    border: 1px solid var(--brand-badge-border);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--body-text);
+    opacity: 0.5;
+  }
+
+  /* ─── MINI MAP ─── */
+  #minimap {
+    position: absolute;
+    bottom: 70px; left: 16px;
+    width: 120px; height: 90px;
+    background: var(--minimap-bg);
+    border: 1px solid rgba(10,29,51,0.12);
+    z-index: 10;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(10,29,51,0.08);
+  }
+
+  #minimap-label {
+    position: absolute;
+    top: 4px; left: 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 7px;
+    letter-spacing: 0.1em;
+    color: rgba(43,46,52,0.3);
+  }
+
+  /* Scrollbar */
+  #hud-body::-webkit-scrollbar { width: 3px; }
+  #hud-body::-webkit-scrollbar-track { background: transparent; }
+  #hud-body::-webkit-scrollbar-thumb { background: rgba(242,169,0,0.35); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    #app { flex-direction: column; }
+    #canvas-zone { flex: 0 0 55%; width: 100%; }
+    #hud { flex: 0 0 45%; border-left: none; border-top: 1px solid var(--hud-border); }
+  }
+
+  /* ─── FADE-IN ─── */
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  #hud-active.visible { animation: fadeSlideIn 200ms ease forwards; }
+
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ═══════════════════════════ CANVAS ZONE -->
+  <div id="canvas-zone">
+
+    <!-- Status bar -->
+    <div id="statusbar">
+      <div class="status-badge active">
+        <div class="dot"></div>
+        <span>TENDER FREEZE ACTIVE</span>
+      </div>
+      <div class="status-sep"></div>
+      <div class="status-badge active">
+        <div class="dot"></div>
+        <span>L6 GOVERNED</span>
+      </div>
+      <div class="status-sep"></div>
+      <div class="status-badge">
+        <span>PRN-ROADMAP-v1.0</span>
+      </div>
+      <div class="status-sep"></div>
+      <div class="status-badge">
+        <span>COMMERCIAL-IN-CONFIDENCE</span>
+      </div>
+      <div id="clock"></div>
+    </div>
+
+    <!-- SVG Blueprint Canvas -->
+    <svg id="svg-canvas" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 Z" fill="rgba(10,29,51,0.25)"/>
+        </marker>
+        <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L8,3 Z" fill="#F2A900"/>
+        </marker>
+      </defs>
+
+      <g id="map-root">
+
+        <!-- ═══ CONNECTIONS ═══ -->
+        <path class="conn-line" id="c-l6-l5"  d="" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l6-l2"  d="" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l6-l4"  d="" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l5-l1"  d="" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l2-l1"  d="" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l2-l3"  d="" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l2-l4"  d="" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l4-l6"  d="" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l3-l7"  d="" marker-end="url(#arrow)"/>
+        <path class="conn-line" id="c-l7-l4"  d="" marker-end="url(#arrow)"/>
+
+        <!-- ═══ NODES ═══ -->
+
+        <!-- NODE L6: Apex -->
+        <g class="node-group node-apex" id="node-6" data-id="6">
+          <rect class="node-rect" id="nr-6" rx="0"/>
+          <rect class="node-accent" id="na-6"/>
+          <text class="node-level" id="nl-6">LEVEL 6 · APEX</text>
+          <text class="node-title" id="nt-6">META-GOVERNANCE</text>
+          <text class="node-desc" id="nd-6a">RACI ENFORCEMENT</text>
+          <text class="node-desc" id="nd-6b">TENDER FREEZE PROTOCOL</text>
+        </g>
+
+        <!-- NODE L5 -->
+        <g class="node-group" id="node-5" data-id="5">
+          <rect class="node-rect" id="nr-5" rx="0"/>
+          <rect class="node-accent" id="na-5"/>
+          <text class="node-level" id="nl-5">LEVEL 5</text>
+          <text class="node-title" id="nt-5">BRAND SYSTEMS</text>
+          <text class="node-desc" id="nd-5">3-COLOR LAW · ISO 80000-1</text>
+        </g>
+
+        <!-- NODE L2 -->
+        <g class="node-group" id="node-2" data-id="2">
+          <rect class="node-rect" id="nr-2" rx="0"/>
+          <rect class="node-accent" id="na-2"/>
+          <text class="node-level" id="nl-2">LEVEL 2 · ORIGIN</text>
+          <text class="node-title" id="nt-2">ENGINEERING TRUTH</text>
+          <text class="node-desc" id="nd-2a">24V DC SELV · ≥10 LUX</text>
+          <text class="node-desc" id="nd-2b">IMMUTABLE ORIGIN POINT</text>
+        </g>
+
+        <!-- NODE L1 -->
+        <g class="node-group" id="node-1" data-id="1">
+          <rect class="node-rect" id="nr-1" rx="0"/>
+          <rect class="node-accent" id="na-1"/>
+          <text class="node-level" id="nl-1">LEVEL 1</text>
+          <text class="node-title" id="nt-1">EXECUTIVE REFRAME</text>
+          <text class="node-desc" id="nd-1">80% POWER REDUCTION · PDS</text>
+        </g>
+
+        <!-- NODE L3 -->
+        <g class="node-group" id="node-3" data-id="3">
+          <rect class="node-rect" id="nr-3" rx="0"/>
+          <rect class="node-accent" id="na-3"/>
+          <text class="node-level" id="nl-3">LEVEL 3</text>
+          <text class="node-title" id="nt-3">PROCUREMENT & BOM</text>
+          <text class="node-desc" id="nd-3">ZERO TRENCHING · 60-70% CAPEX ↓</text>
+        </g>
+
+        <!-- NODE L4 -->
+        <g class="node-group" id="node-4" data-id="4">
+          <rect class="node-rect" id="nr-4" rx="0"/>
+          <rect class="node-accent" id="na-4"/>
+          <text class="node-level" id="nl-4">LEVEL 4</text>
+          <text class="node-title" id="nt-4">COMPLIANCE EVIDENCE</text>
+          <text class="node-desc" id="nd-4">ISO 9001:2015 · IP69K · L70</text>
+        </g>
+
+        <!-- NODE L7 -->
+        <g class="node-group" id="node-7" data-id="7">
+          <rect class="node-rect" id="nr-7" rx="0"/>
+          <rect class="node-accent" id="na-7"/>
+          <text class="node-level" id="nl-7">SENSOR LAYER</text>
+          <text class="node-title" id="nt-7">ACTIVE INTRUSION</text>
+          <text class="node-desc" id="nd-7a">PERIMETER-LOCK™ SENSOR</text>
+          <text class="node-desc" id="nd-7b">SUB-100ms RELAY OUTPUT</text>
+        </g>
+
+        <!-- Dimension labels -->
+        <text id="dim-label-1" font-family="'Share Tech Mono',monospace" font-size="8"
+              letter-spacing="0.1em" fill="rgba(10,29,51,0.2)">CONTENT VALIDATION FLOW ▼</text>
+        <text id="dim-label-2" font-family="'Share Tech Mono',monospace" font-size="8"
+              letter-spacing="0.1em" fill="rgba(242,169,0,0.5)">TECHNICAL AUTHORITY ORIGIN ●</text>
+
+      </g>
+    </svg>
+
+    <!-- Zoom controls -->
+    <div id="zoom-controls">
+      <button class="zoom-btn" id="btn-zoom-in"    title="Zoom In">+</button>
+      <button class="zoom-btn" id="btn-zoom-out"   title="Zoom Out">−</button>
+      <button class="zoom-btn" id="btn-zoom-reset" title="Reset View" style="font-size:13px;">⟲</button>
+    </div>
+
+    <!-- Minimap -->
+    <div id="minimap">
+      <span id="minimap-label">OVERVIEW</span>
+      <svg id="mm-svg" width="120" height="90" style="display:block; margin-top:14px;">
+        <g id="mm-root" transform="translate(10,5) scale(0.09)"></g>
+        <rect id="mm-viewport" fill="none" stroke="rgba(242,169,0,0.6)" stroke-width="2"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════ HUD PANEL -->
+  <div id="hud">
+
+    <div id="hud-header">
+      <span class="hud-label">DATA PANEL</span>
+      <div class="status-sep"></div>
+      <span class="hud-title">Node Intelligence</span>
+    </div>
+
+    <div id="hud-body">
+
+      <!-- Default state -->
+      <div id="hud-default">
+        <div class="hud-icon-large">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="1" y="1" width="26" height="26" stroke="rgba(10,29,51,0.3)" stroke-width="1"/>
+            <line x1="14" y1="1" x2="14" y2="27" stroke="rgba(10,29,51,0.15)"/>
+            <line x1="1"  y1="14" x2="27" y2="14" stroke="rgba(10,29,51,0.15)"/>
+            <circle cx="14" cy="14" r="4" stroke="rgba(10,29,51,0.35)" stroke-width="1"/>
+          </svg>
+        </div>
+        <p>SELECT A NODE<br>ON THE BLUEPRINT<br>TO LOAD INTELLIGENCE</p>
+      </div>
+
+      <!-- Active node state -->
+      <div id="hud-active">
+        <div class="hud-level-tag">
+          <svg width="8" height="8" viewBox="0 0 8 8"><rect width="8" height="8" fill="#F2A900"/></svg>
+          <span id="hud-level-tag-text">LEVEL X</span>
+        </div>
+        <div class="hud-node-title" id="hud-title">NODE TITLE</div>
+        <div class="hud-rule"></div>
+        <div class="hud-desc" id="hud-desc">Node description loads here.</div>
+
+        <div class="hud-specs" id="hud-specs"></div>
+
+        <div class="hud-cta-zone">
+          <a class="hud-cta" id="hud-cta-link" href="#" target="_blank">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <rect x="1" y="2" width="8" height="9" stroke="currentColor" stroke-width="1"/>
+              <path d="M4 1H11V8" stroke="currentColor" stroke-width="1"/>
+              <path d="M11 1L6 6"  stroke="currentColor" stroke-width="1"/>
+            </svg>
+            <span>Open Source Document</span>
+          </a>
+          <div class="hud-cta-note">CONTROLLED COPY — LEVEL 6 GOVERNED</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="hud-brand">
+      <div>
+        <div class="brand-name">Perion</div>
+        <div class="brand-sub">A SUNBIRD LIGHTING COMPANY</div>
+      </div>
+      <div class="brand-badge">L6 · GOV</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// PERION STRATEGIC TRAINING ROADMAP — White Theme
+// PRN-ROADMAP-v1.0-W · Level 6 Governed
+// ═══════════════════════════════════════════════════════════
+
+const NODE_DATA = {
+  1: {
+    level: "LEVEL 1 · PDS",
+    title: "Executive Reframe",
+    desc: "Translates engineering truth into an executive-level narrative. Repositions perimeter lighting from a commodity expense into an active infrastructure asset. All claims governed by Level 2 Technical Data Sheet.",
+    specs: [
+      ["AUDIENCE",   "Customers · Distributors"],
+      ["KEY METRIC", "80% Power Reduction"],
+      ["EDIT RIGHTS","Product Management"],
+      ["SEPARATION", "Reference-only L4 logic"],
+      ["STATUS",     "FINAL — Controlled Copy"]
+    ],
+    link: "level-1-pds.html"
+  },
+  2: {
+    level: "LEVEL 2 · TDS · ORIGIN",
+    title: "Engineering Truth",
+    desc: "The Single Source of Engineering Truth and immutable origin point. 24 V DC SELV architecture eliminates iris-clamp hot spots. All performance values in customer-facing documents must first be verified here.",
+    specs: [
+      ["VOLTAGE",    "24 V DC SELV"],
+      ["ILLUMINANCE","≥ 10 Lux @ 4m spacing"],
+      ["LIFESPAN",   "100,000 Hours (L70)"],
+      ["PROTECTION", "IP69K — IEC 60529"],
+      ["EDIT RIGHTS","Engineering Only"]
+    ],
+    link: "level-2-tds.html"
+  },
+  3: {
+    level: "LEVEL 3 · PROCUREMENT",
+    title: "Procurement & BOM",
+    desc: "Translates engineering intent into actionable supply chain execution. Provides Procurement Truth through systematic SKU ordering structures, the 1,000 m power rule, and TCO cost-avoidance data.",
+    specs: [
+      ["CAPEX ↓",    "60–70% vs HV Pole"],
+      ["CIVIL WORKS","Zero Trenching"],
+      ["COST / M",   "~$10.85 vs $188.30"],
+      ["POWER RULE", "1,000 m Max Run"],
+      ["EDIT RIGHTS","Operations"]
+    ],
+    link: "level-3-procurement.html"
+  },
+  4: {
+    level: "LEVEL 4 · COMPLIANCE",
+    title: "Compliance Evidence",
+    desc: "The formal evidence layer required for procurement and tender adjudication. Centralizes all primary certifications. Cannot reach FINAL status while certifications are expired or pending re-verification.",
+    specs: [
+      ["MFG QUALITY","ISO 9001:2015"],
+      ["INGRESS",    "IP69K — IEC 60529"],
+      ["LIFESPAN",   "L70 — LM-80 / TM-21-11"],
+      ["ENVIRON.",   "RoHS / REACH Compliant"],
+      ["EDIT RIGHTS","Executive Board"]
+    ],
+    link: "level-4-compliance.html"
+  },
+  5: {
+    level: "LEVEL 5 · BRAND",
+    title: "Brand Systems",
+    desc: "Establishes mandatory framework for structural and visual execution. Enforces the 3-Color Law (Midnight Blue, Graphite, Safety Amber) and ISO 80000-1 spacing compliance across all documentation.",
+    specs: [
+      ["COLOR LAW",  "3 Colors Maximum"],
+      ["AMBER RULE", "Safety-only — Never decorative"],
+      ["SPACING",    "ISO 80000-1 Compliant"],
+      ["FONTS",      "Barlow Condensed 800"],
+      ["EDIT RIGHTS","Marketing"]
+    ],
+    link: "level-5-brand-systems.html"
+  },
+  6: {
+    level: "LEVEL 6 · APEX · META-GOV",
+    title: "Meta-Governance",
+    desc: "Apex override authority governing creation, validation, storage, and distribution of all technical and commercial artifacts. Enforces RACI matrix, Tender Freeze Protocol, and Level Separation mandates.",
+    specs: [
+      ["AUTHORITY",  "Apex Override — L6 Board"],
+      ["FREEZE",     "Active · All Revisions Locked"],
+      ["RETENTION",  "7 Years — Legal Defensibility"],
+      ["CERT RENEW", "90 Days Prior to Expiry"],
+      ["EDIT RIGHTS","Executive Board Only"]
+    ],
+    link: "level-6-meta-governance.html"
+  },
+  7: {
+    level: "SENSOR LAYER · NHI",
+    title: "Active Intrusion Detection",
+    desc: "Perimeter-Lock™ cable-continuity sensor elevates the system from passive illumination to an active, real-time detection layer. Sub-100 ms dry-contact relay output upon cable severance or module disconnection.",
+    specs: [
+      ["SENSOR",     "Perimeter-Lock™ Cable Loop"],
+      ["RESPONSE",   "< 100ms Relay Output"],
+      ["OUTPUT",     "Dry Contact — DSC/Paradox/HW"],
+      ["DETECTION",  "Impedance & Current Monitoring"],
+      ["INTEGRATION","CCTV · Siren · VMS · Radio"]
+    ],
+    link: "#"
+  }
+};
+
+// ─── GEOMETRY ─────────────────────────────────────────────
+const NODE_W = 210;
+const NODE_H = 72;
+
+const POSITIONS = {
+  6: { x: 295, y: 90  },
+  5: { x: 80,  y: 230 },
+  2: { x: 295, y: 230 },
+  1: { x: 80,  y: 390 },
+  3: { x: 295, y: 390 },
+  4: { x: 520, y: 230 },
+  7: { x: 520, y: 390 },
+};
+
+const SVG_W = 700;
+const SVG_H = 500;
+
+// ─── PAN / ZOOM STATE ─────────────────────────────────────
+let vpX = 0, vpY = 0, vpScale = 1;
+let isPanning = false;
+let panStartX = 0, panStartY = 0, panOriginX = 0, panOriginY = 0;
+let activeNode = null;
+
+const svg    = document.getElementById('svg-canvas');
+const mapRoot= document.getElementById('map-root');
+
+function applyTransform() {
+  mapRoot.setAttribute('transform', `translate(${vpX},${vpY}) scale(${vpScale})`);
+}
+
+function centerView() {
+  const zone = document.getElementById('canvas-zone').getBoundingClientRect();
+  const cw = zone.width;
+  const ch = zone.height - 36;
+  const scaleX = (cw * 0.85) / SVG_W;
+  const scaleY = (ch * 0.90) / SVG_H;
+  vpScale = Math.min(scaleX, scaleY, 1.4);
+  vpX = (cw - SVG_W * vpScale) / 2;
+  vpY = 36 + (ch - SVG_H * vpScale) / 2;
+  applyTransform();
+}
+
+// ─── BUILD NODES ──────────────────────────────────────────
+function buildNodes() {
+  Object.entries(POSITIONS).forEach(([id]) => {
+    const nid = parseInt(id);
+    const pos = POSITIONS[nid];
+    const x = pos.x, y = pos.y;
+    const hw = NODE_W / 2, hh = NODE_H / 2;
+
+    setRect(`nr-${nid}`, x - hw, y - hh, NODE_W, NODE_H);
+    setRect(`na-${nid}`, x - hw, y - hh, NODE_W, 2.5);
+
+    setTextPos(`nl-${nid}`, x - hw + 10, y - hh + 16);
+    setTextPos(`nt-${nid}`, x - hw + 10, y - hh + 31);
+
+    const da = document.getElementById(`nd-${nid}a`);
+    const db = document.getElementById(`nd-${nid}b`);
+    const ds = document.getElementById(`nd-${nid}`);
+    if (da) { da.setAttribute('x', x - hw + 10); da.setAttribute('y', y - hh + 46); }
+    if (db) { db.setAttribute('x', x - hw + 10); db.setAttribute('y', y - hh + 57); }
+    if (ds) { ds.setAttribute('x', x - hw + 10); ds.setAttribute('y', y - hh + 48); }
+
+    document.getElementById(`node-${nid}`).addEventListener('click', () => selectNode(nid));
+  });
+
+  // Dim labels
+  const dl1 = document.getElementById('dim-label-1');
+  dl1.setAttribute('x', POSITIONS[6].x + 22);
+  dl1.setAttribute('y', POSITIONS[6].y - NODE_H/2 - 6);
+
+  const dl2 = document.getElementById('dim-label-2');
+  dl2.setAttribute('x', POSITIONS[2].x - NODE_W/2);
+  dl2.setAttribute('y', POSITIONS[2].y + NODE_H/2 + 14);
+}
+
+function setRect(id, x, y, w, h) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.setAttribute('x', x);
+  el.setAttribute('y', y);
+  el.setAttribute('width', w);
+  el.setAttribute('height', h);
+}
+
+function setTextPos(id, x, y) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.setAttribute('x', x);
+  el.setAttribute('y', y);
+}
+
+// ─── ORTHOGONAL CONNECTIONS ────────────────────────────────
+function nodeEdge(id, side) {
+  const p = POSITIONS[id];
+  const hw = NODE_W / 2, hh = NODE_H / 2;
+  switch(side) {
+    case 'top':    return { x: p.x,      y: p.y - hh };
+    case 'bottom': return { x: p.x,      y: p.y + hh };
+    case 'left':   return { x: p.x - hw, y: p.y      };
+    case 'right':  return { x: p.x + hw, y: p.y      };
+  }
+}
+
+function orthoPath(ax, ay, bx, by) {
+  if (Math.abs(ax - bx) < 4) return `M ${ax} ${ay} L ${bx} ${by}`;
+  if (Math.abs(ay - by) < 4) return `M ${ax} ${ay} L ${bx} ${by}`;
+  const my = ay + (by - ay) / 2;
+  return `M ${ax} ${ay} L ${ax} ${my} L ${bx} ${my} L ${bx} ${by}`;
+}
+
+function buildConnections() {
+  const map = {
+    'c-l6-l5': [6,'bottom', 5,'top'],
+    'c-l6-l2': [6,'bottom', 2,'top'],
+    'c-l6-l4': [6,'right',  4,'top'],
+    'c-l5-l1': [5,'bottom', 1,'top'],
+    'c-l2-l1': [2,'left',   1,'right'],
+    'c-l2-l3': [2,'bottom', 3,'top'],
+    'c-l2-l4': [2,'right',  4,'left'],
+    'c-l4-l6': [4,'top',    6,'right'],
+    'c-l3-l7': [3,'right',  7,'left'],
+    'c-l7-l4': [7,'top',    4,'bottom'],
+  };
+
+  Object.entries(map).forEach(([cid, [fn,fs,tn,ts]]) => {
+    const el = document.getElementById(cid);
+    if (!el) return;
+    const from = nodeEdge(fn, fs);
+    const to   = nodeEdge(tn, ts);
+    el.setAttribute('d', orthoPath(from.x, from.y, to.x, to.y));
+  });
+}
+
+// ─── NODE SELECTION ───────────────────────────────────────
+function selectNode(id) {
+  document.querySelectorAll('.node-group').forEach(n => n.classList.remove('active'));
+  document.getElementById(`node-${id}`).classList.add('active');
+  activeNode = id;
+
+  const data = NODE_DATA[id];
+  document.getElementById('hud-default').style.display = 'none';
+
+  const hudActive = document.getElementById('hud-active');
+  hudActive.classList.remove('visible');
+  void hudActive.offsetWidth;
+  hudActive.classList.add('visible');
+
+  document.getElementById('hud-level-tag-text').textContent = data.level;
+  document.getElementById('hud-title').textContent = data.title;
+  document.getElementById('hud-desc').textContent  = data.desc;
+
+  document.getElementById('hud-specs').innerHTML = data.specs.map(([k,v]) => `
+    <div class="hud-spec-row">
+      <div class="spec-key">${k}</div>
+      <div class="spec-val">${v}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('hud-cta-link').href = data.link;
+}
+
+// ─── PAN ──────────────────────────────────────────────────
+function getSVGPt(e) {
+  const r = svg.getBoundingClientRect();
+  const cx = e.touches ? e.touches[0].clientX : e.clientX;
+  const cy = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: cx - r.left, y: cy - r.top };
+}
+
+svg.addEventListener('mousedown', e => {
+  if (e.target.closest('.node-group')) return;
+  isPanning = true;
+  const pt = getSVGPt(e);
+  panStartX = pt.x; panStartY = pt.y;
+  panOriginX = vpX; panOriginY = vpY;
+  svg.style.cursor = 'grabbing';
+});
+
+window.addEventListener('mousemove', e => {
+  if (!isPanning) return;
+  const pt = getSVGPt(e);
+  vpX = panOriginX + (pt.x - panStartX);
+  vpY = panOriginY + (pt.y - panStartY);
+  applyTransform();
+});
+
+window.addEventListener('mouseup', () => {
+  isPanning = false;
+  svg.style.cursor = 'grab';
+});
+
+svg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const pt = getSVGPt(e);
+  const delta = -e.deltaY * 0.001;
+  const old = vpScale;
+  vpScale = Math.max(0.3, Math.min(3, vpScale * (1 + delta)));
+  vpX = pt.x - (pt.x - vpX) * (vpScale / old);
+  vpY = pt.y - (pt.y - vpY) * (vpScale / old);
+  applyTransform();
+}, { passive: false });
+
+// Touch
+let lastTouchDist = null, touchPanStart = null;
+svg.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) {
+    touchPanStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, ox: vpX, oy: vpY };
+  } else if (e.touches.length === 2) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    lastTouchDist = Math.sqrt(dx*dx + dy*dy);
+  }
+}, { passive: true });
+
+svg.addEventListener('touchmove', e => {
+  e.preventDefault();
+  if (e.touches.length === 1 && touchPanStart) {
+    vpX = touchPanStart.ox + (e.touches[0].clientX - touchPanStart.x);
+    vpY = touchPanStart.oy + (e.touches[0].clientY - touchPanStart.y);
+    applyTransform();
+  } else if (e.touches.length === 2 && lastTouchDist) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const nd = Math.sqrt(dx*dx + dy*dy);
+    vpScale = Math.max(0.3, Math.min(3, vpScale * (nd / lastTouchDist)));
+    lastTouchDist = nd;
+    applyTransform();
+  }
+}, { passive: false });
+
+svg.addEventListener('touchend', () => { touchPanStart = null; lastTouchDist = null; });
+
+// Zoom buttons
+document.getElementById('btn-zoom-in').addEventListener('click', () => {
+  const r = document.getElementById('canvas-zone').getBoundingClientRect();
+  const cx = r.width/2, cy = r.height/2, old = vpScale;
+  vpScale = Math.min(3, vpScale * 1.2);
+  vpX = cx - (cx - vpX) * (vpScale/old);
+  vpY = cy - (cy - vpY) * (vpScale/old);
+  applyTransform();
+});
+
+document.getElementById('btn-zoom-out').addEventListener('click', () => {
+  const r = document.getElementById('canvas-zone').getBoundingClientRect();
+  const cx = r.width/2, cy = r.height/2, old = vpScale;
+  vpScale = Math.max(0.3, vpScale / 1.2);
+  vpX = cx - (cx - vpX) * (vpScale/old);
+  vpY = cy - (cy - vpY) * (vpScale/old);
+  applyTransform();
+});
+
+document.getElementById('btn-zoom-reset').addEventListener('click', centerView);
+
+// ─── CLOCK ────────────────────────────────────────────────
+function tick() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = `${h}:${m}:${s} UTC`;
+}
+tick();
+setInterval(tick, 1000);
+
+// ─── INJECT SVG ELEMENT STYLES ───────────────────────────
+// (done via inline attributes for SVG elements since CSS fill doesn't cascade well here)
+function applyNodeStyles() {
+  document.querySelectorAll('.node-rect').forEach(el => {
+    el.style.fill   = '#FFFFFF';
+    el.style.stroke = 'rgba(10,29,51,0.15)';
+  });
+  document.querySelectorAll('.node-apex .node-rect').forEach(el => {
+    el.style.fill   = '#F8F9FA';
+    el.style.stroke = 'rgba(242,169,0,0.5)';
+    el.style.strokeWidth = '1.5';
+  });
+  document.querySelectorAll('.node-accent').forEach(el => {
+    el.style.fill = '#F2A900';
+  });
+  document.querySelectorAll('.node-title').forEach(el => {
+    el.style.fill = '#0A1D33';
+  });
+  document.querySelectorAll('.node-level').forEach(el => {
+    el.style.fill = '#B07800';
+  });
+  document.querySelectorAll('.node-desc').forEach(el => {
+    el.style.fill = 'rgba(43,46,52,0.5)';
+  });
+  document.querySelectorAll('.conn-line').forEach(el => {
+    el.style.stroke = 'rgba(10,29,51,0.2)';
+    el.style.fill   = 'none';
+    el.style.strokeWidth = '1';
+  });
+
+  // Active + hover state via CSS injection
+  const style = document.createElement('style');
+  style.textContent = `
+    .node-group { cursor: pointer; }
+    .node-group:hover .node-rect,
+    .node-group.active .node-rect {
+      stroke: #F2A900 !important;
+      stroke-width: 1.5px !important;
+    }
+    .node-group.active .node-accent {
+      fill: #F2A900 !important;
+    }
+    .node-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .node-level {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+    .node-desc {
+      font-family: 'Barlow', sans-serif;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+// ─── INIT ────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  applyNodeStyles();
+  buildNodes();
+  buildConnections();
+  centerView();
+});
+
+window.addEventListener('resize', centerView);
+</script>
+</body>
+</html>

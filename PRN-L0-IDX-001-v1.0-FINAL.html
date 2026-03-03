@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Perion Lighting — Master Document Overview. Governed by Level 6 Protocols of the Perion Documentation System." />
+  <meta name="author" content="Perion Lighting — A Sunbird Lighting Company" />
+  <meta name="classification" content="Commercial-in-Confidence" />
+  <meta name="document-id" content="PRN-L0-IDX-v1.0" />
+  <title>PRN-L0-IDX-v1.0 | Perion Master Document Overview</title>
+
+  <!-- Google Fonts: Barlow Condensed 800 + Barlow 300 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       PERION VISUAL DESIGN FRAMEWORK — CSS VARIABLE AUTHORITY
+       Level 5 Brand & Design Systems — PRN-L5-BDS-001-v1.0
+       3-Color Law enforced. No gradients. No shadows. No glows.
+       ============================================================ */
+
+    :root {
+      --perion-midnight:  #0A1D33;
+      --perion-graphite:  #2B2E34;
+      --perion-amber:     #F2A900;
+      --perion-grey:      #F5F5F7;
+      --perion-white:     #FFFFFF;
+
+      /* Typography authority */
+      --font-heading:     'Barlow Condensed', sans-serif;
+      --font-body:        'Barlow', sans-serif;
+      --weight-heading:   800;
+      --weight-body:      300;
+
+      /* Spacing scale */
+      --sp-xs:  0.5rem;
+      --sp-sm:  1rem;
+      --sp-md:  1.75rem;
+      --sp-lg:  3rem;
+      --sp-xl:  5rem;
+    }
+
+    /* ============================================================
+       GLOBAL RESET & BASE
+       ============================================================ */
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--perion-graphite);
+      background-color: var(--perion-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       TYPOGRAPHY HIERARCHY — BARLOW CONDENSED / BARLOW REGULAR
+       ============================================================ */
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      color: var(--perion-midnight);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      text-transform: uppercase;
+      border-left: 4px solid var(--perion-amber);
+      padding-left: var(--sp-sm);
+      margin-top: var(--sp-lg);
+      margin-bottom: var(--sp-md);
+    }
+
+    h3 {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--perion-midnight);
+      margin-top: var(--sp-md);
+      margin-bottom: var(--sp-sm);
+      text-transform: uppercase;
+    }
+
+    /* Body paragraphs — 70–75ch cognitive line-length cap (WCAG / Level 5 mandate) */
+    p {
+      max-width: 75ch;
+      line-height: 1.6;
+      margin-bottom: var(--sp-sm);
+      color: var(--perion-graphite);
+      font-weight: var(--weight-body);
+    }
+
+    /* ============================================================
+       INLINE-TECHNICAL CHARACTER STYLE
+       ISO 80000-1 spacing: value&nbsp;unit — e.g. 24&nbsp;V&nbsp;DC
+       ============================================================ */
+
+    .inline-technical {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      color: var(--perion-midnight);
+      background-color: var(--perion-grey);
+      padding: 0.1em 0.35em;
+      border-left: 2px solid var(--perion-amber);
+      white-space: nowrap;
+      font-size: 0.95em;
+    }
+
+    /* ============================================================
+       LAYOUT — SEMANTIC CONTAINER
+       ============================================================ */
+
+    .page-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 var(--sp-md);
+    }
+
+    /* ============================================================
+       ZONE A — DOCUMENT HEADER
+       ============================================================ */
+
+    header[role="banner"] {
+      background-color: var(--perion-midnight);
+      border-bottom: 4px solid var(--perion-amber);
+      padding: var(--sp-md) 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-sm);
+    }
+
+    .brand-block .org-name {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 1.6rem;
+      color: var(--perion-white);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+    }
+
+    .brand-block .org-sub {
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 0.8rem;
+      color: var(--perion-amber);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: block;
+      margin-top: 0.25em;
+    }
+
+    /* Document metadata grid in header */
+    .doc-meta {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 0.25rem 1.5rem;
+      text-align: right;
+    }
+
+    .doc-meta-item {
+      display: contents;
+    }
+
+    .doc-meta-label {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: var(--perion-amber);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: left;
+    }
+
+    .doc-meta-value {
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 0.78rem;
+      color: var(--perion-white);
+    }
+
+    /* ============================================================
+       ZONE B — HERO BAND (No technical leakage)
+       ============================================================ */
+
+    .hero-band {
+      background-color: var(--perion-midnight);
+      border-bottom: 1px solid var(--perion-amber);
+      padding: var(--sp-xl) 0 var(--sp-lg);
+    }
+
+    .hero-band h1 {
+      color: var(--perion-white);
+      max-width: 900px;
+    }
+
+    .hero-band .hero-subtitle {
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 1rem;
+      color: var(--perion-amber);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: var(--sp-sm);
+      max-width: none;
+    }
+
+    .hero-band .hero-desc {
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 70ch;
+      margin-top: var(--sp-sm);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       ZONE C — CALLOUT STRIP (Key Performance Callouts)
+       ============================================================ */
+
+    .callout-strip {
+      background-color: var(--perion-grey);
+      border-top: 1px solid #ddd;
+      border-bottom: 3px solid var(--perion-midnight);
+      padding: var(--sp-md) 0;
+    }
+
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px;
+      background-color: #D0D0D3;
+    }
+
+    .callout-item {
+      background-color: var(--perion-white);
+      padding: var(--sp-sm) var(--sp-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .callout-item .ci-label {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--perion-amber);
+    }
+
+    .callout-item .ci-value {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 1.25rem;
+      color: var(--perion-midnight);
+      line-height: 1;
+    }
+
+    /* ============================================================
+       ZONE D — MAIN BODY
+       ============================================================ */
+
+    main {
+      padding: var(--sp-lg) 0;
+    }
+
+    section {
+      margin-bottom: var(--sp-xl);
+    }
+
+    article {
+      margin-bottom: var(--sp-lg);
+    }
+
+    /* Section dividers */
+    .section-rule {
+      width: 100%;
+      height: 1px;
+      background-color: var(--perion-grey);
+      margin-bottom: var(--sp-md);
+      border: none;
+    }
+
+    /* ============================================================
+       TABLES — FULL GOVERNANCE PROTOCOL
+       Level 5: Full-width, Midnight headers, Grey banding >5 rows
+       ============================================================ */
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--sp-md) 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 0.9rem;
+    }
+
+    /* Table caption */
+    caption {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--perion-graphite);
+      text-align: left;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Table headers — Midnight background, White text, centered */
+    thead th {
+      background-color: var(--perion-midnight);
+      color: var(--perion-white);
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.8rem;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Table data — left-aligned, Graphite */
+    tbody td {
+      color: var(--perion-graphite);
+      text-align: left;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid #E0E0E2;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    /* Row banding for tables exceeding 5 rows */
+    tbody tr:nth-child(even) td {
+      background-color: var(--perion-grey);
+    }
+
+    tbody tr:nth-child(odd) td {
+      background-color: var(--perion-white);
+    }
+
+    /* First column weight for row headers in spec tables */
+    tbody td:first-child {
+      font-weight: 400;
+      color: var(--perion-midnight);
+    }
+
+    /* ============================================================
+       CALLOUT BOX — ENGINEERING NOTE / AMBER ZONE
+       Safety Amber used exclusively for engineering callouts
+       ============================================================ */
+
+    .callout-box {
+      border-left: 4px solid var(--perion-amber);
+      background-color: var(--perion-grey);
+      padding: var(--sp-sm) var(--sp-md);
+      margin: var(--sp-md) 0;
+    }
+
+    .callout-box .cb-label {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--perion-amber);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .callout-box p {
+      font-size: 0.9rem;
+      color: var(--perion-graphite);
+    }
+
+    /* Governance mandate boxes — dark variant */
+    .mandate-box {
+      border: 2px solid var(--perion-midnight);
+      border-left: 6px solid var(--perion-amber);
+      background-color: var(--perion-grey);
+      padding: var(--sp-sm) var(--sp-md);
+      margin: var(--sp-md) 0;
+    }
+
+    .mandate-box .mb-label {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--perion-midnight);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .mandate-box p {
+      font-size: 0.875rem;
+      color: var(--perion-graphite);
+      font-style: italic;
+    }
+
+    /* ============================================================
+       LEVEL BADGE SYSTEM
+       ============================================================ */
+
+    .level-badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2em 0.6em;
+      background-color: var(--perion-midnight);
+      color: var(--perion-white);
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .doc-id-strip {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--sp-md);
+      padding-bottom: var(--sp-sm);
+      border-bottom: 1px solid var(--perion-grey);
+    }
+
+    .doc-id-strip .did-label {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--perion-graphite);
+    }
+
+    .doc-id-strip .did-value {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: var(--perion-midnight);
+    }
+
+    .status-pill {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.2em 0.7em;
+      border: 1px solid var(--perion-midnight);
+      color: var(--perion-midnight);
+    }
+
+    /* ============================================================
+       HIERARCHY TABLE (visual level system)
+       ============================================================ */
+
+    .hierarchy-row td:first-child {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 1.1rem;
+      color: var(--perion-midnight);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       NUMBERED STEP LIST
+       ============================================================ */
+
+    .step-list {
+      list-style: none;
+      counter-reset: step-counter;
+      margin: var(--sp-md) 0;
+      max-width: 75ch;
+    }
+
+    .step-list li {
+      counter-increment: step-counter;
+      display: flex;
+      gap: var(--sp-sm);
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--perion-graphite);
+      line-height: 1.5;
+    }
+
+    .step-list li::before {
+      content: counter(step-counter);
+      min-width: 2rem;
+      height: 2rem;
+      background-color: var(--perion-midnight);
+      color: var(--perion-white);
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1em;
+    }
+
+    /* ============================================================
+       MISSING ASSET PLACEHOLDER
+       ============================================================ */
+
+    .missing-asset {
+      border: 2px dashed var(--perion-graphite);
+      background-color: var(--perion-grey);
+      padding: var(--sp-md);
+      margin: var(--sp-md) 0;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-sm);
+    }
+
+    .missing-asset .ma-icon {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--perion-white);
+      background-color: var(--perion-graphite);
+      padding: 0.2em 0.5em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .missing-asset p {
+      font-size: 0.8rem;
+      color: var(--perion-graphite);
+      max-width: none;
+      margin: 0;
+      font-style: italic;
+    }
+
+    /* ============================================================
+       RACI TABLE STYLING
+       ============================================================ */
+
+    .raci-r  { color: var(--perion-amber);     font-weight: 700; text-align: center !important; }
+    .raci-a  { color: var(--perion-midnight);  font-weight: 700; text-align: center !important; }
+    .raci-c  { color: var(--perion-graphite);  font-weight: 400; text-align: center !important; }
+    .raci-i  { color: #888;                    font-weight: 300; text-align: center !important; font-style: italic; }
+
+    /* ============================================================
+       SKU CODE TAGS
+       ============================================================ */
+
+    .sku {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--perion-midnight);
+      background-color: var(--perion-grey);
+      border: 1px solid #C0C2C5;
+      padding: 0.1em 0.4em;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       LIFECYCLE STAGES
+       ============================================================ */
+
+    .lifecycle-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1px;
+      margin: var(--sp-md) 0;
+      background-color: #D0D0D3;
+    }
+
+    .lifecycle-stage {
+      background-color: var(--perion-white);
+      padding: var(--sp-sm);
+      flex: 1;
+      min-width: 100px;
+      text-align: center;
+    }
+
+    .lifecycle-stage .ls-num {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 2rem;
+      color: var(--perion-midnight);
+      line-height: 1;
+      display: block;
+    }
+
+    .lifecycle-stage .ls-name {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--perion-graphite);
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    .lifecycle-stage.ls-active {
+      background-color: var(--perion-midnight);
+    }
+
+    .lifecycle-stage.ls-active .ls-num,
+    .lifecycle-stage.ls-active .ls-name {
+      color: var(--perion-white);
+    }
+
+    /* ============================================================
+       FREEZE / WARNING BANNERS
+       ============================================================ */
+
+    .freeze-banner {
+      background-color: var(--perion-midnight);
+      border-left: 6px solid var(--perion-amber);
+      padding: var(--sp-sm) var(--sp-md);
+      margin: var(--sp-md) 0;
+    }
+
+    .freeze-banner p {
+      color: var(--perion-white);
+      max-width: none;
+      font-size: 0.875rem;
+    }
+
+    .freeze-banner .fb-label {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--perion-amber);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    /* ============================================================
+       APPENDIX LIST
+       ============================================================ */
+
+    ul.appendix-list {
+      list-style: none;
+      margin: var(--sp-sm) 0 var(--sp-md);
+      max-width: 75ch;
+    }
+
+    ul.appendix-list li {
+      display: flex;
+      gap: var(--sp-sm);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--perion-grey);
+      font-size: 0.875rem;
+      color: var(--perion-graphite);
+      align-items: baseline;
+    }
+
+    ul.appendix-list li::before {
+      content: attr(data-annex);
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--perion-midnight);
+      background-color: var(--perion-grey);
+      padding: 0.15em 0.5em;
+      flex-shrink: 0;
+      border-left: 3px solid var(--perion-amber);
+    }
+
+    /* ============================================================
+       ZONE E — MANDATORY LEGAL FOOTER
+       Level 6 Meta-Governance — verbatim controlled statement
+       ============================================================ */
+
+    footer#zone-e {
+      background-color: var(--perion-midnight);
+      border-top: 4px solid var(--perion-amber);
+      padding: var(--sp-lg) 0 var(--sp-md);
+      margin-top: var(--sp-xl);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-lg);
+    }
+
+    @media (max-width: 680px) {
+      .footer-inner { grid-template-columns: 1fr; }
+      .doc-meta { grid-template-columns: 1fr; text-align: left; }
+    }
+
+    .footer-legal {
+      border: 1px solid rgba(242,169,0,0.35);
+      padding: var(--sp-sm) var(--sp-md);
+      margin-top: var(--sp-md);
+    }
+
+    .footer-legal-label {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--perion-amber);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-legal p {
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+      max-width: none;
+    }
+
+    .footer-contact h3 {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 1rem;
+      color: var(--perion-white);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0;
+      margin-bottom: var(--sp-sm);
+    }
+
+    .footer-contact p,
+    .footer-contact a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      max-width: none;
+      line-height: 1.8;
+    }
+
+    .footer-contact a:hover {
+      color: var(--perion-amber);
+    }
+
+    .footer-pagination {
+      text-align: center;
+      margin-top: var(--sp-lg);
+      padding-top: var(--sp-sm);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .footer-pagination p {
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.45);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      max-width: none;
+      text-align: center;
+    }
+
+    /* ============================================================
+       NAV / TOC SIDEBAR (sticky)
+       ============================================================ */
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: var(--sp-lg);
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout-grid { grid-template-columns: 1fr; }
+      .toc-sidebar { display: none; }
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: var(--sp-md);
+      background-color: var(--perion-grey);
+      border-left: 3px solid var(--perion-midnight);
+      padding: var(--sp-sm);
+    }
+
+    .toc-sidebar h2 {
+      font-family: var(--font-heading);
+      font-weight: var(--weight-heading);
+      font-size: 0.75rem;
+      color: var(--perion-midnight);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border: none;
+      padding: 0;
+      margin: 0 0 0.75rem;
+    }
+
+    .toc-sidebar nav ul {
+      list-style: none;
+    }
+
+    .toc-sidebar nav ul li {
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .toc-sidebar nav ul li a {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: var(--weight-body);
+      font-size: 0.78rem;
+      color: var(--perion-graphite);
+      text-decoration: none;
+      padding: 0.4rem 0.25rem;
+      transition: color 0.15s;
+    }
+
+    .toc-sidebar nav ul li a:hover {
+      color: var(--perion-midnight);
+    }
+
+    .toc-sidebar nav ul li a .toc-level {
+      font-weight: 400;
+      color: var(--perion-amber);
+      margin-right: 0.35em;
+    }
+
+    /* ============================================================
+       RESPONSIVE HELPERS
+       ============================================================ */
+
+    @media (max-width: 600px) {
+      .callout-grid { grid-template-columns: repeat(2, 1fr); }
+      .lifecycle-track { flex-direction: column; }
+      .header-inner { flex-direction: column; }
+      .doc-meta { text-align: left; }
+    }
+
+    /* ============================================================
+       PRINT OPTIMIZATION
+       ============================================================ */
+
+    @media print {
+      .toc-sidebar { display: none; }
+      .layout-grid { display: block; }
+      footer#zone-e { background-color: var(--perion-midnight); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      thead th { background-color: var(--perion-midnight); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       ZONE A — DOCUMENT HEADER
+       ============================================================ -->
+
+  <header role="banner">
+    <div class="page-wrap">
+      <div class="header-inner">
+
+        <div class="brand-block">
+          <span class="org-name" aria-label="Perion Lighting">Perion Lighting</span>
+          <span class="org-sub">A Sunbird Lighting Company</span>
+        </div>
+
+        <dl class="doc-meta" aria-label="Document metadata">
+          <div class="doc-meta-item">
+            <dt class="doc-meta-label">Document&nbsp;ID</dt>
+            <dd class="doc-meta-value">PRN-L0-IDX-v1.0</dd>
+          </div>
+          <div class="doc-meta-item">
+            <dt class="doc-meta-label">Status</dt>
+            <dd class="doc-meta-value">Final — Controlled Copy</dd>
+          </div>
+          <div class="doc-meta-item">
+            <dt class="doc-meta-label">Release</dt>
+            <dd class="doc-meta-value">February 26, 2026</dd>
+          </div>
+          <div class="doc-meta-item">
+            <dt class="doc-meta-label">Classification</dt>
+            <dd class="doc-meta-value">Commercial-in-Confidence</dd>
+          </div>
+          <div class="doc-meta-item">
+            <dt class="doc-meta-label">Governance</dt>
+            <dd class="doc-meta-value">Level 6 Protocols</dd>
+          </div>
+          <div class="doc-meta-item">
+            <dt class="doc-meta-label">Retention</dt>
+            <dd class="doc-meta-value">7 Years — Legal Defensibility</dd>
+          </div>
+        </dl>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       ZONE B — HERO BAND
+       No technical leakage — no wiring, measurements, or cues
+       ============================================================ -->
+
+  <section class="hero-band" aria-labelledby="doc-title">
+    <div class="page-wrap">
+      <p class="hero-subtitle">Master Document Overview &amp; Governance Index</p>
+      <h1 id="doc-title">
+        Perion Linear Perimeter<br>Illumination Infrastructure
+      </h1>
+      <p class="hero-desc">
+        The authoritative master index for the Perion Documentation System —
+        a six-level enterprise governance hierarchy enforcing Technical Truth
+        across all product data, engineering specifications, procurement logic,
+        compliance evidence, and brand execution artifacts.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CALLOUT STRIP — Key Performance Parameters
+       ============================================================ -->
+
+  <section class="callout-strip" aria-label="Key performance callouts">
+    <div class="page-wrap">
+      <div class="callout-grid" role="list">
+
+        <div class="callout-item" role="listitem">
+          <span class="ci-label">System Voltage</span>
+          <span class="ci-value"><span class="inline-technical">24&nbsp;V&nbsp;DC</span></span>
+        </div>
+
+        <div class="callout-item" role="listitem">
+          <span class="ci-label">Illuminance Target</span>
+          <span class="ci-value"><span class="inline-technical">≥&nbsp;10&nbsp;Lux</span></span>
+        </div>
+
+        <div class="callout-item" role="listitem">
+          <span class="ci-label">LED Lifespan</span>
+          <span class="ci-value"><span class="inline-technical">100,000&nbsp;Hours&nbsp;(L70)</span></span>
+        </div>
+
+        <div class="callout-item" role="listitem">
+          <span class="ci-label">Ingress Protection</span>
+          <span class="ci-value"><span class="inline-technical">IP69K</span></span>
+        </div>
+
+        <div class="callout-item" role="listitem">
+          <span class="ci-label">Power Reduction</span>
+          <span class="ci-value"><span class="inline-technical">80&nbsp;%</span></span>
+        </div>
+
+        <div class="callout-item" role="listitem">
+          <span class="ci-label">Sensor Interface</span>
+          <span class="ci-value">Perimeter-Lock™</span>
+        </div>
+
+        <div class="callout-item" role="listitem">
+          <span class="ci-label">Warranty</span>
+          <span class="ci-value">5-Year</span>
+        </div>
+
+        <div class="callout-item" role="listitem">
+          <span class="ci-label">Architecture</span>
+          <span class="ci-value">SELV Linear</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ZONE D — MAIN DOCUMENT BODY
+       ============================================================ -->
+
+  <div class="page-wrap">
+    <div class="layout-grid">
+
+      <!-- TABLE OF CONTENTS SIDEBAR -->
+      <aside class="toc-sidebar" aria-label="Table of contents">
+        <h2>Contents</h2>
+        <nav aria-label="Document sections">
+          <ul>
+            <li><a href="#sec-overview">System Overview</a></li>
+            <li><a href="#sec-hierarchy"><span class="toc-level">→</span>Governance Hierarchy</a></li>
+            <li><a href="#sec-level6"><span class="toc-level">L6</span>Governance Authority</a></li>
+            <li><a href="#sec-level5"><span class="toc-level">L5</span>Brand &amp; Design</a></li>
+            <li><a href="#sec-level4"><span class="toc-level">L4</span>Compliance &amp; Certs</a></li>
+            <li><a href="#sec-level3"><span class="toc-level">L3</span>Procurement &amp; BOM</a></li>
+            <li><a href="#sec-level2"><span class="toc-level">L2</span>Technical TDS</a></li>
+            <li><a href="#sec-level1"><span class="toc-level">L1</span>Customer PDS</a></li>
+            <li><a href="#sec-level0"><span class="toc-level">L0</span>Visual Framework</a></li>
+            <li><a href="#sec-specs">Core Specifications</a></li>
+            <li><a href="#sec-terminology">Terminology Sovereignty</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main id="main-content">
+
+        <!-- ======================================================
+             SECTION 1 — SYSTEM OVERVIEW
+             ====================================================== -->
+
+        <section id="sec-overview" aria-labelledby="h-overview">
+          <h2 id="h-overview">Section 1 — System Overview</h2>
+
+          <div class="doc-id-strip">
+            <span class="level-badge">Root Directory</span>
+            <span class="did-label">Path:</span>
+            <span class="did-value">00_INDEX_AND_GOVERNANCE / Perion_Documentation /</span>
+            <span class="status-pill">Final — Controlled Copy</span>
+          </div>
+
+          <p>
+            The <code>00_INDEX_AND_GOVERNANCE / Perion_Documentation /</code> folder serves as
+            the Master Root Directory and Single Source of Truth for the Perion Documentation
+            ecosystem. The core purpose of this directory is to enforce a strict, hierarchical
+            governance framework — the Perion Enterprise Documentation Control Framework — to
+            ensure the integrity of technical specifications and prevent Document Drift.
+          </p>
+
+          <p>
+            The product category is strictly mandated across all documentation as the
+            <strong>Perion Linear Perimeter Illumination Infrastructure</strong>. It is positioned
+            as a strategic, low-voltage (<span class="inline-technical">24&nbsp;V&nbsp;DC SELV</span>),
+            linear-distributed perimeter asset. Its primary value proposition revolves around an
+            <span class="inline-technical">80&nbsp;%</span> reduction in power consumption, the
+            elimination of heavy civil trenching (CapEx reduction), superior photometric uniformity
+            for CCTV / AI optimization, and dual-functionality as an active intrusion sensor via the
+            integrated Perimeter-Lock cable-continuity sensor.
+          </p>
+
+          <div class="callout-box" role="note" aria-label="Architecture mandate">
+            <span class="cb-label">Architecture Mandate — Sensing Asset Positioning</span>
+            <p>
+              The Perion Linear Perimeter Illumination Infrastructure must exclusively be framed as
+              an infrastructure asset, not a simple lighting commodity. The integrated
+              Perimeter-Lock cable-continuity sensor elevates the system from passive illumination
+              to an active, real-time detection layer with sub-<span class="inline-technical">100&nbsp;ms</span>
+              dry-contact relay output upon cable severance.
+            </p>
+          </div>
+
+          <figure aria-label="Hero: night-time industrial perimeter fence with linear illumination">
+            <img src="../png/PRN-L1-PDS-HERO-001-v1.0-FINAL.png" alt="Night-time industrial perimeter fence with continuous uniform linear illumination along the fence line" width="100%" />
+            <figcaption>
+              <p>
+                Full-Width Hero Image — Night-time industrial perimeter fence with continuous,
+                uniform linear illumination along the fence line. No annotations, measurements,
+                or visible wiring. Stylized images only. Industrial realism: flat lighting, no
+                bokeh, no God rays.
+              </p>
+            </figcaption>
+          </figure>
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 2 — GOVERNANCE HIERARCHY TABLE
+             ====================================================== -->
+
+        <section id="sec-hierarchy" aria-labelledby="h-hierarchy">
+          <h2 id="h-hierarchy">Section 2 — Governance System Architecture</h2>
+
+          <p>
+            The governance system is architected as a six-level vertical hierarchy. Each level
+            maintains a distinct functional boundary and audience, ensuring that technical engineering
+            data is never conflated with commercial narratives or branding guidelines. This
+            architecture enforces a unidirectional flow of content validation while providing a
+            structured escalation path for deviations or disputes.
+          </p>
+
+          <div class="table-wrap">
+            <table aria-label="Six-level documentation hierarchy">
+              <caption>Table 2.1 — Six-Level Documentation Hierarchy and Governing Mandates</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Level</th>
+                  <th scope="col">Functional Identity</th>
+                  <th scope="col">Governing Mandate</th>
+                  <th scope="col">Primary Audience</th>
+                  <th scope="col">Edit Rights</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="hierarchy-row">
+                  <td>L6</td>
+                  <td>Governance Authority</td>
+                  <td>Meta-control and structural authority. Apex override power.</td>
+                  <td>Executive Board, Auditors</td>
+                  <td>Executive Board</td>
+                </tr>
+                <tr class="hierarchy-row">
+                  <td>L5</td>
+                  <td>Brand &amp; Design Systems</td>
+                  <td>Visual system and layout control. Style map enforcement.</td>
+                  <td>Designers, Marketing</td>
+                  <td>Marketing</td>
+                </tr>
+                <tr class="hierarchy-row">
+                  <td>L4</td>
+                  <td>Compliance &amp; Certs</td>
+                  <td>Evidence layer and regulatory declarations for tender adjudication.</td>
+                  <td>Auditors, Tender Boards</td>
+                  <td>Executive</td>
+                </tr>
+                <tr class="hierarchy-row">
+                  <td>L3</td>
+                  <td>Procurement &amp; BOM</td>
+                  <td>Commercial execution and ordering logic. SKU catalogue authority.</td>
+                  <td>Procurement, Operations</td>
+                  <td>Operations</td>
+                </tr>
+                <tr class="hierarchy-row">
+                  <td>L2</td>
+                  <td>Technical TDS</td>
+                  <td>Single source of technical and engineering truth. Immutable origin point.</td>
+                  <td>Engineers, Technical Buyers</td>
+                  <td>Engineering</td>
+                </tr>
+                <tr class="hierarchy-row">
+                  <td>L1</td>
+                  <td>Customer-Facing PDS</td>
+                  <td>Value proposition and market positioning.</td>
+                  <td>Customers, Distributors</td>
+                  <td>Product Mgmt</td>
+                </tr>
+                <tr class="hierarchy-row">
+                  <td>L0</td>
+                  <td>Visual Design Framework</td>
+                  <td>Canonical visual architecture for layouts, diagrams, and photography.</td>
+                  <td>Designers, Marketing</td>
+                  <td>Marketing</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-box" role="note" aria-label="Content flow rule">
+            <span class="cb-label">Content Flow — Technical-First Logic</span>
+            <p>
+              Content flow originates at the Level 2 Technical Authority layer. Any modification
+              to engineering specifications at this level triggers a mandatory assessment of all
+              downstream levels, particularly Level 3 (Procurement) and Level 4 (Compliance).
+              This ensures the physical hardware listed in the Bill of Materials remains in
+              absolute alignment with engineering certifications and customer-facing materials.
+            </p>
+          </div>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 3 — RACI MATRIX
+             ====================================================== -->
+
+        <section id="sec-raci" aria-labelledby="h-raci">
+          <h2 id="h-raci">Section 3 — RACI Decision Authority Matrix</h2>
+
+          <p>
+            Decision authority within the documentation lifecycle is formalized through a RACI matrix
+            (Responsible, Accountable, Consulted, Informed), defining the roles of Product Management,
+            Engineering, Marketing, Operations, and the Executive Board. Accountability is restricted
+            to a single role per task to ensure clarity of ownership.
+          </p>
+
+          <div class="table-wrap">
+            <table aria-label="RACI decision authority matrix">
+              <caption>Table 3.1 — Formal RACI Matrix. R=Responsible · A=Accountable · C=Consulted · I=Informed</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Task / Activity</th>
+                  <th scope="col">Product Mgmt</th>
+                  <th scope="col">Engineering</th>
+                  <th scope="col">Marketing</th>
+                  <th scope="col">Operations</th>
+                  <th scope="col">Executive</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Content Creation</td>
+                  <td class="raci-a">A</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-i">I</td>
+                  <td class="raci-i">I</td>
+                </tr>
+                <tr>
+                  <td>Technical Validation</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-a">A</td>
+                  <td class="raci-i">I</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-i">I</td>
+                </tr>
+                <tr>
+                  <td>Compliance Approval</td>
+                  <td class="raci-i">I</td>
+                  <td class="raci-r">R</td>
+                  <td class="raci-i">I</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-a">A</td>
+                </tr>
+                <tr>
+                  <td>Final Release Auth</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-a">A</td>
+                  <td class="raci-c">C</td>
+                </tr>
+                <tr>
+                  <td>Archive Control</td>
+                  <td class="raci-i">I</td>
+                  <td class="raci-i">I</td>
+                  <td class="raci-i">I</td>
+                  <td class="raci-a">A</td>
+                  <td class="raci-i">I</td>
+                </tr>
+                <tr>
+                  <td>Structural Revision</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-c">C</td>
+                  <td class="raci-r">R</td>
+                  <td class="raci-a">A</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 4 — LEVEL 6: GOVERNANCE AUTHORITY
+             ====================================================== -->
+
+        <section id="sec-level6" aria-labelledby="h-l6">
+          <h2 id="h-l6">Section 4 — Level 6: Governance Authority</h2>
+
+          <div class="doc-id-strip">
+            <span class="level-badge">Level 6</span>
+            <span class="did-label">Document ID:</span>
+            <span class="did-value">PRN-L6-GOV-001-v1.0</span>
+            <span class="status-pill">Approved — Controlled Copy</span>
+          </div>
+
+          <p>
+            The Level 6 Enterprise Documentation Control Framework is the apex authoritative layer
+            of the Perion ecosystem. It governs the creation, validation, storage, and distribution
+            of all technical and commercial artifacts. Its primary mandate is to preserve the
+            Technical Truth established by engineering, preventing Document Drift where specifications
+            are compromised or diluted during marketing distillation or multi-regional expansion.
+          </p>
+
+          <article>
+            <h3>4.1 Tender Freeze Protocol</h3>
+
+            <p>
+              In government and large-scale enterprise procurement, the stability of technical claims
+              is paramount. The Tender Freeze is a mandatory state where the active version of a
+              document is locked for the full duration of a tender adjudication period.
+            </p>
+
+            <div class="freeze-banner" role="alert" aria-label="Tender freeze active notice">
+              <span class="fb-label">Tender Freeze Active</span>
+              <p>
+                Document Locked — All Revisions Prohibited Until Adjudication Complete.
+                Every document submitted must carry a unique submission-specific version
+                identifier (e.g., PRN-TDS-V1.0-TENDER-2026-REF01) appended to the document
+                ID field in the footer governance zone.
+              </p>
+            </div>
+
+            <div class="table-wrap">
+              <table aria-label="Tender freeze control rules">
+                <caption>Table 4.1 — Tender Freeze Enforcement Controls</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Freeze Control</th>
+                    <th scope="col">Rule</th>
+                    <th scope="col">Enforcement Authority</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Mid-Tender Revision</td>
+                    <td>Prohibited. Internal revisions queued until adjudication closes.</td>
+                    <td>Operations</td>
+                  </tr>
+                  <tr>
+                    <td>Version Stamping</td>
+                    <td>Unique submission ID mandatory: PRN-[Level]-[Version]-TENDER-[Year]-REF[XX].</td>
+                    <td>Operations</td>
+                  </tr>
+                  <tr>
+                    <td>Clarification Requests</td>
+                    <td>Responses logged and signed off by Engineering and CEO only.</td>
+                    <td>Engineering / Executive</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>4.2 Document Lifecycle Stages</h3>
+
+            <div class="lifecycle-track" role="list" aria-label="Document lifecycle stages">
+              <div class="lifecycle-stage" role="listitem">
+                <span class="ls-num">01</span>
+                <span class="ls-name">Draft</span>
+              </div>
+              <div class="lifecycle-stage" role="listitem">
+                <span class="ls-num">02</span>
+                <span class="ls-name">Review</span>
+              </div>
+              <div class="lifecycle-stage ls-active" role="listitem">
+                <span class="ls-num">03</span>
+                <span class="ls-name">Approved</span>
+              </div>
+              <div class="lifecycle-stage" role="listitem">
+                <span class="ls-num">04</span>
+                <span class="ls-name">Released</span>
+              </div>
+              <div class="lifecycle-stage" role="listitem">
+                <span class="ls-num">05</span>
+                <span class="ls-name">Active</span>
+              </div>
+              <div class="lifecycle-stage" role="listitem">
+                <span class="ls-num">06</span>
+                <span class="ls-name">Superseded</span>
+              </div>
+              <div class="lifecycle-stage" role="listitem">
+                <span class="ls-num">07</span>
+                <span class="ls-name">Archived</span>
+              </div>
+            </div>
+
+            <div class="mandate-box" role="note" aria-label="Change-impact sweep mandate">
+              <span class="mb-label">Mandatory Gate — Review → Approved: Change-Impact Sweep</span>
+              <p>
+                Every promotion from Review to Approved status requires a documented Change-Impact
+                Sweep signed by both the Engineering lead and the Operations release controller.
+                The sweep must confirm that no value change in the approved document contradicts
+                specifications in any adjacent level. The document may not advance to Released
+                until both signatories confirm clearance.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <h3>4.3 Audit Cadence &amp; Certification Expiry</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Governance compliance summary">
+                <caption>Table 4.3 — Governance Pillars and Enforcement Authorities</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Governance Pillar</th>
+                    <th scope="col">Protocol</th>
+                    <th scope="col">Enforcement Authority</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Technical Truth Preservation</td>
+                    <td>Level 2 TDS is the primary authority. Marketing may never contradict engineering thresholds.</td>
+                    <td>Engineering Lead</td>
+                  </tr>
+                  <tr>
+                    <td>RACI Decision Control</td>
+                    <td>Single accountable role per task. No dual accountability permitted.</td>
+                    <td>Level 6 Meta-Governance Board</td>
+                  </tr>
+                  <tr>
+                    <td>Tender Freeze</td>
+                    <td>Active version locked for the full duration of tender adjudication.</td>
+                    <td>Operations &amp; CEO</td>
+                  </tr>
+                  <tr>
+                    <td>Change-Impact Sweep</td>
+                    <td>Mandatory for every Review → Approved promotion. Engineering and Operations sign-off required.</td>
+                    <td>Engineering / Operations</td>
+                  </tr>
+                  <tr>
+                    <td>Certification Expiry</td>
+                    <td>Renewal initiated minimum <span class="inline-technical">90&nbsp;Days</span> prior to expiry. Expired certs trigger immediate REVIEW status.</td>
+                    <td>Operations</td>
+                  </tr>
+                  <tr>
+                    <td>Archive Retention</td>
+                    <td>Minimum <span class="inline-technical">7&nbsp;Years</span> retention for all technical specifications and compliance evidence.</td>
+                    <td>Operations</td>
+                  </tr>
+                  <tr>
+                    <td>Level Separation</td>
+                    <td>Content must not cross levels. Level 1 uses reference-only logic for all Level 4 evidence.</td>
+                    <td>Engineering / Level 6 Board</td>
+                  </tr>
+                  <tr>
+                    <td>Distributor Compliance</td>
+                    <td>Zero modification rights. Unauthorized circulation triggers Invalidation Notice and portal audit.</td>
+                    <td>Level 6 Meta-Governance Board</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 5 — LEVEL 2: TECHNICAL TDS
+             ====================================================== -->
+
+        <section id="sec-level2" aria-labelledby="h-l2">
+          <h2 id="h-l2">Section 5 — Level 2: Technical Data Sheet (TDS)</h2>
+
+          <div class="doc-id-strip">
+            <span class="level-badge">Level 2</span>
+            <span class="did-label">Document ID:</span>
+            <span class="did-value">PRN-L2-TDS-001-v1.0</span>
+            <span class="status-pill">Engineering Truth — Immutable Origin</span>
+          </div>
+
+          <p>
+            The Level 2 Technical Data Sheet is the Single Source of Engineering Truth and the
+            immutable origin point of the Perion Documentation System. All performance values
+            published in customer-facing or procurement documents must first exist and be verified
+            here. Any specification change at Level 2 triggers a mandatory assessment of all
+            downstream levels.
+          </p>
+
+          <article>
+            <h3>5.1 Electrical Specifications</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Electrical performance specifications">
+                <caption>Table 5.1 — Electrical Performance Parameters — TDS Core</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Parameter</th>
+                    <th scope="col">Specification Value</th>
+                    <th scope="col">Context / Standard</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Nominal System Voltage</td>
+                    <td><span class="inline-technical">24&nbsp;V&nbsp;DC</span></td>
+                    <td>Regulated output for LED consistency. Safety Extra-Low Voltage (SELV).</td>
+                  </tr>
+                  <tr>
+                    <td>Input Voltage (Power Pack)</td>
+                    <td><span class="inline-technical">110–240&nbsp;V&nbsp;AC</span></td>
+                    <td>Wide-range input for global grid compatibility.</td>
+                  </tr>
+                  <tr>
+                    <td>Max Input Current</td>
+                    <td><span class="inline-technical">2.85&nbsp;A</span> @ <span class="inline-technical">220&nbsp;V</span></td>
+                    <td>Efficient power conversion at rated load.</td>
+                  </tr>
+                  <tr>
+                    <td>Power Consumption (600&nbsp;m)</td>
+                    <td><span class="inline-technical">~625&nbsp;W</span></td>
+                    <td>Based on <span class="inline-technical">4&nbsp;m</span> spacing (150 modules).</td>
+                  </tr>
+                  <tr>
+                    <td>LED Module Wattage</td>
+                    <td><span class="inline-technical">3&nbsp;W</span></td>
+                    <td>Nominal draw per illumination point.</td>
+                  </tr>
+                  <tr>
+                    <td>Current Draw per Module</td>
+                    <td><span class="inline-technical">~0.125&nbsp;A</span></td>
+                    <td>At <span class="inline-technical">24&nbsp;V&nbsp;DC</span> operating point.</td>
+                  </tr>
+                  <tr>
+                    <td>Max Allowable Voltage Drop</td>
+                    <td><span class="inline-technical">10&nbsp;%</span> (<span class="inline-technical">2.4&nbsp;V</span>)</td>
+                    <td>Design target: <span class="inline-technical">7&nbsp;%</span> to buffer environmental factors.</td>
+                  </tr>
+                  <tr>
+                    <td>Alarm Output Type</td>
+                    <td>Dry Contact Relay</td>
+                    <td>Compatible with all standard monitoring panels (DSC, Paradox, Honeywell).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>5.2 Optical &amp; Photometric Performance</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Optical and photometric specifications">
+                <caption>Table 5.2 — Optical &amp; Photometric Performance Parameters</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Photometric Metric</th>
+                    <th scope="col">Specification</th>
+                    <th scope="col">Engineering Note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Maintained Illuminance</td>
+                    <td><span class="inline-technical">≥&nbsp;10&nbsp;Lux</span></td>
+                    <td>At <span class="inline-technical">4&nbsp;m</span> spacing; meets street-lighting specifications.</td>
+                  </tr>
+                  <tr>
+                    <td>Critical Asset Illuminance</td>
+                    <td><span class="inline-technical">≥&nbsp;20&nbsp;Lux</span></td>
+                    <td>At <span class="inline-technical">2&nbsp;m</span> spacing; for critical asset zones.</td>
+                  </tr>
+                  <tr>
+                    <td>Uniformity Ratio (U₀)</td>
+                    <td><span class="inline-technical">0.4–0.6</span></td>
+                    <td>Eliminates high-contrast shadow zones; optimizes AI video analytics.</td>
+                  </tr>
+                  <tr>
+                    <td>Color Temperature (CCT)</td>
+                    <td><span class="inline-technical">5000–6000&nbsp;K</span></td>
+                    <td>Optimized for CMOS sensor sensitivity and color recognition.</td>
+                  </tr>
+                  <tr>
+                    <td>Color Rendering Index (CRI)</td>
+                    <td><span class="inline-technical">≥&nbsp;70</span></td>
+                    <td>High enough for human and CCTV identification.</td>
+                  </tr>
+                  <tr>
+                    <td>Flicker Index</td>
+                    <td><span class="inline-technical">&lt;&nbsp;0.01</span></td>
+                    <td>No perceptible flicker; suitable for high-speed video analytics.</td>
+                  </tr>
+                  <tr>
+                    <td>LED Lifetime (L70)</td>
+                    <td><span class="inline-technical">100,000&nbsp;Hours</span></td>
+                    <td>Validated through LM-80 / TM-21-11 thermal testing. Approx. 22 years dusk-to-dawn.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>5.3 Mechanical &amp; Environmental Specifications</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Mechanical and environmental specifications">
+                <caption>Table 5.3 — Mechanical and Environmental Specifications</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mechanical Property</th>
+                    <th scope="col">Rating / Specification</th>
+                    <th scope="col">Engineering Standard</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ingress Protection Rating</td>
+                    <td><span class="inline-technical">IP69K</span></td>
+                    <td>IEC 60529 — Highest industrial rating for dust and high-pressure water.</td>
+                  </tr>
+                  <tr>
+                    <td>IP69K Test Pressure</td>
+                    <td><span class="inline-technical">80–100&nbsp;bar</span> (<span class="inline-technical">8–10&nbsp;MPa</span>)</td>
+                    <td>High-temperature (<span class="inline-technical">80&nbsp;°C</span>) water jets from multiple angles.</td>
+                  </tr>
+                  <tr>
+                    <td>Impact Resistance</td>
+                    <td><span class="inline-technical">IK08</span></td>
+                    <td>Industrial-grade polymer housing; resilient against mechanical impact.</td>
+                  </tr>
+                  <tr>
+                    <td>Operating Temperature</td>
+                    <td><span class="inline-technical">−20&nbsp;°C</span> to <span class="inline-technical">+60&nbsp;°C</span></td>
+                    <td>Validated for extreme climatic variations.</td>
+                  </tr>
+                  <tr>
+                    <td>Cable Chemistry</td>
+                    <td>UV-Stabilised / Rodent-Repellent Polymer</td>
+                    <td>Engineered for long-term outdoor longevity in agricultural environments.</td>
+                  </tr>
+                  <tr>
+                    <td>Mounting Height (Recommended)</td>
+                    <td><span class="inline-technical">2.5&nbsp;m</span> – <span class="inline-technical">3.0&nbsp;m</span></td>
+                    <td>Optimized for glare-free illumination and CCTV synergy.</td>
+                  </tr>
+                  <tr>
+                    <td>Max Run Length (Single Supply)</td>
+                    <td><span class="inline-technical">1,000&nbsp;m</span></td>
+                    <td>Beyond this, a Dual-Feed topology or additional Power Pack is mandated.</td>
+                  </tr>
+                  <tr>
+                    <td>Compliance</td>
+                    <td>CE, RoHS, <em>ISO 9001:2015</em></td>
+                    <td>International standards alignment. REACH compliant.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>5.4 System Topologies</h3>
+
+            <div class="table-wrap">
+              <table aria-label="System architecture topologies">
+                <caption>Table 5.4 — Approved System Topologies and Engineering Applications</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Topology Type</th>
+                    <th scope="col">Engineering Application</th>
+                    <th scope="col">Key Benefit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Single-Supply</td>
+                    <td>Perimeters up to <span class="inline-technical">1,000&nbsp;m</span> with moderate lighting requirements.</td>
+                    <td>Minimal hardware footprint and centralized control.</td>
+                  </tr>
+                  <tr>
+                    <td>Multi-Supply</td>
+                    <td>Extended perimeters (&gt;<span class="inline-technical">1&nbsp;km</span>) or sites requiring segmentation.</td>
+                    <td>Operational resilience; a failure in one sector does not impact others.</td>
+                  </tr>
+                  <tr>
+                    <td>Dual-Feed (Loop)</td>
+                    <td>Long runs where voltage drop must be mitigated for consistency.</td>
+                    <td>Ensures furthest LED modules receive nominal voltage to maintain lux levels.</td>
+                  </tr>
+                  <tr>
+                    <td>Solar / Hybrid</td>
+                    <td>Off-grid locations or areas with frequent grid instability.</td>
+                    <td>Solar-native architecture allows direct battery / solar integration without inverters.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>5.5 TCO Comparative Analysis — 600 m Perimeter</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Total cost of ownership comparison">
+                <caption>Table 5.5 — Financial Metric Comparison: Perion vs Traditional HV Pole Lighting (600&nbsp;m)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Financial Metric</th>
+                    <th scope="col">Perion (600&nbsp;m)</th>
+                    <th scope="col">Traditional HV (600&nbsp;m)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Power Consumption</td>
+                    <td><span class="inline-technical">625&nbsp;W</span></td>
+                    <td><span class="inline-technical">3,000&nbsp;W</span></td>
+                  </tr>
+                  <tr>
+                    <td>Energy Reduction</td>
+                    <td><span class="inline-technical">80&nbsp;%</span> Lower</td>
+                    <td>Baseline</td>
+                  </tr>
+                  <tr>
+                    <td>Total Project Cost</td>
+                    <td>~$6,515</td>
+                    <td>~$112,982</td>
+                  </tr>
+                  <tr>
+                    <td>Cost per Meter</td>
+                    <td>~$10.85</td>
+                    <td>~$188.30</td>
+                  </tr>
+                  <tr>
+                    <td>Civil Works</td>
+                    <td>Zero trenching; fence-mounted.</td>
+                    <td>Deep trenching, concrete foundations, conduit.</td>
+                  </tr>
+                  <tr>
+                    <td>Maintenance Access</td>
+                    <td>Ground level</td>
+                    <td>High-lift / Cherry Picker required</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure aria-label="5-Year TCO Comparison">
+              <img src="../assets-raw/tco-5year-graph.svg" alt="5-Year TCO Comparison" width="100%" />
+              <figcaption>
+                <p>
+                  Caption: 5-year cumulative cost comparison graph illustrating CAPEX and OPEX savings
+                  of the Perion system. Demonstrates the exponentially widening total cost-of-ownership
+                  gap versus traditional HV lighting. Vector format (SVG). No axis annotations on cover.
+                </p>
+              </figcaption>
+            </figure>
+          </article>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 6 — LEVEL 1: CUSTOMER PDS
+             ====================================================== -->
+
+        <section id="sec-level1" aria-labelledby="h-l1">
+          <h2 id="h-l1">Section 6 — Level 1: Customer-Facing Product Data Sheet</h2>
+
+          <div class="doc-id-strip">
+            <span class="level-badge">Level 1</span>
+            <span class="did-label">Document ID:</span>
+            <span class="did-value">PRN-L1-PDS-001-v1.0</span>
+            <span class="status-pill">Customer-Facing Release</span>
+          </div>
+
+          <p>
+            The Level 1 PDS translates abstract technical capabilities into an executive-level narrative
+            and operational value proposition. Its primary function is to reposition perimeter lighting
+            from a traditional commodity expense into an active, high-performance infrastructure asset.
+            All claims made in this document are strictly governed by the engineering truths established
+            in the Level 2 Technical Data Sheet.
+          </p>
+
+          <article>
+            <h3>6.1 Industry Applications</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Industry application sectors">
+                <caption>Table 6.1 — Industry Application Sectors and Engineering Considerations</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Sector</th>
+                    <th scope="col">Configuration</th>
+                    <th scope="col">Key Operational Benefit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Industrial Manufacturing</td>
+                    <td>Grid-tied; <span class="inline-technical">4&nbsp;m</span> spacing; CCTV integration</td>
+                    <td>Eliminates hot spots and dark zones; maintains stable SNR for video analytics.</td>
+                  </tr>
+                  <tr>
+                    <td>Logistics &amp; Warehouse</td>
+                    <td>Linear distribution on narrow boundary corridors</td>
+                    <td><span class="inline-technical">80&nbsp;%</span> power reduction contributes to site energy budgets.</td>
+                  </tr>
+                  <tr>
+                    <td>Agricultural Fencing</td>
+                    <td>Solar-hybrid Power Pack; rodent-repellent cable</td>
+                    <td>Fully off-grid autonomous operation on remote boundaries.</td>
+                  </tr>
+                  <tr>
+                    <td>Residential Estate</td>
+                    <td>Low-profile mounting; neutral CCT</td>
+                    <td>Discreet integration that maintains aesthetic of masonry perimeter walls.</td>
+                  </tr>
+                  <tr>
+                    <td>Remote Utility Sites</td>
+                    <td>Solar-hybrid; Perimeter-Lock cable-continuity sensor integration</td>
+                    <td>Autonomous illumination with immediate remote alerts on cable integrity events.</td>
+                  </tr>
+                  <tr>
+                    <td>Mining Infrastructure</td>
+                    <td>Multi-supply topology; heavy-duty cable jacket</td>
+                    <td>Resilience under high-pressure washdowns; validated to <span class="inline-technical">IP69K</span>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>6.2 Reference-Only Logic — Level Separation Mandate</h3>
+
+            <div class="callout-box" role="note" aria-label="Level separation mandate">
+              <span class="cb-label">Level Separation Mandate — Reference-Only Logic</span>
+              <p>
+                Level 1 documents must never embed raw laboratory test data or detailed compliance
+                logs from Level 4. They are mandated to use reference-only logic — acknowledging
+                the existence of certifications (such as <span class="inline-technical">IP69K</span>
+                or <em>ISO 9001:2015</em>) while directing auditors to Level 4 for the actual evidence
+                layer. Any attempt to embed raw Level 4 data in the Level 1 PDS constitutes a
+                governance violation and triggers an immediate Invalidation Notice from the Level 6
+                Meta-Governance Board.
+              </p>
+            </div>
+          </article>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 7 — LEVEL 3: PROCUREMENT
+             ====================================================== -->
+
+        <section id="sec-level3" aria-labelledby="h-l3">
+          <h2 id="h-l3">Section 7 — Level 3: Procurement &amp; Commercial Documents</h2>
+
+          <div class="doc-id-strip">
+            <span class="level-badge">Level 3</span>
+            <span class="did-label">Document ID:</span>
+            <span class="did-value">PRN-L3-PCM-ENT-001-v2.1.0</span>
+            <span class="status-pill">Approved for Enterprise Distribution</span>
+          </div>
+
+          <p>
+            The Level 3 Procurement Framework serves as the authoritative execution layer that bridges
+            engineering design (Level 2) and physical asset deployment. It establishes the Procurement
+            Truth — the definitive list of SKUs, ordering rules, and commercial safeguards required to
+            deliver a functional system that satisfies the manufacturer's warranty and client requirements.
+          </p>
+
+          <article>
+            <h3>7.1 Core SKU Catalogue</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Core SKU catalogue">
+                <caption>Table 7.1 — Systematic Ordering Structure — SKU Catalogue</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">SKU Code</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Application Context</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="sku">PPL-PP-24V-STD</span></td>
+                    <td>Standard Power Pack (Grid-Tied)</td>
+                    <td>Standard grid-tied industrial perimeters up to <span class="inline-technical">1,000&nbsp;m</span>.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-PP-24V-SOL</span></td>
+                    <td>Solar Compatible Power Pack</td>
+                    <td>Off-grid autonomy or solar-backup integration. Critical remote sites.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-PP-24V-DNS</span></td>
+                    <td>Power Pack w/ Day/Night Sensor</td>
+                    <td>Automated set-and-forget localized control.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-QC-LED-3W</span></td>
+                    <td>Standard Quick Connect™ LED Module</td>
+                    <td><span class="inline-technical">IP69K</span> rated; optimised for <span class="inline-technical">4&nbsp;m</span> spacing.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-QC-LED-HV</span></td>
+                    <td>High-Visibility LED Module</td>
+                    <td>Higher output for gatehouses and critical access points.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-CBL-UV-RR</span></td>
+                    <td>Perimeter Grade Cable (UV-Resistant, Rodent-Repellent)</td>
+                    <td>Mandatory for all perimeters. Includes rodent protection chemical deterrent.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-CBL-HD</span></td>
+                    <td>Heavy Duty Illumination Cable</td>
+                    <td>Enhanced jacket for high-traffic or high-abrasion industrial zones.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-INT-RELAY</span></td>
+                    <td>Relay Interface Module</td>
+                    <td>Enables Perimeter-Lock cable-continuity sensor to trigger CCTV or alarm panels.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-TOOL-CRIMP</span></td>
+                    <td>Approved Crimp Tool</td>
+                    <td>Only authorised tool for LED module installation. Mandatory per <span class="inline-technical">500&nbsp;m</span>.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-ACC-TERM</span></td>
+                    <td>Cable Termination Kit</td>
+                    <td>Mandatory end-of-line moisture sealing for every cable run.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="sku">PPL-ACC-CLP</span></td>
+                    <td>Fence Mounting Clips</td>
+                    <td>Rapid attachment to diverse fence types (Electric, ClearVu, Betafence, masonry).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>7.2 Indicative BOM — 600 m Standard Perimeter</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Bill of materials 600m standard perimeter">
+                <caption>Table 7.2 — Indicative Bill of Materials: 600&nbsp;m Commercial Perimeter at <span class="inline-technical">4&nbsp;m</span> Spacing</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">SKU Code</th>
+                    <th scope="col">Quantity</th>
+                    <th scope="col">Rationale</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Power Pack</td>
+                    <td><span class="sku">PPL-PP-24V-STD</span></td>
+                    <td>1</td>
+                    <td>Supplies the full <span class="inline-technical">600&nbsp;m</span> perimeter.</td>
+                  </tr>
+                  <tr>
+                    <td>LED Modules</td>
+                    <td><span class="sku">PPL-QC-LED-3W</span></td>
+                    <td>150</td>
+                    <td>N = 600 ÷ 4 = 150 modules.</td>
+                  </tr>
+                  <tr>
+                    <td>Illumination Cable</td>
+                    <td><span class="sku">PPL-CBL-UV-RR</span></td>
+                    <td><span class="inline-technical">650&nbsp;m</span></td>
+                    <td>Includes ~<span class="inline-technical">8&nbsp;%</span> service slack for corners and gate drops.</td>
+                  </tr>
+                  <tr>
+                    <td>Mounting Clips</td>
+                    <td><span class="sku">PPL-ACC-CLP</span></td>
+                    <td>1,200</td>
+                    <td>2 clips per metre recommended.</td>
+                  </tr>
+                  <tr>
+                    <td>Crimp Tool</td>
+                    <td><span class="sku">PPL-TOOL-CRIMP</span></td>
+                    <td>1</td>
+                    <td>Required for warranty-compliant installation.</td>
+                  </tr>
+                  <tr>
+                    <td>Termination Kit</td>
+                    <td><span class="sku">PPL-ACC-TERM</span></td>
+                    <td>1</td>
+                    <td>End-of-line moisture sealing. Mandatory.</td>
+                  </tr>
+                  <tr>
+                    <td>Relay Interface Module</td>
+                    <td><span class="sku">PPL-INT-RELAY</span></td>
+                    <td>1</td>
+                    <td>Enables Perimeter-Lock cable-continuity sensor alarm integration.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 8 — LEVEL 4: COMPLIANCE
+             ====================================================== -->
+
+        <section id="sec-level4" aria-labelledby="h-l4">
+          <h2 id="h-l4">Section 8 — Level 4: Compliance &amp; Tender Appendix</h2>
+
+          <div class="doc-id-strip">
+            <span class="level-badge">Level 4</span>
+            <span class="did-label">Document ID:</span>
+            <span class="did-value">PRN-CPL-L4-001-v1.0.0</span>
+            <span class="status-pill">Tender-Grade Compliance Appendix</span>
+          </div>
+
+          <p>
+            The Level 4 Compliance Appendix provides the formal evidence layer required for
+            procurement and tender adjudication. It centralizes all primary certifications,
+            safety declarations, and the integrated monitoring evidence chain for high-integrity
+            industrial procurement.
+          </p>
+
+          <article>
+            <h3>8.1 Compliance Snapshot</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Compliance snapshot">
+                <caption>Table 8.1 — Compliance Status Matrix — Cross-Referenced to Certificate Index</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Compliance Domain</th>
+                    <th scope="col">Standard / Rating</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Annex Reference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Manufacturing Quality</td>
+                    <td><em>ISO 9001:2015</em></td>
+                    <td>COMPLIANT</td>
+                    <td>Annex A</td>
+                  </tr>
+                  <tr>
+                    <td>Ingress Protection</td>
+                    <td><em>IEC 60529</em> <span class="inline-technical">IP69K</span></td>
+                    <td>COMPLIANT</td>
+                    <td>Annex B</td>
+                  </tr>
+                  <tr>
+                    <td>Electrical Safety</td>
+                    <td>CE / UL / <em>IEC 60598-1</em></td>
+                    <td>DESIGN COMPLIANT</td>
+                    <td>Annex C</td>
+                  </tr>
+                  <tr>
+                    <td>Electromagnetic Compatibility</td>
+                    <td><em>EN 55015</em> / <em>CISPR 15</em></td>
+                    <td>DESIGN COMPLIANT</td>
+                    <td>Annex C</td>
+                  </tr>
+                  <tr>
+                    <td>Environmental Impact</td>
+                    <td>RoHS / REACH</td>
+                    <td>COMPLIANT</td>
+                    <td>Annex D</td>
+                  </tr>
+                  <tr>
+                    <td>Reliability &amp; Lifespan</td>
+                    <td><span class="inline-technical">100,000&nbsp;Hours&nbsp;(L70)</span></td>
+                    <td>VERIFIED</td>
+                    <td>Annex E</td>
+                  </tr>
+                  <tr>
+                    <td>Manufacturer Warranty</td>
+                    <td>5-Year Guarantee</td>
+                    <td>ACTIVE</td>
+                    <td>Annex E</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>8.2 Annex Delivery Checklist — Tender Ready</h3>
+
+            <ul class="appendix-list" aria-label="Annex delivery checklist">
+              <li data-annex="Annex A">Valid <em>ISO 9001</em> Certificate for the Cape Town Manufacturing Facility.</li>
+              <li data-annex="Annex B">Full <span class="inline-technical">IP69K</span> Test Report including laboratory photographs. Pressure: <span class="inline-technical">8–10&nbsp;MPa</span>, Temperature: <span class="inline-technical">80&nbsp;°C</span>, Flow: <span class="inline-technical">14–16&nbsp;L/min</span>.</li>
+              <li data-annex="Annex C">EMC Compliance Certificate (<em>EN 55015</em>) and Electrical Safety Declaration.</li>
+              <li data-annex="Annex D">Signed RoHS and REACH Environmental Compliance Declaration.</li>
+              <li data-annex="Annex E">Manufacturer's 5-Year Warranty Statement and LM-80 / TM-21-11 Life Projection Data.</li>
+              <li data-annex="Annex F">System Schematic Drawings and Technical Bill of Materials (BOM).</li>
+            </ul>
+
+            <figure aria-label="IP69K laboratory validation photograph">
+              <img src="../png/PRN-L1-IP69K-TEST-001-v1.0-FINAL.png" alt="IP69K laboratory validation: Perion LED module under high-pressure high-temperature nozzle testing per IEC 60529 and DIN 40050-9" width="100%" />
+              <figcaption>
+                <p>
+                  Caption: IP69K Laboratory Validation Photograph — High-resolution imagery showing
+                  the Perion LED module subjected to high-pressure nozzle testing. Image must clearly
+                  show water spray pattern and module housing integrity. Label must include:
+                  Laboratory Name, Report ID, Date.
+                </p>
+              </figcaption>
+            </figure>
+          </article>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 9 — LEVEL 5: BRAND & DESIGN
+             ====================================================== -->
+
+        <section id="sec-level5" aria-labelledby="h-l5">
+          <h2 id="h-l5">Section 9 — Level 5: Brand &amp; Design Systems</h2>
+
+          <div class="doc-id-strip">
+            <span class="level-badge">Level 5</span>
+            <span class="did-label">Document ID:</span>
+            <span class="did-value">PRN-L5-BDS-001-v1.0</span>
+            <span class="status-pill">Controlled Copy — Final</span>
+          </div>
+
+          <p>
+            The Level 5 Brand and Documentation Governance Manual establishes the authoritative
+            framework for the structural, typographic, and visual execution of all Product Data
+            Sheets and Technical Data Sheets. Manual overrides, local formatting, and ad-hoc styling
+            are categorized as governance failures subject to immediate document withdrawal.
+          </p>
+
+          <article>
+            <h3>9.1 Brand Color System — The 3-Color Rule</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Brand color system">
+                <caption>Table 9.1 — Core Brand Colors: Source of Truth</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Color Name</th>
+                    <th scope="col">HEX Code</th>
+                    <th scope="col">Pantone / CMYK</th>
+                    <th scope="col">Functional Role</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Midnight Blue</td>
+                    <td><code>#0A1D33</code></td>
+                    <td>PMS 2965 C / 100-85-35-60.5</td>
+                    <td>Primary Authority: H1 headers, table headers, document titles.</td>
+                  </tr>
+                  <tr>
+                    <td>Graphite Text</td>
+                    <td><code>#2B2E34</code></td>
+                    <td>PMS Cool Gray 11 C / 17-11-0-80.5</td>
+                    <td>Primary Legibility: Body text, subheadings, technical paragraphs.</td>
+                  </tr>
+                  <tr>
+                    <td>Safety Amber</td>
+                    <td><code>#F2A900</code></td>
+                    <td>PMS 137 C / 0-30-100-5.5</td>
+                    <td>Meaning-Driven Emphasis: Warnings, engineering callouts, light paths. Never decorative.</td>
+                  </tr>
+                  <tr>
+                    <td>Light Grey</td>
+                    <td><code>#F5F5F7</code></td>
+                    <td>Cool Gray 1 C / 2-2-1-0.5</td>
+                    <td>Structure: Table banding, callout backgrounds, pullout panels.</td>
+                  </tr>
+                  <tr>
+                    <td>Chalk White</td>
+                    <td><code>#FFFFFF</code></td>
+                    <td>— / 0-0-0-0</td>
+                    <td>Support: Page backgrounds and margin zones.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-box" role="note" aria-label="3-Color Rule">
+              <span class="cb-label">3-Color Governance Rule</span>
+              <p>
+                No single page may exceed three primary colors (Midnight Blue, Graphite, and
+                Safety Amber). Safety Amber is explicitly forbidden for decorative use; its presence
+                must always indicate a safety-critical warning, a technical highlight, or an
+                engineering note. Decorative use of Safety Amber constitutes a governance failure
+                and triggers immediate document withdrawal.
+              </p>
+            </div>
+          </article>
+
+          <article>
+            <h3>9.2 PDS vs TDS Structural Separation</h3>
+
+            <div class="table-wrap">
+              <table aria-label="PDS versus TDS variant rules">
+                <caption>Table 9.2 — PDS vs TDS Variant Rules: Structural Separation Mandate</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Attribute</th>
+                    <th scope="col">PDS — Product Data Sheet</th>
+                    <th scope="col">TDS — Technical Data Sheet</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Primary Audience</td>
+                    <td>Executives / Procurement</td>
+                    <td>Engineers / Auditors</td>
+                  </tr>
+                  <tr>
+                    <td>Maximum H-Levels</td>
+                    <td>2 Levels (H1 and H2)</td>
+                    <td>Full Hierarchy (3+)</td>
+                  </tr>
+                  <tr>
+                    <td>Iconography</td>
+                    <td>Permitted for feature highlights</td>
+                    <td>Strictly Prohibited</td>
+                  </tr>
+                  <tr>
+                    <td>Numeric Precision</td>
+                    <td>Rounded / Summary</td>
+                    <td>Exact / Full Declaration</td>
+                  </tr>
+                  <tr>
+                    <td>Callout Boxes</td>
+                    <td>Allowed for value-prop highlights</td>
+                    <td>Restricted to safety warnings only</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>9.3 Document Rejection Criteria</h3>
+
+            <p>
+              Documents that fail to conform to the Level 5 standards are subject to immediate
+              Withdrawal from Circulation. Specific rejection criteria include:
+            </p>
+
+            <ol class="step-list" aria-label="Document rejection criteria">
+              <li>
+                <strong>Stylistic Deviation</strong> — Use of manual bolding, italics, or non-approved fonts.
+                Only the Perion InDesign Style System is authorised.
+              </li>
+              <li>
+                <strong>Structural Drift</strong> — Removing mandatory footer metadata or violating the
+                H1–H2–H3 heading hierarchy.
+              </li>
+              <li>
+                <strong>Specification Drift</strong> — Introducing performance claims in a PDS that are
+                not supported and verified in the Level 2 TDS.
+              </li>
+              <li>
+                <strong>Accessibility Failure</strong> — Exporting untagged PDFs or failing
+                <em>WCAG 2.1 AA</em> contrast requirements (minimum 4.5:1 ratio).
+              </li>
+            </ol>
+          </article>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 10 — LEVEL 0: VISUAL DESIGN FRAMEWORK
+             ====================================================== -->
+
+        <section id="sec-level0" aria-labelledby="h-l0">
+          <h2 id="h-l0">Section 10 — Level 0: Visual Design Framework</h2>
+
+          <div class="doc-id-strip">
+            <span class="level-badge">Level 0</span>
+            <span class="did-label">Document ID:</span>
+            <span class="did-value">PRN-L0-VDF-001-v2.0</span>
+            <span class="status-pill">Final — Controlled Copy</span>
+          </div>
+
+          <p>
+            The Level 0 Visual Design Framework is the foundational visual governance layer dictating
+            the canonical visual architecture for layouts, diagrams, photography, typography, and data
+            presentation across all levels. Its primary objective is to prevent two critical risks:
+            Document Drift (compromise of technical specifications during commercial simplification)
+            and Technical Leakage (improper exposure of sensitive engineering data in customer-facing documents).
+          </p>
+
+          <article>
+            <h3>10.1 ISO 128 Diagram Line Weight Standards</h3>
+
+            <div class="table-wrap">
+              <table aria-label="ISO 128 line weight standards">
+                <caption>Table 10.1 — ISO 128 Line Weight Standards for Engineering Schematics</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Line Weight</th>
+                    <th scope="col">Application</th>
+                    <th scope="col">ISO 128 Reference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="inline-technical">0.25&nbsp;mm</span></td>
+                    <td>Secondary details, hatching, and dimension lines.</td>
+                    <td>ISO 128 — Thin line group</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-technical">0.50&nbsp;mm</span></td>
+                    <td>Primary components and object outlines.</td>
+                    <td>ISO 128 — Medium line group</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-technical">0.70&nbsp;mm</span></td>
+                    <td>Section boundaries and major structural separators.</td>
+                    <td>ISO 128 — Thick line group</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-technical">1.00&nbsp;mm</span></td>
+                    <td>Major structural boundaries. Perimeter of primary schematic zones.</td>
+                    <td>ISO 128 — Thick line group (maximum)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure aria-label="Vector Ecosystem Diagram">
+              <img src="../assets-raw/PRN-L0-IDX-001-DIAGRAM-01-v1_0.svg" alt="Vector Ecosystem Diagram" width="100%" />
+              <figcaption>
+                <p>
+                  Caption: Vector Ecosystem Diagram — Perion Power Pack, Perimeter-Lock
+                  cable-continuity sensor, CCTV integration, alarm panel, and monitoring room.
+                  Rendered in Perion Midnight Blue and Graphite palette only. Vector format
+                  (EPS or SVG). ISO 128 line weights enforced. No bokeh, no God rays.
+                </p>
+              </figcaption>
+            </figure>
+          </article>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 11 — CORE SPECS SUMMARY
+             ====================================================== -->
+
+        <section id="sec-specs" aria-labelledby="h-specs">
+          <h2 id="h-specs">Section 11 — Core System Specifications Summary</h2>
+
+          <article>
+            <h3>11.1 Module Spacing Configuration Matrix</h3>
+
+            <div class="table-wrap">
+              <table aria-label="Module spacing configuration matrix">
+                <caption>Table 11.1 — Module Spacing, Illuminance, and Target Application</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Spacing</th>
+                    <th scope="col">Illuminance</th>
+                    <th scope="col">Target Application</th>
+                    <th scope="col">Approximate Module Count (600&nbsp;m)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="inline-technical">2.0&nbsp;m</span></td>
+                    <td><span class="inline-technical">≥&nbsp;20&nbsp;Lux</span></td>
+                    <td>Critical Infrastructure — Government, data centres, fuel depots.</td>
+                    <td>300 modules</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-technical">4.0&nbsp;m</span></td>
+                    <td><span class="inline-technical">≥&nbsp;10&nbsp;Lux</span></td>
+                    <td>Standard Industrial / Logistics — Manufacturing, ports, open-pit mines.</td>
+                    <td>150 modules</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-technical">6.0&nbsp;m</span></td>
+                    <td><span class="inline-technical">6–8&nbsp;Lux</span></td>
+                    <td>Agricultural / Boundary — Remote utility sites, farm boundaries.</td>
+                    <td>100 modules</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article>
+            <h3>11.2 Perimeter-Lock Cable-Continuity Sensor — Detection Sequence</h3>
+
+            <p>
+              The Perion Power Pack monitors the electrical integrity of the entire illumination cable
+              loop via the integrated Perimeter-Lock cable-continuity sensor. Any cable severance,
+              module disconnection, or power interruption is detected within milliseconds.
+            </p>
+
+            <ol class="step-list" aria-label="Perimeter-Lock detection sequence">
+              <li>
+                <strong>Detection Phase</strong> — Power Pack continuously monitors loop impedance
+                and current flow via the Perimeter-Lock cable-continuity sensor.
+              </li>
+              <li>
+                <strong>Perimeter-Lock Event</strong> — Cable severed or module disconnected by
+                external interference.
+              </li>
+              <li>
+                <strong>Analysis</strong> — Internal logic detects circuit break;
+                response time &lt;<span class="inline-technical">100&nbsp;ms</span>.
+              </li>
+              <li>
+                <strong>Action</strong> — Power Pack triggers integrated Perimeter-Lock
+                cable-continuity sensor dry-contact relay output.
+              </li>
+              <li>
+                <strong>Integration</strong> — Signal received by site management panel (CCTV
+                trigger, siren, radio alert, or VMS zoom preset).
+              </li>
+              <li>
+                <strong>Resolution</strong> — Response personnel attend the specific zone
+                identified by the Power Pack segment.
+              </li>
+            </ol>
+          </article>
+
+        </section>
+
+        <hr class="section-rule" />
+
+        <!-- ======================================================
+             SECTION 12 — TERMINOLOGY SOVEREIGNTY
+             ====================================================== -->
+
+        <section id="sec-terminology" aria-labelledby="h-terminology">
+          <h2 id="h-terminology">Section 12 — Terminology &amp; Category Sovereignty Protocol</h2>
+
+          <p>
+            To maintain institutional authority across all documentation levels, the following
+            terminology mandates are enforced globally and without exception. Violation of these
+            mandates constitutes a Category Sovereignty breach and triggers an Invalidation Notice
+            from the Level 6 Meta-Governance Board.
+          </p>
+
+          <div class="table-wrap">
+            <table aria-label="Terminology sovereignty rules">
+              <caption>Table 12.1 — Permanently Purged vs Mandated Terminology</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Purged Term — Permanently Prohibited</th>
+                  <th scope="col">Mandated Replacement Term</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Security lighting</td>
+                  <td>Perion Linear Perimeter Illumination Infrastructure</td>
+                </tr>
+                <tr>
+                  <td>Fence lights</td>
+                  <td>Perion Linear Perimeter Illumination Infrastructure</td>
+                </tr>
+                <tr>
+                  <td>DIY kit</td>
+                  <td>Perion Linear Perimeter Illumination Infrastructure</td>
+                </tr>
+                <tr>
+                  <td>VeltSentry</td>
+                  <td>[Permanently eradicated — no replacement]</td>
+                </tr>
+                <tr>
+                  <td>Scrap-to-Security</td>
+                  <td>[Permanently eradicated — no replacement]</td>
+                </tr>
+                <tr>
+                  <td>Tamper detection / alarm sensor</td>
+                  <td>Perimeter-Lock cable-continuity sensor</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mandate-box" role="note" aria-label="Mandatory controlled document statement">
+            <span class="mb-label">Mandatory Controlled Document Statement — Level 6 Verbatim</span>
+            <p>
+              "This is a Controlled Document. Unauthorized modification, duplication, or distribution
+              invalidates the document's authority and voids all technical, safety, and performance
+              warranties associated with the Perion Linear Perimeter Illumination Infrastructure.
+              All technical specifications are subject to the Level 6 Meta-Governance Framework.
+              Only documents retrieved from the official Perion Master File Storage are considered
+              'Final' and 'Audit-Defensible'."
+            </p>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ZONE E — MANDATORY LEGAL FOOTER
+       Level 6 Meta-Governance — Verbatim Controlled Statement
+       PRN-L5-BDS-001-v1.0, Section 6.2, Zone E
+       ============================================================ -->
+
+  <footer id="zone-e" role="contentinfo" aria-label="Document authority and legal footer">
+    <div class="page-wrap">
+      <div class="footer-inner">
+
+        <!-- Contact and brand block -->
+        <div class="footer-contact">
+          <h3>Perion Lighting</h3>
+          <p>A Sunbird Lighting Company</p>
+          <p>Manufacturing: Cape Town, South Africa</p>
+          <p>Operations: Lititz, Pennsylvania, USA</p>
+          <p>
+            <a href="https://www.perionlighting.com" rel="noopener noreferrer">www.perionlighting.com</a>
+          </p>
+          <p>
+            <a href="mailto:sales@perionlighting.com">sales@perionlighting.com</a><br />
+            <a href="mailto:support@perionlighting.com">support@perionlighting.com</a><br />
+            <a href="mailto:info@perionlighting.com">info@perionlighting.com</a>
+          </p>
+          <p style="margin-top:1rem; color: rgba(255,255,255,0.4); font-size:0.7rem; max-width: none;">
+            Governed by Level 6 Protocols — Perion Documentation System
+          </p>
+        </div>
+
+        <!-- Document authority block -->
+        <div>
+          <p style="font-family: var(--font-heading); font-weight: var(--weight-heading); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--perion-amber); margin-bottom: 0.75rem; max-width: none;">
+            Document Authority
+          </p>
+          <dl style="font-size: 0.78rem; display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem;">
+            <dt style="color: rgba(255,255,255,0.4); font-weight: 400; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.08em; align-self: baseline;">Document ID</dt>
+            <dd style="color: var(--perion-white); font-weight: 300; font-size: 0.78rem; margin: 0;">PRN-L0-IDX-v1.0</dd>
+            <dt style="color: rgba(255,255,255,0.4); font-weight: 400; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.08em; align-self: baseline;">Revision</dt>
+            <dd style="color: var(--perion-white); font-weight: 300; font-size: 0.78rem; margin: 0;">1.0</dd>
+            <dt style="color: rgba(255,255,255,0.4); font-weight: 400; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.08em; align-self: baseline;">Status</dt>
+            <dd style="color: var(--perion-white); font-weight: 300; font-size: 0.78rem; margin: 0;">Final — Controlled Copy</dd>
+            <dt style="color: rgba(255,255,255,0.4); font-weight: 400; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.08em; align-self: baseline;">Release Date</dt>
+            <dd style="color: var(--perion-white); font-weight: 300; font-size: 0.78rem; margin: 0;">February 26, 2026</dd>
+            <dt style="color: rgba(255,255,255,0.4); font-weight: 400; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.08em; align-self: baseline;">Classification</dt>
+            <dd style="color: var(--perion-white); font-weight: 300; font-size: 0.78rem; margin: 0;">Commercial-in-Confidence</dd>
+            <dt style="color: rgba(255,255,255,0.4); font-weight: 400; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.08em; align-self: baseline;">Archive Retention</dt>
+            <dd style="color: var(--perion-white); font-weight: 300; font-size: 0.78rem; margin: 0;">7 Years — Legal Defensibility</dd>
+            <dt style="color: rgba(255,255,255,0.4); font-weight: 400; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.08em; align-self: baseline;">RBAC Model</dt>
+            <dd style="color: var(--perion-white); font-weight: 300; font-size: 0.78rem; margin: 0;">Enforced — Read-Only for Non-Accountable Roles</dd>
+          </dl>
+        </div>
+
+      </div>
+
+      <!-- MANDATORY LEGAL PROTECTION CLAUSE — VERBATIM PER LEVEL 6 SECTION 8 -->
+      <div class="footer-legal" role="note" aria-label="Mandatory controlled document legal statement">
+        <span class="footer-legal-label">
+          Mandatory Controlled Document Statement — Level 6 Meta-Governance — Include Verbatim in All Controlled Artifacts
+        </span>
+        <p>
+          This is a Controlled Document. Unauthorized modification, duplication, or distribution
+          invalidates the document's authority and voids all technical, safety, and performance
+          warranties associated with the Perion Linear Perimeter Illumination Infrastructure.
+          All technical specifications are subject to the Level 6 Meta-Governance Framework.
+          Only documents retrieved from the official Perion Master File Storage are considered
+          'Final' and 'Audit-Defensible'.
+        </p>
+      </div>
+
+      <!-- Document pagination -->
+      <div class="footer-pagination">
+        <p>
+          PRN-L0-IDX-v1.0 &nbsp;·&nbsp; Perion Master Document Overview
+          &nbsp;·&nbsp; February 26, 2026 &nbsp;·&nbsp; Commercial-in-Confidence
+          &nbsp;·&nbsp; Governed by Level 6 Protocols — Perion Documentation System
+          &nbsp;·&nbsp; Perion Lighting · A Sunbird Lighting Company
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>

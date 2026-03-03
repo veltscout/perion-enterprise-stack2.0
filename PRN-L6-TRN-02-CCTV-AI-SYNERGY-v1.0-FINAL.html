@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perion | Module 2: CCTV/AI Synergy Explainer</title>
+    
+    <!-- Level 5 Typography Mandate: Barlow Condensed (Headers) and Barlow (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* RULE 1: THE 3-COLOR LAW (MANDATORY CSS VARIABLES) */
+        :root {
+            --perion-midnight: #0A1D33;
+            --perion-graphite: #2B2E34;
+            --perion-amber: #F2A900;
+            --perion-grey: #F5F5F7;
+            --perion-white: #FFFFFF;
+        }
+
+        /* RULE 2: COGNITIVE READABILITY & TYPOGRAPHY */
+        body {
+            background-color: var(--perion-white);
+            color: var(--perion-graphite);
+            font-family: 'Barlow', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            color: var(--perion-midnight);
+            text-transform: uppercase;
+            margin-top: 0;
+        }
+
+        p {
+            max-width: 75ch; /* Cognitive load limit */
+            margin-bottom: 1.5rem;
+        }
+
+        /* ISO 80000-1 ENFORCEMENT */
+        .inline-technical {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--perion-graphite);
+            white-space: nowrap;
+        }
+
+        /* PAGE GEOMETRY & GOVERNED ZONES */
+        header {
+            background-color: var(--perion-midnight);
+            padding: 1.5rem 5%;
+            border-bottom: 4px solid var(--perion-amber);
+        }
+
+        .header-logo {
+            color: var(--perion-white);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+
+        .header-subtitle {
+            color: var(--perion-grey);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        main {
+            padding: 4rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .module-label {
+            color: var(--perion-amber);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .strategic-reframe {
+            background-color: var(--perion-grey);
+            border-left: 4px solid var(--perion-amber);
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* CONTENT BLOCKS */
+        .content-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .content-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+            background-color: var(--perion-midnight);
+            color: var(--perion-white);
+            padding: 2rem;
+        }
+
+        .data-card h3 {
+            color: var(--perion-amber);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .data-card p {
+            color: var(--perion-grey);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* CTA BACK LINK */
+        .back-link-container {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--perion-midnight);
+        }
+
+        .back-link {
+            display: inline-block;
+            background-color: var(--perion-midnight);
+            color: var(--perion-white);
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.2s ease;
+        }
+
+        .back-link:hover {
+            background-color: var(--perion-amber);
+            color: var(--perion-midnight);
+        }
+
+        /* ZONE E: MANDATORY LEGAL FOOTER */
+        footer {
+            background-color: var(--perion-midnight);
+            color: var(--perion-grey);
+            padding: 3rem 5%;
+            font-size: 0.85rem;
+            text-align: justify;
+        }
+
+        footer p {
+            max-width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        .amber-text {
+            color: var(--perion-amber);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ZONE A: HEADER -->
+    <header>
+        <h1 class="header-logo">PERION</h1>
+        <p class="header-subtitle">Internal Training & Development Centre | Level 2 Technical Truth</p>
+    </header>
+
+    <!-- ZONE B-D: MAIN CONTENT -->
+    <main>
+        <span class="module-label">MODULE 02</span>
+        <h1 class="page-title">CCTV & AI Synergy Explainer</h1>
+        
+        <div class="strategic-reframe">
+            <strong>DOCUMENT FOCUS:</strong> The photometric physics of the "Iris Clamp" effect and algorithmic vision optimization. <br><br>
+            When speaking to IT and Security Directors, you must transition the conversation from "human visibility" to "algorithmic visibility." Traditional high-voltage floodlights blind AI detection systems. The Perion <span class="inline-technical">Linear Perimeter Illumination Infrastructure</span> establishes the stable signal-to-noise ratio required for edge-based classification engines.
+        </div>
+
+        <section class="content-section">
+            <h2 class="section-title">The Physics of Failure: The Iris Clamp</h2>
+            <p>Traditional perimeter lighting relies on high-wattage High-Intensity Discharge (HID) or LED floodlights mounted on tall masts (e.g., <span class="inline-technical">20 m</span> spacing). This point-source architecture creates an environment of extreme dynamic range: intense "hot spots" of glare directly beneath the fixture, flanked by deep "shadow gaps" between the poles.</p>
+            <p>When a digital CCTV camera views this high-contrast scene, it triggers a physiological failure in the hardware known as the <strong>Iris Clamp Effect</strong>.</p>
+            <p>To protect the camera's sensor from the blinding glare of the hot spot, the auto-iris aggressively steps down (closes). This mechanical compensation instantly plunges the surrounding low-light areas into absolute, unreadable darkness. The lighting system designed to protect the perimeter has inadvertently created a tactical playground for intruders.</p>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title">The Infrastructure Solution: Linear Uniformity</h2>
+            <p>Perion eliminates the "Iris Clamp" through linear, decentralized light distribution. Instead of flooding an area from isolated points, we deploy a continuous wall of light directly onto the fence line.</p>
+            <p>By spacing our <span class="inline-technical">3 W</span> LED modules at strictly controlled <span class="inline-technical">4 m</span> intervals, the overlapping wide-angle beams produce a maintained illuminance of <span class="inline-technical">&ge; 10 lux</span> along the entire boundary. More importantly, this architecture achieves a strict <strong>Uniformity Ratio (U<sub>0</sub>) of 0.4 to 0.6</strong>. </p>
+            <p>High uniformity means there are no localized peaks of intense glare. The CCTV sensor can maintain an open iris and a consistent exposure level, revealing threats across the entire field of view.</p>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title">AI Classification Synergy (YOLOv8-Lite)</h2>
+            <p>Modern security perimeters rely on edge-based AI classification engines (like YOLOv8-Lite) to differentiate between human intruders and environmental noise (animals, branches). These algorithms do not "see" light; they interpret pixel contrast and edge clarity.</p>
+            <p>As an intruder moves from a hot spot into a shadow under a traditional system, the rapid change in pixel density causes the algorithm's confidence score to collapse, resulting in false negatives. Perion's <span class="inline-technical">0.4–0.6</span> Uniformity Ratio eliminates dynamic range variance. This stable signal-to-noise ratio allows neural processing units to identify human vectors with a <strong><span class="inline-technical">92%</span> classification confidence rating</strong> at <span class="inline-technical">5 m</span>.</p>
+            
+            <div class="data-grid">
+                <div class="data-card">
+                    <h3>TRADITIONAL FLOODLIGHTS</h3>
+                    <p>High-contrast variance. Triggers Iris Clamp. Destroys pixel edge-detection for AI models. Creates tactical concealment zones.</p>
+                </div>
+                <div class="data-card">
+                    <h3>PERION LINEAR ARRAY</h3>
+                    <p>Uniformity Ratio <span class="inline-technical">0.4–0.6</span>. Stable signal-to-noise ratio. Optimizes 4K CMOS sensors and YOLOv8 threat classification.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="back-link-container">
+            <a href="PRN-L6-TRAINING-ROOT-v1.0-DRAFT.html" class="back-link">Return to Training Centre</a>
+        </div>
+    </main>
+
+    <!-- ZONE E: FOOTER -->
+    <footer>
+        <p class="amber-text"><strong>MANDATORY CONTROLLED DOCUMENT STATEMENT</strong></p>
+        <p>This is a Controlled Document. Unauthorized modification, duplication, or distribution invalidates the document's authority and voids all technical, safety, and performance warranties associated with the Perion Linear Perimeter Illumination Infrastructure. All technical specifications are subject to the Level 6 Meta-Governance Framework. Only documents retrieved from the official Perion Master File Storage are considered 'Final' and 'Audit-Defensible'.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perion | Module 4 — Tender Freeze &amp; Compliance Drill</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        /* RULE 1: THE 3-COLOR LAW (MANDATORY CSS VARIABLES) */
+        :root {
+            --perion-midnight: #0A1D33;
+            --perion-graphite: #2B2E34;
+            --perion-amber: #F2A900;
+            --perion-grey: #F5F5F7;
+            --perion-white: #FFFFFF;
+        }
+        body {
+            background-color: var(--perion-white);
+            color: var(--perion-graphite);
+            font-family: 'Barlow', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800;
+            color: var(--perion-midnight);
+            text-transform: uppercase;
+            margin-top: 0;
+        }
+        p { max-width: 75ch; margin-bottom: 1.5rem; }
+        .inline-technical {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--perion-graphite);
+        }
+        header {
+            background-color: var(--perion-midnight);
+            padding: 1.5rem 5%;
+            border-bottom: 4px solid var(--perion-amber);
+        }
+        .header-logo { color: var(--perion-white); font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; letter-spacing: 2px; margin: 0; }
+        .header-subtitle { color: var(--perion-grey); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        main { padding: 4rem 5%; max-width: 900px; margin: 0 auto; }
+        .doc-meta { font-size: 0.9rem; color: var(--perion-graphite); margin-bottom: 2rem; }
+        .doc-meta strong { color: var(--perion-midnight); }
+        .section-block { margin-bottom: 3rem; }
+        .section-block h2 { font-size: 1.75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--perion-grey); padding-bottom: 0.5rem; }
+        .section-block h3 { font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        .scenario { background-color: var(--perion-grey); border: 1px solid var(--perion-graphite); padding: 1.25rem; margin: 1.5rem 0; }
+        .scenario-title { font-weight: 600; color: var(--perion-midnight); text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.5rem; }
+        .gov-rationale { border-left: 4px solid var(--perion-amber); padding-left: 1rem; margin-top: 1rem; font-size: 0.95rem; }
+        .gov-rationale strong { color: var(--perion-midnight); }
+        ul { max-width: 75ch; margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        footer {
+            background-color: var(--perion-midnight);
+            color: var(--perion-grey);
+            padding: 2rem 5%;
+            font-size: 0.85rem;
+            margin-top: 3rem;
+        }
+        .footer-metadata { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; margin-top: 1rem; font-weight: 600; }
+        a { color: var(--perion-amber); }
+        a:hover { text-decoration: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="header-logo">PERION</h1>
+        <p class="header-subtitle">Strategic Revision Log — Module 4 Simulator</p>
+    </header>
+    <main>
+        <h1>Tender Freeze &amp; Compliance Drill</h1>
+        <p class="doc-meta"><strong>STATUS:</strong> AUTHORIZED — DRILL GENERATION COMPLETE &nbsp;|&nbsp; <strong>TARGET AUDIENCE:</strong> Operations Managers, Compliance Officers, Tender Bidding Teams</p>
+        <p>As your Level 6 Governance Authority, the <strong>Tender Freeze Certification Drill</strong> is architected so that while Module 3 trains sales to go on the offensive, Module 4 trains Operations to play a flawless defense. In government, mining, and SOE (State-Owned Enterprise) tenders, you do not lose because your product is inferior; you lose because of compliance disqualifications and documentation errors. This drill stress-tests adherence to the Level 4 Evidence Layer and the Level 6 Meta-Governance rules.</p>
+
+        <section class="section-block">
+            <h2>Module 4: Tender Freeze &amp; Compliance Drill</h2>
+            <p><strong>DOCUMENT FOCUS:</strong> Operational Defense, Audit Readiness, and Certification Governance.<br>
+            <strong>OBJECTIVE:</strong> Train personnel to handle hostile audits, defend the Technical Truth, and execute the Tender Freeze protocol without hesitation.</p>
+        </section>
+
+        <section class="section-block">
+            <h2>Scenario 1: The Forensic Audit (ISO 9001:2015)</h2>
+            <div class="scenario">
+                <div class="scenario-title">The Situation</div>
+                <p>You are sitting across from a government compliance auditor. They state: <em>"We are deploying this across a <span class="inline-technical">20&nbsp;km</span> border. If a localized segment fails in year three, how do we know this isn't a systemic manufacturing flaw across the entire <span class="inline-technical">20&nbsp;km</span>?"</em></p>
+                <div class="scenario-title">The Canonical Response</div>
+                <p>"Our manufacturing facility in Cape Town operates under a strict <span class="inline-technical">ISO&nbsp;9001:2015</span> Quality Management System. We do not just build lights; we implement <strong>Batch-Level Tracking</strong> for every LED chip, cable batch, and Power Pack PCBA. If a localized failure occurs, our QMS allows us to execute forensic-level data retrieval. We can trace that specific module back to the exact production run and supplier batch, isolating the anomaly and proving it is not a systemic risk to your wider perimeter."</p>
+                <div class="gov-rationale"><strong>GOVERNANCE RATIONALE:</strong> Never respond with subjective assurances like "We build high-quality products." You must weaponize the ISO 9001 standard. Procurement boards require traceability to mitigate their own risk.</div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2>Scenario 2: The Engineering Physics Test (IP69K)</h2>
+            <div class="scenario">
+                <div class="scenario-title">The Situation</div>
+                <p>During a technical Q&amp;A for a major mining tender, the Lead Consulting Engineer challenges your spec: <em>"Traditional outdoor lights are IP65 or IP66. You claim <span class="inline-technical">IP69K</span>. What does that actually mean, and why should we care?"</em></p>
+                <div class="scenario-title">The Canonical Response</div>
+                <p>"Standard IP65 protects against basic rain, which is insufficient for heavy industrial environments. Our IEC 60529 <span class="inline-technical">IP69K</span> rating mathematically validates that our Quick Connect™ interface and housing are entirely dust-tight and engineered to survive close-range hydraulic washdowns. Specifically, our modules withstand water heated to <span class="inline-technical">80&nbsp;°C</span> and pressurized to <span class="inline-technical">80–100&nbsp;bar</span> (<span class="inline-technical">8–10&nbsp;MPa</span>). If you clean your mining equipment with high-pressure washers, our illumination infrastructure will not suffer capillary moisture ingress or internal corrosion."</p>
+                <div class="gov-rationale"><strong>GOVERNANCE RATIONALE:</strong> By stating the exact physics (<span class="inline-technical">80&nbsp;°C</span>, <span class="inline-technical">80–100&nbsp;bar</span>), the trainee establishes unquestionable engineering authority, instantly elevating the system above retail-grade "waterproof" lighting.</div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2>Scenario 3: The Expiry Crisis (The 90-Day Rule)</h2>
+            <div class="scenario">
+                <div class="scenario-title">The Situation</div>
+                <p>Your team is <span class="inline-technical">48</span> hours away from submitting a <span class="inline-technical">$2.5</span> million tender bid. During the final document compilation, an Operations Coordinator notices that the physical <span class="inline-technical">IP69K</span> laboratory certificate (Annex B) expires in exactly <span class="inline-technical">75</span> days. What is the mandatory immediate action?</p>
+                <div class="scenario-title">The Canonical Response</div>
+                <p>Halt the inclusion of the document. The <span class="inline-technical">90</span>-day renewal trigger was breached. Under Level 6 Governance, the document must immediately be moved to <strong>"REVIEW"</strong> status and watermarked <strong>"EXPIRED – NOT FOR TENDER SUBMISSION"</strong>. The team cannot submit the bid using this certificate; it must be formally escalated to the Level 6 Meta-Governance Board, and the CEO must sign a formal Manufacturer's Declaration to bridge the evidence gap while the re-certification is pending.</p>
+                <div class="gov-rationale"><strong>GOVERNANCE RATIONALE:</strong> Submitting an expiring certificate in a massive government tender will result in immediate disqualification. Operations must be trained that the <span class="inline-technical">90</span>-day renewal window is absolute institutional law.</div>
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h2>Scenario 4: The Mid-Tender Panic (The Tender Freeze)</h2>
+            <div class="scenario">
+                <div class="scenario-title">The Situation</div>
+                <p>Your company submitted a comprehensive bid two weeks ago. The adjudication process is currently active. Today, the Engineering department releases a minor but exciting firmware update to the Power Pack that improves efficiency. The Sales Director demands that Operations email the updated Level 2 TDS to the tender board to "sweeten the deal."</p>
+                <div class="scenario-title">The Canonical Response</div>
+                <p><strong>Request Denied. The Tender Freeze is Active.</strong><br>
+                Under Level 6 protocol, once the active tender bid is initiated, the document is locked and <strong>all mid-tender revisions are strictly prohibited</strong>. Updating a submitted document during an active window destroys the credibility of the bid and risks legal disqualification. The internal revision is queued and held until the adjudication is formally closed.</p>
+                <div class="gov-rationale"><strong>GOVERNANCE RATIONALE:</strong> Sales teams will always want to push the latest feature. Operations must act as the impenetrable wall that protects the legal validity of the submission. The Tender Freeze is non-negotiable.</div>
+            </div>
+        </section>
+
+        <p>You now have the completed script for Module 4. You can copy this text, format it as a PDF or internal web page, and officially change the <strong>[ PENDING BUILD ]</strong> tag for the Tender Freeze Certification Drill in the HTML Root Page to <strong>[ SLOT READY ]</strong>.</p>
+        <p><a href="PRN-L6-TRAINING-ROOT-v1.0-DRAFT.html">← Return to Training &amp; Development Centre</a></p>
+    </main>
+    <footer>
+        <p><strong>MANDATORY CONTROLLED DOCUMENT STATEMENT</strong> — This is a Controlled Document. Unauthorized modification, duplication, or distribution invalidates the document's authority.</p>
+        <div class="footer-metadata">
+            <span>Doc ID: PRN-L6-MODULE-4-TENDER-FREEZE</span>
+            <span>Classification: Internal / Commercial-in-Confidence</span>
+            <span>&copy; 2026 Perion Lighting</span>
+        </div>
+    </footer>
+</body>
+</html>
